@@ -28,3 +28,8 @@ if (comLib.cache.socialGroupsByTypeExclusive.ContainsKey(typeof(HolyOrder_OrcsPl
     orcHolyOrders = comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] as List<HolyOrder_OrcsPlus_Orcs>;
 }
 ```
+
+### Interfaces and Type Casting
+The majority of the data in the cache is stored in IList or IDictionary interfaces, inside of the top-level Dictionaries. These can be accessed in the same way as any list of dictionary, however, the compiler will not know what Type the data is supposed to have, and will give you a Type Cast error. In order to resolve this issue, you must manually cast the data that you retrieve to the expected Type.
+
+**NOTE:** You can cast the data to any Type at this stage, and the compiler would have no way to know if you have cast it to the correct Type. If you get it wrong, this can lead to runtime Type errors or even null errors. make sure that you carefully consider the type of the data that you are retrieving, and cast it appropriately. You can see that this has already been done in the above example code.
