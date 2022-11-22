@@ -37,7 +37,10 @@ The majority of the data in the cache is stored in IList or IDictionary interfac
 ### Exclusive Vs non-Exclusive
 Most of the dictionaries in the cache come in some cobination of names including the word 'Exclusive', and some that do not. The term 'Exclusive' is used to indicate that each item in the list will appear only once, at the exact value of the variable 'Exclusive' is attached to, while non-Exclusive caches will contain multiple entries for each item, for all relevant keys.
 
-For example, lets look at `unitsByType` and `unitsByTypeExclusive`, and the Supplicant, the player's starting unit.
+#### Example 1
+Lets look at `unitsByType` and `unitsByTypeExclusive`, and the Supplicant, the player's starting unit.
+
 The Supplicant is of Type `UAE_Supplicant`. In the exclusive list, the supplicant will only appear under that key (`typeof(UAE_Supplicant)`), while in the non-exclusive dictionary, the Supplicant can be found under all of the following keys: `typeof(UAE_Supplicant)`, `typeof(UAE)`, `typeof(UA)`, and `typeof(Unit)`.
 
-To get all the evil neutral agents, regardless of their specific sub-type, you would get `unitsByType[typeof(UAEN)]`. Because all agents that are of type UAEN are actually a descended type, such as `UAEN_OrcUpstart` or `UAEN_Vampire`, `unitsByTypeExclusive[UAEN]` will not exist, as there are no valid values for it to have.
+#### Exampe 2
+To get all the evil neutral agents, regardless of their specific sub-type, you would get `unitsByType[typeof(UAEN)]`. All agents that are of type UAEN are actually of a descended type, such as `UAEN_OrcUpstart` or `UAEN_Vampire`. As such, `unitsByTypeExclusive[UAEN]` will not exist, as there are no valid values for it to have.
