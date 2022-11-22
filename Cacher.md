@@ -20,11 +20,11 @@ First, you must cehck if the dictionary contains the key you are looking for. Th
 This example code is from the in-developement OrcsPlus mod. `comLib` is OrcsPlus' reference to the CommunityLib.
 ```csharp
 if (comLib.cache.socialGroupsByType.ContainsKey(typeof(SG_Orc)) && comLib.cache.socialGroupsByType[typeof(SG_Orc)] != null && comLib.cache.socialGroupsByType[typeof(SG_Orc)].Count > 0)
-            {
-                orcSocialGroups = comLib.cache.socialGroupsByType[typeof(SG_Orc)] as List<SG_Orc>;
-            }
-            if (comLib.cache.socialGroupsByTypeExclusive.ContainsKey(typeof(HolyOrder_OrcsPlus_Orcs)) && comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] != null && comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)].Count > 0)
-            {
-                orcHolyOrders = comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] as List<HolyOrder_OrcsPlus_Orcs>;
-            }
+{
+    orcSocialGroups = comLib.cache.socialGroupsByType[typeof(SG_Orc)] as List<SG_Orc>;
+}
+if (comLib.cache.socialGroupsByTypeExclusive.ContainsKey(typeof(HolyOrder_OrcsPlus_Orcs)) && comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] != null && comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)].Count > 0)
+{
+    orcHolyOrders = comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] as List<HolyOrder_OrcsPlus_Orcs>;
+}
 ```
