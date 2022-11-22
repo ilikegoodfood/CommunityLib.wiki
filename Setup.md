@@ -12,7 +12,7 @@ To do this, iterate over `Map.mods` and check if each ModKernel is the `Communit
 
 **NOTE:** The CommunityLib does not create its subsidiary classes until the `afterMapGenBeforeHistorical` hook. If you want to store a direct reference to the Cache, Filters, or UAENOverrideAI, this is the earliest that your mod can do so.
 
-### Code Example
+#### Code Example
 ```csharp
         public override void beforeMapGen(Map map)
         {
