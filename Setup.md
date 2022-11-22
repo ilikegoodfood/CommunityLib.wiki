@@ -26,3 +26,6 @@ To do this, iterate over `Map.mods` and check if each ModKernel is the `Communit
             }
         }
 ```
+
+## Ready to Go
+Now that you have referenc eot the CommunityLib ModKernel, you can access the data in the cache, or add new challenges to the override AI, as you require.
