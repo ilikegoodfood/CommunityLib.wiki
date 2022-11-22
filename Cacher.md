@@ -33,3 +33,9 @@ if (comLib.cache.socialGroupsByTypeExclusive.ContainsKey(typeof(HolyOrder_OrcsPl
 The majority of the data in the cache is stored in IList or IDictionary interfaces, inside of the top-level Dictionaries. These can be accessed in the same way as any list of dictionary, however, the compiler will not know what Type the data is supposed to have, and will give you a Type Cast error. In order to resolve this issue, you must manually cast the data that you retrieve to the expected Type.
 
 **NOTE:** You can cast the data to any Type at this stage, and the compiler would have no way to know if you have cast it to the correct Type. If you get it wrong, this can lead to runtime Type errors or even null errors. make sure that you carefully consider the type of the data that you are retrieving, and cast it appropriately. You can see that this has already been done in [the above Example Code](https://github.com/ilikegoodfood/CommunityLib/wiki/Cacher#example-code).
+
+### Exclusive Vs non-Exclusive
+Most of the dictionaries in the cache come in some cobination of names including the word 'Exclusive', and some that do not. For example, `unitsByType` and `unitsByTypeExclusive`.
+The term 'Exclusive' is used to indicate that each item in the list will appear only once, at the exact value of the variable 'Exclusive' is attached to. Non-exclusive caches will contain multiples of each item, for all relevant types.
+And example of this is to look at the Supplicant, the player's starting unit:
+The Supplicant is of Type UAE_Supplicant. In the exclusive list, the supplicant will only appear under that key (typeof(UAE_Supplicant)). In the non-exclusive dictionary, the Supplicant can be found under all of the following keys: UAE_Supplicant, UAE, UA, and Unit
