@@ -1,0 +1,29 @@
+# Cacher
+The cacher is broken up into two classes; filters and cache.
+
+## Filters
+The filters class contains all of the iterators that CommunityLib runs in the `onTurnStart` hook, as well as the `UpdateCommandableUnitVisibility()` visibilty function that is called at the end of each turn. In most instances, a mod will not need to interact with the filters class at all.
+
+In the rare case that a mod is performing a challenge, task, or some other operation, that is dependant on which other units can see a commandable unit (such as a player controlled agent) based on their profile, it can run the `UpdateCommandableUnitVisibility()` function before perfomring it's calculations.
+
+**NOTE:** The `UpdateCommandableUnitVisibility()` function updates the caches for which units can see a commandable unit if it has changed location since the start of the turn. It does not update which units the commandable unit can see, which, for performance reasons, is only updated at the start of each turn.
+
+## Cache
+The cache class contains all of the data that is collected by the filters. All of this Data is stored in dictionaries, which are cleared and repopulated each time the filters run. A mod can safely store and reuse a reference for a top-level dictionary, however, because the dictionary is cleared each turn, any reference to its contents will need to be re-aquired each turn.
+
+To aquire data from a dictionary, a number of null-saftey tests need to be conducted, as shown in the example code.
+
+First, you must cehck if the dictionary contains the key you are looking for. Then you must check that the key has a value assigned to it. Finally, check that the value, typically a list or dictionary has any values inside of it.
+
+### Example Code
+This example code is from the in-developement OrcsPlus mod. `comLib` is OrcsPlus' reference to the CommunityLib.
+```csharp
+if (comLib.cache.socialGroupsByType.ContainsKey(typeof(SG_Orc)) && comLib.cache.socialGroupsByType[typeof(SG_Orc)] != null && comLib.cache.socialGroupsByType[typeof(SG_Orc)].Count > 0)
+            {
+                orcSocialGroups = comLib.cache.socialGroupsByType[typeof(SG_Orc)] as List<SG_Orc>;
+            }
+            if (comLib.cache.socialGroupsByTypeExclusive.ContainsKey(typeof(HolyOrder_OrcsPlus_Orcs)) && comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] != null && comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)].Count > 0)
+            {
+                orcHolyOrders = comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] as List<HolyOrder_OrcsPlus_Orcs>;
+            }
+```
