@@ -11,6 +11,7 @@ In the rare case that a mod is performing a challenge, task, or some other opera
 ## Cache
 The cache class contains all of the data that is collected by the filters. All of this Data is stored in dictionaries, which are cleared and repopulated each time the filters run. A mod can safely store and reuse a reference for a top-level dictionary, however, because the dictionary is cleared each turn, any reference to its contents will need to be re-aquired each turn.
 
+### Reading the Cached Data
 To aquire data from a dictionary, a number of null-saftey tests need to be conducted, as shown in the example code.
 
 First, you must cehck if the dictionary contains the key you are looking for. Then you must check that the key has a value assigned to it. Finally, check that the value, typically a list or dictionary has any values inside of it.
