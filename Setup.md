@@ -8,7 +8,9 @@ Once downloaded, go into your mod's code project, in your preffered IDE, and add
 ## Finding CommunityLib
 In order to interact with the CommunityLib from your mod, you will need to find its ModKernel file and save a reference to it in your own ModKernel. It is recommended that this is done as early as possible in the mod loading process, either in the `beforeMapGen` or `afterMapGenBeforeHistorical` hooks.
 
-To do this, iterate over `Map.mods` and check if each ModKernel is the `CommunityLib.ModCore`. If it is store a reference and end the iterator.
+To do this, iterate over `Map.mods` and check if each ModKernel is the `CommunityLib.ModCore`. If it is, store a reference to it and end the iterator.
+
+This must aslo be done in the `afterLoading` hook.
 
 **NOTE:** The CommunityLib does not create its subsidiary classes until the `afterMapGenBeforeHistorical` hook. If you want to store a direct reference to the Cache, Filters, or UAENOverrideAI, this is the earliest that your mod can do so.
 
@@ -17,6 +19,18 @@ To do this, iterate over `Map.mods` and check if each ModKernel is the `Communit
         public override void beforeMapGen(Map map)
         {
             foreach(ModKernel core in map.mods)
+            {
+                if (core is CommunityLib.ModCore)
+                {
+                    comLib = core as CommunityLib.ModCore;
+                    break;
+                }
+            }
+        }
+
+        public override void afterLoading(Map map)
+        {
+            foreach (ModKernel core in map.mods)
             {
                 if (core is CommunityLib.ModCore)
                 {
