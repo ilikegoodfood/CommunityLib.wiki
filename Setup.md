@@ -16,29 +16,35 @@ This must aslo be done in the `afterLoading` hook.
 
 #### Code Example
 ```csharp
-        public override void beforeMapGen(Map map)
+public override void beforeMapGen(Map map)
+{
+    foreach(ModKernel core in map.mods)
+    {
+        if (core is CommunityLib.ModCore)
         {
-            foreach(ModKernel core in map.mods)
-            {
-                if (core is CommunityLib.ModCore)
-                {
-                    comLib = core as CommunityLib.ModCore;
-                    break;
-                }
-            }
+            comLib = core as CommunityLib.ModCore;
+            break;
         }
+    }
+}
 
-        public override void afterLoading(Map map)
+public override void afterMapGenBeforeHistorical(Map map)
+{
+    comLibCache = comLib.GetCache();
+}
+
+public override void afterLoading(Map map)
+{
+    foreach (ModKernel core in map.mods)
+    {
+        if (core is CommunityLib.ModCore)
         {
-            foreach (ModKernel core in map.mods)
-            {
-                if (core is CommunityLib.ModCore)
-                {
-                    comLib = core as CommunityLib.ModCore;
-                    break;
-                }
-            }
+            comLib = core as CommunityLib.ModCore;
+            comLibCache = comLib.GetCache();
+            break;
         }
+    }
+}
 ```
 
 ## Ready to Go
