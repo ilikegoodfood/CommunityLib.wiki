@@ -11,7 +11,7 @@ To enable a custom challenge for the AI, simply add the challenges class Type to
 ### UAEN_Vampire
 In additon to the usual customChallenges_Vampire challenge type list, vampires also have customChallenges_Vampire_Death, which is for scoring the utility of challenges that require death at the destination.
 
-## Enabled By Default
+## Advanced
 The override AI provided by the CommunityLib is enabled by default, and will only run if there is a cutsom challenge for them to consider. This is a performance saving feature, as there is no need to run the AI twice, once for the base game and once for the cCommunityLib, if they are identical.
 
 ### Alternative AI Overrides (Advanced)
