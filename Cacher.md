@@ -41,6 +41,6 @@ To get all the evil neutral agents, regardless of their specific sub-type, you w
 ## Filters
 The filters class contains all of the iterators that CommunityLib runs in the `onTurnStart` hook, as well as the `UpdateCommandableUnitVisibility()` visibilty function that is called at the end of each turn. In most instances, a mod will not need to interact with the filters class at all.
 
-In the rare case that a mod is performing a challenge, task, or some other operation, that is dependant on which other units can see a commandable unit (such as a player controlled agent) based on their profile, it can run the `UpdateCommandableUnitVisibility()` function before perfomring it's calculations.
+In the rare case that a mod is performing a challenge, task, or some other operation, that is dependant on which other units can see a commandable unit (such as a player controlled agent) based on their profile, it can run the `UpdateCommandableUnitVisibility()` function **from the ModCore class** before perfomring it's calculations.
 
 **NOTE:** The `UpdateCommandableUnitVisibility()` function updates the caches for which units can see a commandable unit if it has changed location since the start of the turn. It does not update which units the commandable unit can see, which, for performance reasons, is only updated at the start of each turn.
