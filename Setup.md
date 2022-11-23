@@ -16,6 +16,10 @@ This must aslo be done in the `afterLoading` hook.
 
 #### Code Example
 ```csharp
+public static CommunityLib.ModCore comLib;
+
+public static CommunityLib.Cache comLibCache;
+
 public override void beforeMapGen(Map map)
 {
     foreach(ModKernel core in map.mods)
