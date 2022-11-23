@@ -3,7 +3,7 @@
 In order to develop a mod that is dependant on the CommunityLib, you first need to download the latest release, either [directly from this github repository](https://github.com/ilikegoodfood/CommunityLib/releases), or from the Steam Worskshop (not yet available).
 
 ## Referencing CommunityLib
-Once downloaded, go into your mod's code project, in your preffered IDE, and add the CommunityLib.dll as a reference. Make sure to set the reference's properties so that it isn't cloned when you compile your mod. In Visual STudio, this is done by selecting the reference in the Solution Explorer and setting Copy Local to false.
+Once downloaded, go into your mod's code project, in your preffered IDE, and add the CommunityLib.dll as a reference. Make sure to set the reference's properties so that it isn't cloned when you compile your mod. In Visual Studio, this is done by selecting the reference in the Solution Explorer and setting Copy Local to false.
 
 ## Finding CommunityLib
 In order to interact with the CommunityLib from your mod, you will need to find its ModKernel file and save a reference to it in your own ModKernel. It is recommended that this is done as early as possible in the mod loading process, either in the `beforeMapGen` or `afterMapGenBeforeHistorical` hooks.
