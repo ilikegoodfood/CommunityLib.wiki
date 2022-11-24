@@ -10,15 +10,15 @@ To aquire data from a dictionary, a number of null-saftey tests need to be condu
 First, you must cehck if the dictionary contains the key you are looking for. Then you must check that the key has a value assigned to it. Finally, check that the value, typically a list or dictionary has any values inside of it.
 
 #### Example Code
-This example code is from the in-developement OrcsPlus mod. `comLib` is OrcsPlus' reference to the CommunityLib.
+This example code is from the in-developement OrcsPlus mod. `comLibCache` is OrcsPlus' reference to the CommunityLib's Cache.
 ```csharp
 if (comLib.cache.socialGroupsByType.ContainsKey(typeof(SG_Orc)) && comLib.cache.socialGroupsByType[typeof(SG_Orc)] != null && comLib.cache.socialGroupsByType[typeof(SG_Orc)].Count > 0)
 {
-    orcSocialGroups = comLib.cache.socialGroupsByType[typeof(SG_Orc)] as List<SG_Orc>;
+    orcSocialGroups = comLibCache.socialGroupsByType[typeof(SG_Orc)] as List<SG_Orc>;
 }
 if (comLib.cache.socialGroupsByTypeExclusive.ContainsKey(typeof(HolyOrder_OrcsPlus_Orcs)) && comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] != null && comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)].Count > 0)
 {
-    orcHolyOrders = comLib.cache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] as List<HolyOrder_OrcsPlus_Orcs>;
+    orcHolyOrders = comLibCache.socialGroupsByTypeExclusive[typeof(HolyOrder_OrcsPlus_Orcs)] as List<HolyOrder_OrcsPlus_Orcs>;
 }
 ```
 
