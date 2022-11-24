@@ -8,6 +8,16 @@ In the override AI class, there is a list of Types called customChallenges_[name
 
 To enable a custom challenge for the AI, simply add the challenges class Type to the list, and CommunityLib will do the rest.
 
+### UAEN_DeepOne
+Deep Ones will prioritise lowering the menace and profile of Deep One Cults. Only if there is no Deep One Cult on the map with menace or profile above 25%, that is not already being lowered by a Deep One or other agent, will they consider performing a custom challenge or making a new Deep One Cult. By default there is a 50% chance that it will choose either outcome.
+
+This chance can be altered by changing the `deepOneCultChance` variable.
+
+### UAEN_Ghast
+Ghasts will prioritise enshadowing locations. Only once they have enshadowed a human settlement, or the settlement that they are at raises wards, will it consider moving to a new human settlement or performing a custom challenge at the human settlement it is currently at. By default there is a 50% chance that it will choose either outcome.
+
+This chance can be altered by changing the `ghastMoveChance` variable.
+
 ### UAEN_Vampire
 In additon to the usual customChallenges_Vampire challenge type list, vampires also have customChallenges_Vampire_Death, which is for scoring the utility of challenges that require death at the destination.
 
