@@ -18,7 +18,7 @@ This must aslo be done in the `afterLoading` hook.
 ```csharp
 public static CommunityLib.ModCore comLib;
 
-public static CommunityLib.Cache comLibCache;
+public static CommunityLib.AgentAI comLibAI;
 
 public override void beforeMapGen(Map map)
 {
@@ -34,7 +34,7 @@ public override void beforeMapGen(Map map)
 
 public override void afterMapGenBeforeHistorical(Map map)
 {
-    comLibCache = comLib.GetCache();
+    comLibAI = comLib.GetAGentAI();
 }
 
 public override void afterLoading(Map map)
@@ -44,7 +44,7 @@ public override void afterLoading(Map map)
         if (core is CommunityLib.ModCore)
         {
             comLib = core as CommunityLib.ModCore;
-            comLibCache = comLib.GetCache();
+            comLibAI = comLib.GetAGentAI();
             break;
         }
     }
@@ -52,4 +52,4 @@ public override void afterLoading(Map map)
 ```
 
 ## Done
-Now that you have reference to the CommunityLib ModKernel, you can access the data in the cache, or add new challenges to the override AI, as you require.
+Now that you have reference to the CommunityLib ModKernel, you can access the AgentAI, or register your `CommunityLib.Hooks` subclass as required.
