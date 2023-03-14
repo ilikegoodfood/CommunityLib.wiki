@@ -50,6 +50,7 @@ The optional parameters are list of ChallengeTags, and the safeMove boolean.
 * `List<ChallengeTags> tags = null` - The tags list is a list of ChallengeTags, which are defined as an Enum in the `AIChallenge` class. Each ChallengeTag has a pre-made piece of logic attached to it for the challenge's validity and or utility. By using tags, you can avoid having to create valid, validFor and utility delegates for commonly used situations. You can check the complete list of ChallengeTags and the logic that is attached them in the [`AIChallenge` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/AIChallenge.cs).
 * `bool safeMove =  false` - The safeMove boolean allows you to instruct the challenge that it should only be done if the agent can get to it without being intercepted by a hostile army. The turnTickAI can also be set to care about safeMove. If it is instructed to do so, it will ignore the safeMove parameter on the AIChallenges assigned to it.
 
+### Fields
 In additon to these parameters, the AIChallenge class also depends on four fields to store delegates. These are as follows:
 * `List<Func<Challenge, UA, Location, double, double>> delegates_Profile` - Is called if the AgentAi respects challenge visibility, and returns the profile of the challenge. A challenge is visible if the distance, in steps, is less than or equal to the profile divided by ten.
 * `List<Func<Challenge, Location, bool>> delegates_Valid` - Is called to check if the challenge is valid.
