@@ -1,7 +1,6 @@
 # [Home](https://github.com/ilikegoodfood/CommunityLib/wiki)
 ## [Setup](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup)
 [Download](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#download) | [Reference](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#reference) | [Find at Runtime](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#find-at-runtime)
-## [Cacher](https://github.com/ilikegoodfood/CommunityLib/wiki/Cacher)
-[Cache](https://github.com/ilikegoodfood/CommunityLib/wiki/Cacher#cache) | [Filters](https://github.com/ilikegoodfood/CommunityLib/wiki/Cacher#filters)
+## [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI)
 ## [UAEN Override AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI)
 [Custom Challenges](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI#customchallenges_) | [Advanced](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI#advanced)
