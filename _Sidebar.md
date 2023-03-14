@@ -3,7 +3,7 @@
 [Download](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#download) | [Reference](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#reference) | [Find at Runtime](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#find-at-runtime)
 ## [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks)
 ## [Universal Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI)
-[onTurnTickAI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#onturntickai) | [inputParams](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#inputparams)
+[onTurnTickAI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#onturntickai) | [inputParams](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#inputparams)  
 [Registering an Agent Type](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#registering-an-agent-type) | [Manipulating an Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#manipulating-an-agent-ai)
 ## [UAEN Override AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI)
 [Custom Challenges](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI#customchallenges_) | [Advanced](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI#advanced)
