@@ -59,3 +59,5 @@ In additon to these parameters, the AIChallenge class also depends on four field
 
 All of the delegates in each field are called sequentially, alongside any logic in the `AgentAI` class and the ChallengeTags, except for the valid and validFor delegates, which will only be called until one returns false, at which point no futher delegates will be called.  
 If you need to change the outcome of one of these two delegates to true, you will need to find and remove the offending delegate from the delegates field.
+
+To assign a delegate to an AIChallenge, simply create a function where the return type is the last type listed in the Func defintion, and the other types are parameters, and add it, by name, to the appropriate delegate list. See the [`UAENOverrideAI` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/UAENOverrideAI.cs) for examples.
