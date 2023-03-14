@@ -9,4 +9,3 @@
 ### [AIChallenge](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#aichallenge)  
 [Constructor](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#constructor) | [Fields](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#fields) | [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#hooks)
 ## [UAEN Override AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI)
-[Custom Challenges](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI#customchallenges_) | [Advanced](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI#advanced)
