@@ -62,5 +62,5 @@ If you need to change the outcome of one of these two delegates to true, you wil
 
 To assign a delegate to an AIChallenge, simply create a function where the return type is the last type listed in the Func defintion, and the other types are parameters, and add it, by name, to the appropriate delegate list. See the [`UAENOverrideAI` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/UAENOverrideAI.cs) for examples.
 
-## Universal Agent AI Hooks
+## Hooks
 The community library' `Hooks` class includes two hooks for the AGent AI. These hooks can be used to perform additional custom logic before or after the main body of the Ai has run, such as Deep Ones needing to travel to the ocean to change their move type. For examples of these hooks in action, see the [`HooksInternal` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/HooksInternal.cs), a subclass of `Hooks` which the CommunityLibrary uses to call it's own hooks.
