@@ -1,5 +1,5 @@
 # Universal Agent AI
-The AgentAI class contains a pre-built Agent AI with a wide variety of control features. It utilizes the AIChallenge data class to allow each agent type to have unique profile, validity and utility functions for each challenge type, as well as the ability to validate rRituals against all locations on the map.
+The `AgentAI` class contains a pre-built Agent AI with a wide variety of control features. It utilizes the AIChallenge data class to allow each agent type to have unique profile, validity and utility functions for each challenge type, as well as the ability to validate rRituals against all locations on the map.
 
 ## onTurnTickAI
 The primary function that gets called to runthe AI is `onTurnTickAI(UA ua InputParams inputParams)`. It requires the agent that the AI needs to run for, and the `InputParams` struct.
