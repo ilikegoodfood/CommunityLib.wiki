@@ -25,10 +25,12 @@ The fastest way to create an `InputParams` struct to be passed into the `turnTic
 
 If the type passed to it is not an agent, a subclass of `UA`, or has already been registered by a different mod, the function returns false.
 
-Once registered, you can assign AI Challenges to that agent type using either the `AddChallengeToAgentType` or `AddChallengesToAgentType` functions. See [Manipulating an Agent AI]() for details.
-
+Once registered, you can assign AI Challenges to that agent type using either the `AddChallengeToAgentType` or `AddChallengesToAgentType` functions. See [Manipulating an Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI#manipulating-an-agent-ai) for details.
 
 ## Manipulating an Agent AI
-Adding a new challenge or ritual type to an Agent AI is as simple as calling the the `AddChallengeToAgentType` or `AddChallengesToAgentType` functions.
-* `bool AddChallengeToAgentType(Type t, AIChallenge aiChallenge)` - Returns false if the type passed into it is not a subclass of `UA`, or if the challenge type has already been assigned to that agent type. Returns true if it successfully assigned the AIChallenge.
-* `bool AddChallengesToAgentType(Type t, List<AIChallenge> newAIChallenges)` and `AddChallengesToAgentType(Type t, AIChallenge[] newAIChallenges)` - Returns false if the type passed into it is not a subclass of `UA`, or if all of the challenge types passed in have already been assigned to that agent type. Returns true is it was able to assign any of the AIChallenges it was given.
+The functions provided to manipulate the agent Ais are all included in the `AgentAI` class. The most common ones that you will need to know are as follows:
+* `bool bool AddChallengesToAgentType(Type t, List<AIChallenge> newAIChallenges)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type for *ALL* of the AIChallenges provided.
+* `bool AddChallengesToAgentType(Type t, AIChallenge[] newAIChallenges)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type for *ALL* of the AIChallenges provided.
+* `bool AddChallengeToAgentType(Type t, AIChallenge aiChallenge)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type.
+* `bool TryGetAgentType(Type t, out List<AIChallenge> aiChallenges)` - Returns false if the agent type is not a subclass of `UA`, or has not been registered to the `AgentAI` class, and outputs a null list. Returns true if the agent type has been registered to the AgentAI, and outputs the list of AIChallenges assigned to them.
+* `AIChallenge GetAIChallengeFromAgentType(Type t, Type c)` - Returns null if the agent type is not a subtype of `UA`, the agent type has not been registered to the `AgentAI` class, or there is no AIChallenge for that challenge type, otherwise returns the AIChallenge for that agent and challenge type.
