@@ -25,6 +25,10 @@ The fastest way to create an `InputParams` struct to be passed into the `turnTic
 
 If the type passed to it is not an agent, a subclass of `UA`, or has already been registered by a different mod, the function returns false.
 
-Once registered, you can assign AI Challenges to that agent type using either the `AddChallengeToAgentType` or `AddChallengesToAgentType`.
+Once registered, you can assign AI Challenges to that agent type using either the `AddChallengeToAgentType` or `AddChallengesToAgentType` functions. See [Manipulating an Agent AI]() for details.
+
+
+## Manipulating an Agent AI
+Adding a new challenge or ritual type to an Agent AI is as simple as calling the the `AddChallengeToAgentType` or `AddChallengesToAgentType` functions.
 * `bool AddChallengeToAgentType(Type t, AIChallenge aiChallenge)` - Returns false if the type passed into it is not a subclass of `UA`, or if the challenge type has already been assigned to that agent type. Returns true if it successfully assigned the AIChallenge.
 * `bool AddChallengesToAgentType(Type t, List<AIChallenge> newAIChallenges)` and `AddChallengesToAgentType(Type t, AIChallenge[] newAIChallenges)` - Returns false if the type passed into it is not a subclass of `UA`, or if all of the challenge types passed in have already been assigned to that agent type. Returns true is it was able to assign any of the AIChallenges it was given.
