@@ -1,31 +1,15 @@
-# Override AI (Game Version 0.12 and later)
-The CommunityLib contains modified duplicates of the game's hardcoded AI for the Evil Neutral Agents (UAEN). These AI will not only consider challenges that are hardcoded into it by the base game, but will also consider challenges given to them by other mods.
+# Override AI
+The Community Library replaces the AI for all UAEN agents (Deep Ones, Ghasts, Orc Upstarts, and Vampires) with the [Universal Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI). Any mod can modfiy the behaviour of these units, adding new challenges and rituals, or preventing them from performing one they normally could.
 
-**NOTE:** Because this feature makes use of the `onAIAgentDecision` hook, which is only functional in game version 0.12 and later, this feature will not operate for earlier versions of the game.
+## onTurnTickAI
+The primary function that gets called to runthe AI is `onTurnTickAI(UA ua InputParams inputParams)`. It requires the agent that the AI needs to run for, and the InputParams struct.
 
-## customChallenges_
-In the override AI class, there is a list of Types called customChallenges_[name], where [name] is the agent's aspecific type, such as OrcUpstart or Vampire.
+### InputParams
+InputParams is a simple data struct contained within the AgentAI class. It contains a number of booleans that configure certain behaviours of the AI. These are:
+* respectChallengeVisibility - (default false) Forbids the Ai from performing any challenge that is too far away to be visible to that agent with its current profile.
+* respectUnitVisibility - (default false) Forbids the AI from considering attacking, guarding or disrupting any agent that is too far away to be visible with their current profile.
+* respectDanger - (default true) Tells the AI to consider the danger of challenges and rituals as part of it's utility scoring process.
+* respectChallengeAlignment - (default false) Causes the AI to respect the challenge's isGoodTernary, preventing good agents from performing bad challenges, and evil agents from performing good challenges.
+* valueTimeCost - (default false) Tells the AI to include the base game's time divisor calculation as part of the utility scoring process.
 
-To enable a custom challenge for the AI, simply add the challenges class Type to the list, and CommunityLib will do the rest.
-
-### UAEN_DeepOne
-Deep Ones will prioritise lowering the menace and profile of Deep One Cults. Only if there is no Deep One Cult on the map with menace or profile above 25%, that is not already being lowered by a Deep One or other agent, will they consider performing a custom challenge or making a new Deep One Cult. By default there is a 50% chance that it will choose either outcome.
-
-This chance can be altered by changing the `deepOneCultChance` variable.
-
-### UAEN_Ghast
-Ghasts will prioritise enshadowing locations. Only once they have enshadowed a human settlement, or the settlement that they are at raises wards, will it consider moving to a new human settlement or performing a custom challenge at the human settlement it is currently at. By default there is a 50% chance that it will choose either outcome.
-
-This chance can be altered by changing the `ghastMoveChance` variable.
-
-### UAEN_Vampire
-In additon to the usual customChallenges_Vampire challenge type list, vampires also have customChallenges_Vampire_Death, which is for scoring the utility of challenges that require death at the destination.
-
-## Advanced
-The override AI provided by the CommunityLib is enabled by default, and will only run if there is a cutsom challenge for them to consider. This is a performance saving feature, as there is no need to run the AI twice, once for the base game and once for the cCommunityLib, if they are identical.
-
-### Alternative AI Overrides (Advanced)
-In addition to this, there is a boolean for each specific UAEN override AI, called overrideAI_[name], where [name] is the agent's aspecific type, such as OrcUpstart or Vampire. This is set to `true` by default. Changing it to `false` allows a mod to completely disable the override AI.
-
-**This should only ever be done if the mod doing it implements a completely different reworked AI for the same UAEN.** To maintain mod compatibility, such an AI should be designed to read the custom challenge types list from the CommunityLib, and to include those tasks. Failure to do so will prevent any challenges added to the AI by other mods from working.
-
+The fastest way to create an `InputParams` struct to be passed into the `turnTickAI` function is to call `InputParams.newDefault()`. This helper function returns an InputParams struct with all values set to the defaults listed here.
