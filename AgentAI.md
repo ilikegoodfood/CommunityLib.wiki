@@ -35,6 +35,8 @@ The functions provided to manipulate the agent Ais are all included in the `Agen
 * `bool TryGetAgentType(Type t, out List<AIChallenge> aiChallenges)` - Returns false if the agent type is not a subclass of `UA`, or has not been registered to the `AgentAI` class, and outputs a null list. Returns true if the agent type has been registered to the AgentAI, and outputs the list of AIChallenges assigned to them.
 * `AIChallenge GetAIChallengeFromAgentType(Type t, Type c)` - Returns null if the agent type is not a subtype of `UA`, the agent type has not been registered to the `AgentAI` class, or there is no AIChallenge for that challenge type, otherwise returns the AIChallenge for that agent and challenge type.
 
+**NOTE:** To avoid duplicate AIChallenges for any given challenge, do not directly add to the AIChallenge list returned by `TryGetAgentType`. Always use `AddChallengeToAgentType` instead.
+
 ## AIChallenge
 The `AIChallenge` class is at the core of the universal Agent AI. It contains the type of challenge that the agent is able to perform, alongside custom profile, valid, validFor, and Utility functions.
 
