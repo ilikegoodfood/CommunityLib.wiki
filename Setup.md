@@ -12,7 +12,7 @@ To do this, iterate over `Map.mods` and check if each ModKernel is the `Communit
 
 This must aslo be done in the `afterLoading` hook.
 
-**NOTE:** The CommunityLib does not create its subsidiary classes until the `afterMapGenBeforeHistorical` hook. If you want to store a direct reference to the AgentAI, or Register your `CommunityLib.Hooks` subclass, it must be done in the `afterMapGenBeforeHistorical` hook at earliest.
+**NOTE:** The CommunityLib does not create its subsidiary classes until the `beforeMapGen` hook. If you want to store a direct reference to the AgentAI, or Register your `CommunityLib.Hooks` subclass, it must be done in the `beforeMapGen` hook at earliest.
 
 #### Code Example
 ```csharp
