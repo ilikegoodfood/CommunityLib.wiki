@@ -13,8 +13,10 @@ Settlement Destruction
 Army Battles (Battle Cycle)  
 Army Battles (Retreat and Victory)  
 Army Battles (Misc.)  
+Get Visible Units  
 Popup Holy Order  
-UIScroll_Unit
+UIScroll_Unit  
+AgentAI
 
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
@@ -131,6 +133,36 @@ int onUnitReceivesArmyBattleDamage(BattleArmy battle, UM u, int dmg)
 ```
 This hook fires when a military unit is about to recieve damage in an army battle. It recieves the army battle (battle), the military unit (u), and the damage it is about to recieve (dmg). It returns the calculated damage value damage value as an int.
 
+## Get Visible Units
+The Community Library provides the following hooks for modifying the list of units that a given unit can see.
+
+### interceptGetVisibleUnits
+```csharp
+bool interceptGetVisibleUnits(UA ua, List<Unit> visibleUnits)
+```
+This hook fires when an agent tries to get visible units to test for unit interactions. It recieves the agent (ua), and the list of units that it considers visible (visibleUnits).
+
+If this hook returns true, the base game's getVisibleUnits function will not run.
+
+All instances of this hook will run whenever an AgentAI runs, even those after one which has returned true.
+
+### getVisibleUnits_EndOfProcess
+```csharp
+List<Unit> getVisibleUnits_EndOfProcess(UA ua, List<Unit> visibleUnits)
+```
+This hook fires immediately after an agent has gathered visible units to test for unit interactions. It recieves the agent (ua), and the list of units that it considers visible (visibleUnits). It returns the list of visible units.
+
+## Agent Level Up
+The Community Library provides the following hooks that allow you to manipulate how an agent levels up.
+
+### onAgentLevelup_GetTraits
+```csharp
+void onAgentLevelup_GetTraits(UA ua, List<Trait> availableTraits, bool startingTraits)
+```
+This hook fires when an agent gets the valid list of traits that they can choose from when levelling up, but before they have chosen one. It receives the agent (ua), the list of traits (availableTraits) and whether it is getting the starting traits for specific agent types (isStartingTraits)
+
+The function that this hook fires after caches if the agent ua has any possible traits left to get, in the 'ua.person.cachedOutOfTraits' boolean. If adding new traits to the list, make sure to set 'cachedOutOfTraits' to false if your trait is still available. If removing traits, make sure to set 'cachedOutOfTraits' to true if trait other than the one you are removing are not available.
+
 ## Popup Holy Order
 The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
 
@@ -237,3 +269,30 @@ public struct TaskData_Popout
 The `TaskData_Popout` struct is used to dynamically populate the popout UI panel that appears when you hover your cursor over an action button in the UIScroll_Unit panel.
 
 When passed into the `interceptChallengePopout` hook, it has already had the title, icon and iconBackground dynamically populated from the corrisponding fields on the action btton. The remaining fields should only be filled out as necessary.
+
+## Agent AI
+The Community Library's [Universal Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI) does not call the base game's AI hooks. This is to prevent confusion, where a mod that didn't know of the COmmunity Library, modifies the Agent AIs outputs due to the expectation that it is the base game's AI.
+
+Instead, it calls the following hooks:
+
+### interceptAgentAI
+```csharp
+bool interceptAgentAI(UA ua, List<AgentAI.ChallengeData> validChallengeData, AgentAI.ControlParameters controlParams)
+```
+This hook fires when the Community Library's Agent AI beings processing an agent. It recieves the agent (ua), a list of AgentAI.ChallengeData structs (validChallengeData), and the boolean control values within an 'AgentAI.ControlParameters' struct (controlParams).
+
+If this hook returns true, the rest of the AI process will not happen.
+
+All instances of this hook will run whenever an AgentAI runs, even those after one which has returned true.
+
+### onAgentAI_StartOfProcess
+```csharp
+void onAgentAI_StartOfProcess(UA ua, List<AgentAI.ChallengeData> validChallengeData, AgentAI.ControlParameters controlParams)
+```
+This hook fires when the Community Library's Agent AI has started processing an agent, immediately after the 'interceptAgentAI' hook. It recieves the agent (ua), a list of AgentAI.ChallengeData structs (validChallengeData), and the boolean control values within an 'AgentAI.ControlParameters' struct (controlParams).
+
+### onAgentAI_EndOfProcess
+```csharp
+void onAgentAI_EndOfProcess(UA ua, List<AgentAI.ChallengeData> validChallengeData, AgentAI.ControlParameters controlParams)
+```
+This hook fires when the Community Library's Agent AI has finished processing an agent. It recieves the agent (ua), a list of AgentAI.ChallengeData structs (validChallengeData), and the boolean control values within an 'AgentAI.ControlParameters' struct (controlParams).
