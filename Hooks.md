@@ -1,1 +1,116 @@
 # Hooks
+
+Using the Harmony Library, the Community Library inserts a number of new hooks for use by other mods. These hooks are listed and below below.
+
+All of these hooks are within the `CommunityLib.Hooks` class. In order to make use of these hooks, create a class in your own mod that inherits from `CommunityLib.Hooks`, and override the hooks that you wish to use.
+
+Once this is done, you will then need to register your new class instance with the Community Library. This must be done when a new game starts, in the `beforeMapGen` hook in the ModKernel, and when loading a game, in the `afterLoading` hook in the ModKernel.  
+To register your hooks class instance, call the `RegisterHooks` function in the CommunityLibrary's ModCore class, the Community Library's ModKernel.
+
+**Sections**  
+Unit Deaths  
+Army Battles (Battle Cycle)  
+Army Battles (Retreat and Victory)  
+Army Battles (Misc.)  
+Popup Holy Order  
+
+## Unit Death
+The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
+
+### interceptUnitDeath
+```csharp
+bool interceptUnitDeath(Unit u, string v, Person kiler = null)
+```
+This hook fires when a unit is instructed to die. It recieves the Unit (u), a string representation of the cause (v), and the person, if applicable, that casued their death (killer).
+
+If this hook returns true, the rest of the death proccess will not happen. If you wish to keep the unit alive and prevent this check being performed multiple times per turn, make sure that their health is greater than 0, or their cause of death has been removed. The process which initially instructed the unit to die will still continue, so if you wish to keep the unit alive, make to sure to account for, and act in response to, the method of its death.
+
+All instances of this hook will run whenever a unit is instructed to die, even those after one which has returned true.
+
+### onUnitDeath_StartOfProcess
+```csharp
+void onUnitDeath_StartOfProcess(Unit u, string v, Person killer)
+```
+This hook fires when a unit is instructed to die, but after the interceptUnitDeath hook. It recieves the Unit (u), a string representation of the cause (v), and the person, if applicable, that casued their death (killer).
+
+## Army Battles (Battle Cycle)
+The Community Library introduces a complete set of hooks for interacting with Army Battles. This fisr batch of hooks follow the standard battle cycle, in order of operations.
+
+### interceptArmyBattleCycle
+```csharp
+bool interceptArmyBattleCycle(BattleArmy battle)
+```
+This hook fires at the beginning of a cycle of an army battle. It recieves the battle (battle) that is about to undergo its cycle and returns a boolean.
+If this hook returns true, the rest of the battle cycle proccess will not happen. This will not prevent processing in the AI of any units that are in the battle, or the player from ordering a controllable unit out of the battle. If you wish to do so, you will need to account for and act in response to those interactions.
+All instances of this hook will run whenever an army battle begins its cycle, even those after one which has returned true.
+
+### onArmyBattleCycle_StartOfProcess
+```csharp
+void onArmyBattleCycle_StartOfProcess(BattleArmy battle)
+```
+This hook fires at the beginning of a cycle of an army battle, but after the interceptArmyBattleCycle hook. It recieves the battle (battle) that is about to undergo its cycle.
+
+### onArmyBattleCycle_ComputeAdvantag
+```cshaarp
+double onArmyBattleCycle_ComputeAdvantage(BattleArmy battle, double advantage)
+```
+This hook fires when an army battle cycle computes which side has a command advantage. It recieves the army battle (battle), and the calculated advantage (advantage), pre-constraint. It returns the calculated advantage as a double, which is then constrained to a value between 2.0 and -2.0, inclusively.
+
+### onArmyBattleCycle_AllocateDamage
+```csharp
+void onArmyBattleCycle_AllocateDamage(BattleArmy battle, List<UM> units, int[] dmgs)
+```
+This hook fires when an army battle has allocated damage to the military units fighting on a side, but before the damage is applied. It recieves the army battle (battle), the list of units (units) that are about to recieve damage, and an integer array of the damage that the units are about to recieve (dmgs). These values are matched by index.
+
+### onArmyBattleCycle_EndOfProcess
+```csharp
+void onArmyBattleCycle_EndOfProcess(BattleArmy battle)
+```
+This hook fires at the end of a cycle of an ongoing army battle, not if the battle was won. It recieves the battle (battle) that has just undergone its cycle.
+
+## Army Battle (Retreat and Victory)
+This second batch of hooks cover units fleeing the battle, and the battle being won or terminated.
+
+### onArmyBattleRetreatOrFlee
+```csharp
+void onArmyBattleRetreatOrFlee(BattleArmy battle, Unit u)
+```
+This hook fires when a unit moves out of an army battle, before they are removed from the battle's data. It recieves the battle (battle), and the unit that fled (u).
+
+### onArmyBattleTerminated
+```csharp
+void onArmyBattleTerminated(BattleArmy battle, List<UM> victorUnits, List<UA> victorComs, UM u)
+```
+This hook fires when a battle is ended as a consequence of the last military unit on one of the sides moving out of the battle, after the unit is removed from the battle's data. It recieves the battle (battle) that has just been terminated, a list of remaining military units (victorUnits), a list of remaining agents commanding the remaining side (victorComs), and the military unit who fled the battle (u).
+
+If neither side has any surviving units, an error has occured, and the lists of units and agents will all be empty.
+
+### onArmyBattleVictory
+```csharp
+void onArmyBattleVictory(BattleArmy battle, List<UM> victorUnits, List<UA> victorComs, List<UM> defeatedUnits, List<UA> defeatedComs)
+```
+This hook fires when an army battle has been won, by one side having zero remaining units. It recieves the battle (battle) that has just been won, a list of surviving military units on the winning side (victorUnits), a list of surviving agents commanding the winning side (victorComs), a list of military units of the defeated side that were alive and in battle at the start of the battle cycle (defeatedUnits), and a list of the agents commanding the defeated side that were alive and in battle at the start of the battle cycle (defeatedComs).
+
+If a battle is won as a consequence of units being killed, or retreating, between cycles, the defeatedUnits and defeatedComs lists will be empty.
+
+If neither side has any surviving units, an error has occured, and the lists of units and agents will all be empty.
+
+## Army Battle (Misc.)
+This batch of hooks covers miscellaneous cases. There is currently only one hook here.
+
+### onUnitReceivesArmyBattleDamage
+```csharp
+int onUnitReceivesArmyBattleDamage(BattleArmy battle, UM u, int dmg)
+```
+This hook fires when a military unit is about to recieve damage in an army battle. It recieves the army battle (battle), the military unit (u), and the damage it is about to recieve (dmg). It returns the calculated damage value damage value as an int.
+
+## Popup Holy Order
+The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
+
+Some of these changes are not hooks, but modifications to the way the game handles certain calls to the HolyOrder class. These changes are both detailed here, and in the Popup Holy Order page.
+* The Next and previous buttons will not display religions for which `isGone()` returns false.
+* The Popoup Holy Order will now check if the HolyOrder subclass has hidden the following inherited functions (using the `new` keyword), and call those preferentially: `computeInfluenceDark`, `computeInfluenceHuman`, and `processIncome`.
+
+The following hooks allow a mod to recieve data about the religion UI, modify that data, and have it displayed in the appropriate panels of the UI.
+
+### 
