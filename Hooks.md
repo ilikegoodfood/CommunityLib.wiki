@@ -8,15 +8,16 @@ Once this is done, you will then need to register your new class instance with t
 To register your hooks class instance, call the `RegisterHooks` function in the CommunityLibrary's ModCore class, the Community Library's ModKernel.
 
 **Sections**  
-Unit Deaths  
-Settlement Destruction  
-Army Battles (Battle Cycle)  
-Army Battles (Retreat and Victory)  
-Army Battles (Misc.)  
-Get Visible Units  
-Popup Holy Order  
-UIScroll_Unit  
-AgentAI
+[Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death)  
+[Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
+[Army Battles (Battle Cycle)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battles-battle-cycle)  
+[Army Battles (Retreat and Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
+[Army Battles (Misc.)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-misc)  
+[Get Visible Units](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-visible-units)  
+[Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
+[Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
+[UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
+[AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
 
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
