@@ -9,10 +9,12 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 
 **Sections**  
 Unit Deaths  
+Settlement Destruction  
 Army Battles (Battle Cycle)  
 Army Battles (Retreat and Victory)  
 Army Battles (Misc.)  
 Popup Holy Order  
+UIScroll_Unit
 
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
@@ -32,6 +34,31 @@ All instances of this hook will run whenever a unit is instructed to die, even t
 void onUnitDeath_StartOfProcess(Unit u, string v, Person killer)
 ```
 This hook fires when a unit is instructed to die, but after the interceptUnitDeath hook. It recieves the Unit (u), a string representation of the cause (v), and the person, if applicable, that casued their death (killer).
+
+## Settlement Destruction
+The Community Library introduces the following hooks for interacting with the destruction of a settleemnt.
+
+### interceptSettlementFallIntoRuin
+```csharp
+bool interceptSettlementFallIntoRuin(Settlement set, string v, object killer = null)
+```
+This hook fires when a settlement is destroyed. It recieves the settlement (set), a string representation of the cause (v), and the object, if applicable, that casued its destruction (killer).
+
+If this hook returns true, the rest of the ruin proccess will not happen. If you wish to keep the settlement intact and prevent this check being performed multiple times per turn, make sure that their cause of destruction has been removed. The process which initially instructed the settlement to fall into ruin will still continue, so if you wish to keep the settlement intact, make to sure to account for, and act in response to, the method of its destruction.
+
+All instances of this hook will run whenever a settlemnt is instructed to fall into ruin, even those after one which has returned true.
+
+### onSettlementFallIntoRuin_StartOfProcess
+```csharp
+void onSettlementFallIntoRuin_StartOfProcess(Settlement set, string v, object killer = null)
+```
+This hook fires when a settlement is destroyed, but after the interceptSettlementFallIntoRuin hook. It recieves the settlement (set), a string representation of the cause (v), and the object, if applicable, that casued its destruction (killer).
+
+### onSettlementFallIntoRuin_EndOfProcess
+```csharp
+void onSettlementFallIntoRuin_EndOfProcess(Settlement set, string v, object killer = null)
+```
+This hook fires when a settlement is destroyed, after all other processing has concluded. It recieves the settlement (set), a string representation of the cause (v), and the object, if applicable, that casued its destruction (killer).
 
 ## Army Battles (Battle Cycle)
 The Community Library introduces a complete set of hooks for interacting with Army Battles. This fisr batch of hooks follow the standard battle cycle, in order of operations.
@@ -113,4 +140,100 @@ Some of these changes are not hooks, but modifications to the way the game handl
 
 The following hooks allow a mod to recieve data about the religion UI, modify that data, and have it displayed in the appropriate panels of the UI.
 
-### 
+### onPopupHolyOrder_DisplayInfluenceElder
+```csharp
+string onPopupHolyOrder_DisplayInfluenceElder(HolyOrder order, string s, int infGain)
+```
+This hook fires when a religion is viewed in the religion screen. It recieves the holy order (order), the string (s) that will be dsiplayed, and the amount of influence that was gained by the player that turn (infGain). It returns a string, which is, after all instances of this hook have been run, then diplayed in the HolyOrder screen.
+
+If any other mods have already mdofiied the string prior to yours, those changes will already be present in the argument s.
+
+### onPopupHolyOrder_DisplayInfluenceHuman
+```csharp
+string onPopupHolyOrder_DisplayInfluenceHuman(HolyOrder order, string s, int infGain)
+```
+This hook fires when a religion is viewed in the religion screen. It recieves the holy order (order), the string (s) that will be displayed, and the amount of influence that was gained by the humans that turn (infGain). It returns a string, which is, after all instances of this hook have been run, then diplayed in the HolyOrder screen.
+
+If any other mods have already mdofiied the string prior to yours, those changes will already be present in the argument s.
+
+### onPopupHolyOrder_DisplayBudget
+```csharp
+void onPopupHolyOrder_DisplayBudget(HolyOrder order, List<ReasonMsg> msgs)
+```
+This hook fires when a religion is viewed in the religion screen. It recieves the holy order (order), and the list of reason messages (msgs) that is used to compile the output.
+
+The list of reason message can contain both 'ReasonMsg' and 'CommunityLib.ReasonMsgMax'. If you want to display a singular value, as with 'Income', use a 'reasonMsg'. If you wish to dipslay a value out of a maximum value, as with 'Gold for Acolytes', use a 'CommunityLib.ReasonMsgMax'.
+
+The message is displayed in the left hand panel of the budget screen, and the value and/or max value is displayed in the value column, in the same line as the message.
+
+### onPopupHolyOrder_DisplayStats
+```csharp
+void onPopupHolyOrder_DisplayStats(HolyOrder order, List<ReasonMsg> msgs)
+```
+This hook fires when a relgiion is viewed in the religion screen. It recieves the holy order (order), and the list of reason messages (msgs) that is used to compile the stats displayed in the top left (acolytes, worshippers, etc.).
+
+## UIScroll_Unit
+`UIScroll_Unit` is the UI panel that shows up on the right hand side of the screen, showing the availables tasks and utility scores, of AI units, or the possible challenges and tasks that a commandable unit can perform.
+
+The Community Library introduces the following hooks in order to allow new challenges and tasks to be assigned to commandable armies (UM). These hooks are dependant on the use of trwo structs, which are defined in the `ComminityLib.Hooks` class.
+
+### onUIScroll_Unit_populateUM
+```csharp
+List<TaskData> onUIScroll_Unit_populateUM(UM um)
+```
+This hook fires when the UIScroll_Unit interface (the panel on the right that shows challenges and tasks available to the selected unit) attempts to populate tasks for a commandable military unit. It returns a list of TaskData structs, which are then used to create action buttons for the unit.
+
+### interceptChallengePopout
+```csharp
+bool interceptChallengePopout(UM um, TaskData taskData, ref TaskData_Popout popoutData)
+```
+This hook fires when you hover your mouse over an action button in the UIScroll_Unit interface (the panel on the right that shows challenges and tasks available to the selected unit), excluding buttons for challenges, for a commandable military unit. It receives the military unit (um), a partial reconstruction of the TaskData object that could have been used to create it, not the original object. It does not include the onClick delegate, profile gain, or menace gain
+
+If the partially reconstructed TaskData matches a task that your mod adds, populate the popoutData (TaskData_Popout) and return true. Otherwise, return false to allow another mod or the base game to handle the challenge popout screen for that action button.
+
+The title, icon and icon background are pre-set in popoutData when it is passed into the hook, and the progressReasonMsgs are set to an empty list of ReasonMsg
+
+No hook after the first hook to return true will be called.
+
+### TaskData
+```csharp
+public struct TaskData
+{
+    public Challenge challenge;
+    public Action<World, UM, UIE_Challenge> onClick;
+    public string title;
+    public Sprite icon;
+    public int profileGain;
+    public int menaceGain;
+    public Color backColor;
+    public bool enabled;
+    public int special;
+    public UA targetUA;
+    public UM targetUM;
+}
+```
+The `TaskData` struct is used to dynamically create and define an action button for a military unit. It contains variables for all of the data required to create a button.  
+If assigning a challenge, the button will be built from the data in the challenge class, rendering the other fields unnecessary.
+
+The onClick field takes a delegate with no return type, and inputs matching the types listed in the Action defintion, in the order that they appear. To learn about Action delegates, read the [official C# Documentation](https://learn.microsoft.com/en-us/dotnet/api/system.action-1?view=net-7.0), or look at the code for my [Orcs Plus mod](https://github.com/ilikegoodfood/Orcs-Plus), which contains examples.
+
+### TaskData_Popout
+```csharp
+public struct TaskData_Popout
+{
+    public string title;
+    public Sprite icon;
+    public Sprite iconBackground;
+    public string description;
+    public string restrictions;
+    public int profileGain;
+    public int menaceGain;
+    public Color backColor;
+    public int complexity;
+    public int progressPerTurn;
+    public List<ReasonMsg> progressReasonMsgs;
+}
+```
+The `TaskData_Popout` struct is used to dynamically populate the popout UI panel that appears when you hover your cursor over an action button in the UIScroll_Unit panel.
+
+When passed into the `interceptChallengePopout` hook, it has already had the title, icon and iconBackground dynamically populated from the corrisponding fields on the action btton. The remaining fields should only be filled out as necessary.
