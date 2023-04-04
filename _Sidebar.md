@@ -9,6 +9,7 @@
 [Get Visible Units](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-visible-units) | [Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order) | [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
+## [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Popup-Holy-Order)
 ## [Universal Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI)
 [onTurnTickAI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#onturntickai) | [InputParams](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#inputparams)  
 [Registering an Agent Type](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#registering-an-agent-type)  
