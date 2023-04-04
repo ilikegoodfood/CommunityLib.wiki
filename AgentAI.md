@@ -79,7 +79,9 @@ The turn TickAI function will verify that the agent type has been registered to 
 
 It is reliant on the following functions being properly overridden and defined in te agent class: `getVisibleUnits`, `getAttackUtility`, `getBodyguardUtility`, and `getDisruptUtility`.
 
-Make sure that all of these functions have been overriden and return a valid value. The AgentAI will not display unit interactions with a utilty value less than -1000, in the list of available challenges and actions in the UI panel on the righthand side of the screen. Return any value les than -1000 to prevent the interaction showing up.
+Make sure that all of these functions have been overriden and return a valid value.
+
+**Note:** The AgentAI will not display unit interactions with a utilty value less than -1000, in the list of available challenges and actions in the UI panel on the righthand side of the screen. Return any value les than -1000 to prevent the interaction showing up.
 
 ## Hooks
 The community library' [`Hooks` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/Hooks.cs) includes two hooks for the Agent AI. These hooks can be used to perform additional custom logic before or after the main body of the Ai has run, such as Deep Ones needing to travel to the ocean to change their move type.
