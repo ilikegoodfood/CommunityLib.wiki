@@ -3,10 +3,9 @@
 [Download](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#download) | [Reference](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#reference) | [Find at Runtime](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#find-at-runtime)
 ## [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks)
 [Unit Death](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death) | [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
-### Army Battles
-[Battle Cycle](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battles-battle-cycle) | [Retreat & Victory](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
-[Miscellaneous](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-misc)  
-***
+[Army Battles (Battle Cycle)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battles-battle-cycle)  
+[Army Battles (Retreat & Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
+[Army Battles (Miscellaneous)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-misc)  
 [Get Visible Units](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-visible-units) | [Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order) | [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
