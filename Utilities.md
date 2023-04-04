@@ -5,7 +5,9 @@ The Community Library also includes a number of small utilities. These are detai
 ```csharp
 Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, bool safeMove = false)
 ```
-This task combines the functionality of the `Task_GoToLocation` and `Task_GoToPerformChallenge` tasks from the base game. This alloows it to both direct an Agent to a location to perform a Ritual at that location, and to consider SafeMove requirements. It will also cancel moving towards a challenge if it becomes inaccessible or unavailable for any reason.
+This task combines the functionality of the `Task_GoToLocation` and `Task_GoToPerformChallenge` tasks from the base game. This alloows it to both direct an Agent to a location to perform a Ritual at that location, and to consider SafeMove requirements.
+
+It will also cancel moving towards a challenge if it becomes inaccessible or unavailable for any reason.
 
 ## randStore
 As part of the AgentAI system, the Community Library has a store for random numbers. These numbers are stored by a UA, ChallengeData and string.
