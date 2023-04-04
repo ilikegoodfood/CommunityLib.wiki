@@ -1,5 +1,7 @@
 # Universal Agent AI
-The `AgentAI` class contains a pre-built Agent AI with a wide variety of control features. It utilizes the AIChallenge data class to allow each agent type to have unique profile, validity and utility functions for each challenge type, as well as the ability to validate Rituals against all locations on the map.
+The `AgentAI` class contains a pre-built Agent AI with a wide variety of control features. It utilizes the [`AIChallenge` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/AIChallenge.cs) to allow each agent type to have unique profile, validity and utility functions for each challenge type, as well as the ability to validate Rituals against all locations on the map.
+
+See the [AIChallenge page](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#aichallenge).
 
 It also makes use of the `ControlParameters` struct to control many aspects of the AI's behaviour, such as whether it should use challenge and or unit profile to choose from only visible challenges and units.
 
