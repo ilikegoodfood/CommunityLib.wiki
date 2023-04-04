@@ -5,8 +5,8 @@ For details of the hooks, see the [Hooks page](https://github.com/ilikegoodfood/
 
 These changes are as follows:
 
-* The Next and Previous buttons now check the HolyOrder's `isGone()` function, and will not cycle to a dead relgiion. If you are viewing the religion screen for a dead relgiion, both buttons will bring you to the screen of the first living relgion.
-* The Popoup Holy Order will now check if the HolyOrder subclass has hidden the following inherited functions (using the `new` keyword), and call those preferentially: `computeInfluenceDark`, `computeInfluenceHuman`, and `processIncome`.
+* The Next and Previous buttons now check the HolyOrder's `isGone()` function, and will not cycle to a dead religion. If you are viewing the religion screen for a dead relgiion, both buttons will bring you to the screen of the first living relgion.
+* The Popoup Holy Order will now check if the HolyOrder subclass has hidden the following inherited functions (using the `new` keyword), and call those preferentially: `computeInfluenceDark`, `computeInfluenceHuman`, and `processIncome`. Make sure to replace them if your religion's influence gain does not behave in the usual way.
 * Through the use of the `onPopupHolyOrder_DisplayInfluenceElder` and `onPopupHolyOrder_DisplayInfluenceHuman` hooks, you can also directly modify the string that displayes the summary of the elder and human influence gain.
 * The budget panel is now dynamically constructed from a combination of `ReasonMsg`s and `CommunityLib.ReasonMsgMax`s. This allows items to be added, removed, or modified before display to the player, through the use of the `onPopupHolyOrder_DisplayBudget` hook.
 * The stats panel is now dynamically constructed from `ReasonMsg`s. This allows items to be added, removed, or modified before display to the player, through the use of the `onPopupHolyOrder_DisplayStats` hook.
