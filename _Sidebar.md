@@ -19,5 +19,5 @@
 [Constructor](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge#constructor) | [Fields](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge#fields)
 ## [UAEN Override AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
-[Task_GoToPerformChallengeAtLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#task_gotoperformchallengeatlocation)
+[Task_GoToPerformChallengeAtLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#task_gotoperformchallengeatlocation)  
 [randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore)
