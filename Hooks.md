@@ -167,7 +167,7 @@ The function that this hook fires after caches if the agent ua has any possible 
 ## Popup Holy Order
 The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
 
-Some of these changes are not hooks, but modifications to the way the game handles certain calls to the HolyOrder class. These changes are both detailed here, and in the Popup Holy Order page.
+Some of these changes are not hooks, but modifications to the way the game handles certain calls to the HolyOrder class. These changes are both detailed here, and in the [Popup Holy Order page](https://github.com/ilikegoodfood/CommunityLib/wiki/Popup-Holy-Order).
 * The Next and previous buttons will not display religions for which `isGone()` returns false.
 * The Popoup Holy Order will now check if the HolyOrder subclass has hidden the following inherited functions (using the `new` keyword), and call those preferentially: `computeInfluenceDark`, `computeInfluenceHuman`, and `processIncome`.
 
