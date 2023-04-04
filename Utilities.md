@@ -1,0 +1,35 @@
+# Utilities
+The Community Library also includes a number of small utilities. These are detailed here.
+
+## Task_GoToPerformChallengeAtLocation
+```csharp
+Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, bool safeMove = false)
+```
+This task combines the functionality of the `Task_GoToLocation` and `Task_GoToPerformChallenge` tasks from the base game. This alloows it to both direct an Agent to a location to perform a Ritual at that location, and to consider SafeMove requirements. It will also cancel moving towards a challenge if it becomes invalid or unavailable for any reason.
+
+## randStore
+As part of the AgentAI system, the Community Library has a store for random numbers. These numbers are stored by a UA, ChallengeData and string.
+```csharp
+Dictionary<UA, Dictionary<ChallengeData, Dictionary<string, double>>> randStore;
+```
+It is accessed using a `setRand` and `tryGetRand` function in the Community Library's ModKernel (ModCore). If you wish to have a random element to the profile, utility, or validity of an AIChallenge, as is used by the UAEN_Vampire AI, you can store the random variable created in the randStore. This prevents the variable from changing each time the agent is clicked on.
+
+Values in the randStore are persistant across saves.
+
+Here is an example of it's use, from the utility tag logic included for `ChallengeTags.PreferLocalRandom`:
+```csharp
+case ChallengeTags.PreferLocalRandomized:
+    dist = ua.map.getStepDist(ua.location, challengeData.location);
+    dist -= ModCore.core.tryGetRand(ua, challengeData, "localRand", 1 + Eleven.random.Next(2) + Eleven.random.Next(2));
+    if (ModCore.core.GetAgentAI().isAIRunning())
+    {
+        ModCore.core.setRand(ua, challengeData, "localRand", 1 + Eleven.random.Next(2) + Eleven.random.Next(2));
+    }
+    val = dist * -10;
+    reasonMsgs?.Add(new ReasonMsg("Distance", val));
+    result += val;
+    break;
+```
+Here you can see that the vampire tries to get the random variable for that AIChallenge, which has been assigned the key "localRand", and offers a new value if one is not already defined. Once it has gathered the value, or assigned it if it was unpopulated, it then checks if the AgentAI is currently processing that challenge, and changes the random value for the next time the value will be looked up.
+
+This ensures that the Utility breakdown in the challenge panel on the right hand side of the screen will always show the correct utility value for the next time the vampire chooses which challenge to perform.
