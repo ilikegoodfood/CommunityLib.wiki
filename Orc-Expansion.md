@@ -5,6 +5,9 @@ The Community Library has changed the logic used to determine if an orc society 
 
 The removal of the subsettlement cannot be performed within the `turnTick` function, as the settlement is currently iterating over the subsettlement list (subs). Instead, create a list in your mod core where you can store undesired subsettlements, and remove them in the `onTurnStart` hook.
 
+## Functions
+The following public functions are made available within the Community Library's modKernel (ModCore), to register settlement types, de-register settlement types, and check for a settlement type and its associtaed subsettlement type blacklist.
+
 ```csharp
 bool registerSettlementTypeForOrcExpansion(Type t, List<Type> subsettlementBlacklist = null)
 bool registerSettlementTypeForOrcExpansion(Type t, Type[] subsettlementBlacklist = null)
