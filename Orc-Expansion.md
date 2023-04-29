@@ -9,8 +9,8 @@ The removal of the subsettlement cannot be performed within the `turnTick` funct
 The following public functions are made available within the Community Library's modKernel (ModCore), to register settlement types, de-register settlement types, and check for a settlement type and its associtaed subsettlement type blacklist.
 
 ```csharp
-bool registerSettlementTypeForOrcExpansion(Type t, List<Type> subsettlementBlacklist = null)
-bool registerSettlementTypeForOrcExpansion(Type t, Type[] subsettlementBlacklist = null)
+bool registerSettlementTypeForOrcExpansion(Type t, List<Type> subsettlementBlacklist = null) {}
+bool registerSettlementTypeForOrcExpansion(Type t, Type[] subsettlementBlacklist = null) {}
 ```
 The `registerSettlementTypeForOrcExpansion` functions takes a settlement's exact Type, and a list of subsettlement Types. Settlements of that type will be considered valid to settle on if all other normal settlement constraints are met and the settlement does not contain any subsettlement of any of the subsettlement types passed into the function.
 
