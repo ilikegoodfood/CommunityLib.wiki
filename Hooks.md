@@ -164,6 +164,19 @@ This hook fires when an agent gets the valid list of traits that they can choose
 
 The function that this hook fires after caches if the agent ua has any possible traits left to get, in the 'ua.person.cachedOutOfTraits' boolean. If adding new traits to the list, make sure to set 'cachedOutOfTraits' to false if your trait is still available. If removing traits, make sure to set 'cachedOutOfTraits' to true if trait other than the one you are removing are not available.
 
+## Agent Gain Items
+The Community Library provides the following hook to manipulate agents gaining items.
+
+### interceptReplaceItem
+```csharp
+bool interceptReplaceItem(Person person, Item item, Item newItem, bool obligateHold)
+```
+This hook fires when a non-commandable Agent is considering whether to swap an item in their inventory with a new item of higher level. It recieves the person (person) who is about to make the swap, the item (item) that they are about to get rid of, the item (newItem) that they are about to gain, and a boolean that determines if they must take the new item (obligateHold).
+
+If this hook returns true, the person will not swap the item for the new item, and will instead test against the following item slots.
+
+All instances of this hook will run whenever a non-commandable agent, even those after one which has returned true.
+
 ## Popup Holy Order
 The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
 
@@ -297,3 +310,19 @@ This hook fires when the Community Library's Agent AI has started processing an 
 void onAgentAI_EndOfProcess(UA ua, List<AgentAI.ChallengeData> validChallengeData, AgentAI.ControlParameters controlParams)
 ```
 This hook fires when the Community Library's Agent AI has finished processing an agent. It recieves the agent (ua), a list of AgentAI.ChallengeData structs (validChallengeData), and the boolean control values within an 'AgentAI.ControlParameters' struct (controlParams).
+
+### interceptAgentAI_GetChallengeUtility
+```csharp
+bool interceptAgentAI_GetChallengeUtility(UA ua, AgentAI.ChallengeData challengeData, AgentAI.ControlParameters controlParams, ref double utility, List<ReasonMsg> reasonMsgs)
+```
+This hook fires when the Community Library's Agent AI beings processing processing the utility of a challenge for an agent. It recieves the agent (ua), the AgentAI.ChallengeData (challengeData), the boolean control values within an 'AgentAI.ControlParameters' struct (controlParams), the utility (utility), and a list of ReasonMsgs (reasonMsgs).
+
+If this hook returns true, the rest of the getChallengeutility process will not happen.
+
+All instances of this hook will run whenever an AgentAI runs, even those after one which has returned true.
+
+### onAgentAI_GetChallengeUtility
+```csharp
+double onAgentAI_GetChallengeUtility(UA ua, AgentAI.ChallengeData challengeData, AgentAI.ControlParameters controlParams, double utility, List<ReasonMsg> reasonMsgs)
+```
+This hook fires when the Community Library's Agent AI has finished processing the utility of a challenge for an agent. It recieves the agent (ua), the AgentAI.ChallengeData (challengeData), the boolean control values within an 'AgentAI.ControlParameters' struct (controlParams), the utility (utility), and a list of ReasonMsgs (reasonMsgs), which may be null.
