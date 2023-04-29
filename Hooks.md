@@ -15,6 +15,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Army Battles (Misc.)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-misc)  
 [Get Visible Units](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-visible-units)  
 [Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
+[Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
@@ -164,7 +165,7 @@ This hook fires when an agent gets the valid list of traits that they can choose
 
 The function that this hook fires after caches if the agent ua has any possible traits left to get, in the 'ua.person.cachedOutOfTraits' boolean. If adding new traits to the list, make sure to set 'cachedOutOfTraits' to false if your trait is still available. If removing traits, make sure to set 'cachedOutOfTraits' to true if trait other than the one you are removing are not available.
 
-## Agent Gain Items
+## Agent Gains Items
 The Community Library provides the following hook to manipulate agents gaining items.
 
 ### interceptReplaceItem
