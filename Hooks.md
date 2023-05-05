@@ -16,6 +16,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Get Visible Units](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-visible-units)  
 [Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
 [Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)  
+[Action Taking Monsters](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#action-taking-monsters)
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
@@ -177,6 +178,25 @@ This hook fires when a non-commandable Agent is considering whether to swap an i
 If this hook returns true, the person will not swap the item for the new item, and will instead test against the following item slots.
 
 All instances of this hook will run whenever a non-commandable agent, even those after one which has returned true.
+
+## Action Taking Monsters
+`SG_ActionTakingMonsters` is the parent class for DeepOne and Orc social groups. It contains code for choosing between national actions in the `turnTick()`, with the action list being populated in the subclasses.
+
+The Community Library provides the folowing hooks for interacting with these action lists.
+
+**NOTE:** Any mod that makes a subclass of `SG_ActionTakingMonsters`, and makes sure to use the `base.turnTick()` in its `turnTick()` function, will automatically be linked to these hooks.
+
+### populatingMonsterActions
+```csharp
+void populatingMonsterActions(SG_ActionTakingMonster monster, List<MonsterAction> actions)
+```
+This hook fires immediately after an action taking monster social group populates it's list of possible actions (of Type `MonsterAction`). It recieves the action taking monster social group (monster), and the list of monster actions (actions).
+
+### populatingMonsterActions
+```csharp
+void onActionTakingMonster_getUtility(SG_ActionTakingMonster monster, MonsterAction action, double utility, List<ReasonMsg> reasonMsgs)
+```
+This hook fires after an action taking monster social group gets the utility of a monster action. It recieves the action taking monster social group (monster), the monster action (action), the utility score (utility) and the list of reason messages (reasonMsgs), and returns the utility value.
 
 ## Popup Holy Order
 The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
