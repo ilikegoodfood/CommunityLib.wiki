@@ -9,6 +9,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 
 **Sections**  
 [Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death)  
+[Raze Location](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#raze-location)  
 [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
 [Army Battles (Battle Cycle)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battles-battle-cycle)  
 [Army Battles (Retreat and Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
@@ -39,6 +40,15 @@ All instances of this hook will run whenever a unit is instructed to die, even t
 void onUnitDeath_StartOfProcess(Unit u, string v, Person killer)
 ```
 This hook fires when a unit is instructed to die, but after the interceptUnitDeath hook. It recieves the Unit (u), a string representation of the cause (v), and the person, if applicable, that casued their death (killer).
+
+## Raze Location
+The Community Library introduces the following hook for performing custom actions while a location is being razed.
+
+### onRazeLocation_StartOfProcess
+```csharp
+void onRazeLocation_StartOfProcess(UM um)
+```
+This hook fires each turn while a military unit is razing a settlement, after validating that the task is still valid. It recieves the military unit that is performing the task (um).
 
 ## Settlement Destruction
 The Community Library introduces the following hooks for interacting with the destruction of a settleemnt.
