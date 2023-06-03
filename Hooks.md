@@ -83,16 +83,22 @@ void onArmyBattleCycle_StartOfProcess(BattleArmy battle)
 This hook fires at the beginning of a cycle of an army battle, but after the interceptArmyBattleCycle hook. It recieves the battle (battle) that is about to undergo its cycle.
 
 ### onArmyBattleCycle_ComputeAdvantag
-```cshaarp
+```csharp
 double onArmyBattleCycle_ComputeAdvantage(BattleArmy battle, double advantage)
 ```
 This hook fires when an army battle cycle computes which side has a command advantage. It recieves the army battle (battle), and the calculated advantage (advantage), pre-constraint. It returns the calculated advantage as a double, which is then constrained to a value between 2.0 and -2.0, inclusively.
+
+### onArmyBattleCycle_DamageCalculated
+```csharp
+int onArmyBattleCycle_DamageCalculated(BattleArmy batle, int dmg, UM unit, UM target)
+```
+This hook fires when an army battle cycle calculates the damage that a unit will do to its target on the opposed side of the battle. It recieves the army battle (battle), the damage that will be dealt (dmg), the unit dealing the damage (unit), and the unit that will recieve the damage (target). It returns the damage that will be dealt.
 
 ### onArmyBattleCycle_AllocateDamage
 ```csharp
 void onArmyBattleCycle_AllocateDamage(BattleArmy battle, List<UM> units, int[] dmgs)
 ```
-This hook fires when an army battle has allocated damage to the military units fighting on a side, but before the damage is applied. It recieves the army battle (battle), the list of units (units) that are about to recieve damage, and an integer array of the damage that the units are about to recieve (dmgs). These values are matched by index.
+This hook fires when an army battle has allocated damage to the military units fighting on a side, but before the damage is applied. It recieves the army battle (battle), the list of units (units) that are about to recieve damage, and an integer array of the total damage that the units are about to recieve (dmgs). These values are matched by index.
 
 ### onArmyBattleCycle_EndOfProcess
 ```csharp
@@ -115,7 +121,7 @@ void onArmyBattleTerminated(BattleArmy battle, List<UM> victorUnits, List<UA> vi
 ```
 This hook fires when a battle is ended as a consequence of the last military unit on one of the sides moving out of the battle, after the unit is removed from the battle's data. It recieves the battle (battle) that has just been terminated, a list of remaining military units (victorUnits), a list of remaining agents commanding the remaining side (victorComs), and the military unit who fled the battle (u).
 
-If neither side has any surviving units, an error has occured, and the lists of units and agents will all be empty.
+If neither side has any surviving units, an error has occured, and the lists of surviving victorious units and agents (victorUnits and victorComs) will both be empty.
 
 ### onArmyBattleVictory
 ```csharp
@@ -125,7 +131,7 @@ This hook fires when an army battle has been won, by one side having zero remain
 
 If a battle is won as a consequence of units being killed, or retreating, between cycles, the defeatedUnits and defeatedComs lists will be empty.
 
-If neither side has any surviving units, an error has occured, and the lists of units and agents will all be empty.
+If neither side has any surviving units, the lists of surviving victorious units and agents (victorUnits and victorComs) will all be empty, and the list of defeated units and agents (defeatedUnits and defeatedComs) will contain all units and agents that were alive and in battle at the start of the battle cycle.
 
 ## Army Battle (Misc.)
 This batch of hooks covers miscellaneous cases. There is currently only one hook here.
@@ -134,7 +140,9 @@ This batch of hooks covers miscellaneous cases. There is currently only one hook
 ```csharp
 int onUnitReceivesArmyBattleDamage(BattleArmy battle, UM u, int dmg)
 ```
-This hook fires when a military unit is about to recieve damage in an army battle. It recieves the army battle (battle), the military unit (u), and the damage it is about to recieve (dmg). It returns the calculated damage value damage value as an int.
+This hook fires when a military unit is about to recieve damage in an army battle. It recieves the army battle (battle), the military unit (u), and the total damage it is about to recieve (dmg). It returns the damage the unit is about to recieve as an int.
+
+The damage that the unit is about to recieve is the total of all damage sources being applied to that unit in that battle cycle. This hook does not fire for each individual damage source. If you wish to modify the damage sources individually, use the `onArmyBattleCycle_DamageCalculated` hook.
 
 ## Get Visible Units
 The Community Library provides the following hooks for modifying the list of units that a given unit can see.
