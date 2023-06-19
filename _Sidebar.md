@@ -22,4 +22,4 @@
 ## [Orc Expansion](https://github.com/ilikegoodfood/CommunityLib/wiki/Orc-Expansion)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
 [Task_GoToPerformChallengeAtLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#task_gotoperformchallengeatlocation)  
-[randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore)
+[randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore) | [Cheat Codes](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes)
