@@ -35,3 +35,16 @@ case ChallengeTags.PreferLocalRandomized:
 Here you can see that the vampire tries to get the random variable for that AIChallenge, which has been assigned the key "localRand", and offers a new value if one is not already defined. Once it has gathered the value, or assigned it if it was unpopulated, it then checks if the AgentAI is currently processing that challenge, and changes the random value for the next time the value will be looked up.
 
 This ensures that the Utility breakdown in the challenge panel on the right hand side of the screen will always show the correct utility value for the next time the vampire chooses which challenge to perform.
+
+## Cheat Codes
+The Community Librray includes a small but growing number of custom cheat codes to make testing your mods faster and easier.
+
+### influenceElder
+The `influenceElder [number]` cheat code can be used on any location with a holy order or any agent or unit belonging to a holy order.
+When used without supplying a number, it sets the elder influence over that holy order to the maximum, same as the base game's `holyInf` cheat code.
+When used with a number, it increases, or decreases, the elder influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
+
+### influenceHuman
+The `influenceHuman [number]` cheat code can be used on any location with a holy order or any agent or unit belonging to a holy order.
+When used without supplying a number, it sets the human influence over that holy order to maximum.
+When used with a number, it increases, or decreases, the human influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
