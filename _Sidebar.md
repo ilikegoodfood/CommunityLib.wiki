@@ -21,7 +21,7 @@
 [Constructor](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge#constructor) | [Fields](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge#fields)
 ## [UAEN Override AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI)
 ## [Orc Expansion](https://github.com/ilikegoodfood/CommunityLib/wiki/Orc-Expansion)
-## [Temporary Powers](https://github.com/ilikegoodfood/CommunityLib/wiki/Temporary-Powers)
+## [Conditional Powers](https://github.com/ilikegoodfood/CommunityLib/wiki/Temporary-Powers)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
 [Task_GoToPerformChallengeAtLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#task_gotoperformchallengeatlocation)  
 [randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore) | [Cheat Codes](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes)
