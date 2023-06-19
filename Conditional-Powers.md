@@ -1,4 +1,4 @@
-# Temporary Powers
+# Conditional Powers
 The Community Library has implemented a simple system for temporary powers, such as powers gained through a Holy Tenet, special subsettlement, or from any other source.
 
 ## Power_Temporary
