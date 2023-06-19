@@ -19,6 +19,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)  
 [Action Taking Monsters](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#action-taking-monsters)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
+[Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
 
@@ -256,6 +257,15 @@ The message is displayed in the left hand panel of the budget screen, and the va
 void onPopupHolyOrder_DisplayStats(HolyOrder order, List<ReasonMsg> msgs)
 ```
 This hook fires when a relgiion is viewed in the religion screen. It recieves the holy order (order), and the list of reason messages (msgs) that is used to compile the stats displayed in the top left (acolytes, worshippers, etc.).
+
+## Tenets
+The Community Librray provides the following hook for the HolyTenet System.
+
+### onPlayerInfluenceTenet
+```csharp
+void onPlayerInfluenceTenet(HolyOrder order, HolyTenet tenet)
+```
+This hook fires just after a player influences a HolyTenet from the Holy Order UI. It recieves the holy order (order), and the holy tenet (tenet).
 
 ## UIScroll_Unit
 `UIScroll_Unit` is the UI panel that shows up on the right hand side of the screen, showing the availables tasks and utility scores, of AI units, or the possible challenges and tasks that a commandable unit can perform.
