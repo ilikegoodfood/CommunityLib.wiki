@@ -11,8 +11,10 @@ The `updateState` function must be overriden by a subtype of `Power_Temporary` a
 **Note:** If the power is only being added, and never removed again, then you can store the logic in the action that grants the power, and simply have the `updateState()` function call the `addPower()` function.
 
 ## HolyTenet_PowerSource
-The `HolyTenet_PowerSource` class is a subclass of `HolyTenet`. It contains the `static List<Powers_Temporary> powers` variable, and the `getPowers` virtual function.
+The `HolyTenet_PowerSource` class is a subclass of `HolyTenet`. It contains the `static List<Powers_Temporary> powers` variable, and the `populatePowers` and `getPowers` virtual functions.
 
-Each turn, and whenever a power is influence by the player, the Community Library will iterate over all `Power_Temporary`s is the powers list of each tenet that is a subtype of `HolyTenet_PowerSource` in the game, and call their `updateState` functions.
+Due to issues around saving, loading, and starting multiple games without relaunching the game in-between, you must add any instances of `Power_Temporary` subclasses to the `powers` list in an override of the `populatePowers` function.
+
+In the `turnStart` hook, the Community Library iterates over all Holy Orders, getting all tenets that are subtypes of `HolyTenet_PowerSource`, and calls the `updateState()` for each `Power_Temporary` in the tenet's `powers` list.
 
 Since the powers variable is `static`, the community library will only go through the list for the first instance of each `Type` of `HolyTenet_PowerSource`.
