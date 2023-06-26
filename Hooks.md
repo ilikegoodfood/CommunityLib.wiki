@@ -8,6 +8,7 @@ Once this is done, you will then need to register your new class instance with t
 To register your hooks class instance, call the `RegisterHooks` function in the CommunityLibrary's ModCore class, the Community Library's ModKernel.
 
 **Sections**  
+[Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
 [Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death)  
 [Raze Location](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#raze-location)  
 [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
@@ -22,6 +23,29 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
+
+## Pathfinding
+The Community Library offers the following hooks that interact with the game's pathfinding system. They are designed to be used in conjunction with the delegate-capable pathfinding solution provided within the Community Library, but also work with any other custom pathfinding solution.
+
+###interceptGetPathTo_Location
+```csharp
+Location[] interceptGetPathTo_Location(Location locA, Location locB, Unit u, bool safeMove)
+```
+This hook fires when a patch is requested between two locations. It recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and whether to consider safeMove (safeMove).
+
+If this hook returns any Location[] other than `null`, the rest of the pathFinding process will not happen. Instead, the function will return the array returned by this hook.
+
+All instances of this hook will run whenever a pathfinding call is made, even those after one which has not returned `null`.
+
+###interceptGetPathTo_SocialGroup
+```csharp
+Location[] interceptGetPathTo_SocialGroup(Location loc, SocialGroup sg, Unit u, bool safeMove)
+```
+This hook fires when a patch is requested between a location and a social group. It recieves the location the path is from (loc), the social group the path is trying to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and whether to consider safeMove (safeMove).
+
+If this hook returns any Location[] other than `null`, the rest of the pathFinding process will not happen. Instead, the function will return the array returned by this hook.
+
+All instances of this hook will run whenever a pathfinding call, even those after one which has not returned `null`.
 
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
