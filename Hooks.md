@@ -27,7 +27,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 ## Pathfinding
 The Community Library offers the following hooks that interact with the game's pathfinding system. They are designed to be used in conjunction with the delegate-capable pathfinding solution provided within the Community Library, but also work with any other custom pathfinding solution.
 
-###interceptGetPathTo_Location
+### interceptGetPathTo_Location
 ```csharp
 Location[] interceptGetPathTo_Location(Location locA, Location locB, Unit u, bool safeMove)
 ```
@@ -37,7 +37,7 @@ If this hook returns any Location[] other than `null`, the rest of the pathFindi
 
 All instances of this hook will run whenever a pathfinding call is made, even those after one which has not returned `null`.
 
-###interceptGetPathTo_SocialGroup
+### interceptGetPathTo_SocialGroup
 ```csharp
 Location[] interceptGetPathTo_SocialGroup(Location loc, SocialGroup sg, Unit u, bool safeMove)
 ```
