@@ -25,13 +25,18 @@ public struct ControlParameters
 
     public bool respectChallengeVisibility;
     public bool respectDanger;
+    public bool respectArmyIntercept;
     public bool respectChallengeAlignment;
+    public bool respectTags;
+    public bool respectTraits;
     public bool valueTimeCost;
 
     public bool includeDangerousFoe;
     public bool includeNotHolyTask;
 
     public Func<Location[], Location, Unit, bool> pathfindingDeligate;
+
+    public DebugProperties debugProperties;
 
     public void setDefaults()
     {
@@ -40,13 +45,17 @@ public struct ControlParameters
 
         respectChallengeVisibility = false;
         respectDanger = true;
+        respectArmyIntercept = true;
         respectChallengeAlignment = false;
+        respectTags = true;
+        respectTraits = true;
         valueTimeCost = false;
 
         includeDangerousFoe = true;
         includeNotHolyTask = false;
 
         pathfindingDeligate = null;
+        debugProperties = DebugProperties.newOff();
 }
 
     /// <summary>
@@ -67,11 +76,14 @@ The Control Parameters struct stores a number of booleans that are used to deter
 * `forceSafeMove` - If true, the AI will assume that the agent requires a safeMove path to all challenges, regardless of the AIChallenge's own safeMove value.
 * `respectChallengeVisibility` - If true, the AgentAI will only consider challenges, or locations for rituals, such that the challenge or ritual is visible to it. This makes use of the Profile system.
 * `respectDanger` - If true, the AgentAI will account for danger when deciding to eprform a challenge.
+* `respectArmyIntercept` - If true, the AgentAI will account for an agent being intercepted by a hostile army at the challenge location.
 * `respectChallengeAlignment` - If true, the Agent will consider the `isGoodTernary` of the challenge when deciding if it should be considered. Evil agents will not perform good challenges, and uncorrupted or unenshadowed good agents will not perform evil challenges.
+* `respectTraits` - If true, the Agent AI will check an agent's traits for traits that modify the utility of tasks.
 * `valueTimeCost` - If true, the time AgentAI will utilize the Time Divisor utility modifier used by good agents. This will also show up correctly in the utility UI popup, on the right hand side of thhe screen.
 * `includeDangerousFoe` - If true, the AgentAI will consider dangerous foes to be valid for attack interactions. The normal utility penalties for dangerous foes will apply.
 *  `includeNotHolyTask` - If true, the utility of tasks will be effected by the 'Not Holy Task' that Acolytes use to bias them towards doing only holy tasks.
 *  `pathfindingDeligate` - If not null, the AI will use the Community Library's [pathfinding solution](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding), with this delegate, to check that it can reach a given challenge. If null, it will instead use the base game's `getPathTo` function.
+* `debugProperties` - If `debugProperties.debug`, and any of the other debug control booleans, are true, the appropriate debug messages will be printed to the games log file, irrespective of the Agent AI's overall debug status.
 
 When registering an Agent Type to the AgentAI, make sure that you have correctly configured the ControlParameters.
 
