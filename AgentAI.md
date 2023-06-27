@@ -18,25 +18,36 @@ Once registered, you can assign AI Challenges to that agent type using either th
 
 ## Control Parameters
 ```csharp
-
 public struct ControlParameters
 {
+    public bool considerAllChallenges;
+    public bool forceSafeMove;
+
     public bool respectChallengeVisibility;
     public bool respectDanger;
     public bool respectChallengeAlignment;
     public bool valueTimeCost;
 
     public bool includeDangerousFoe;
+    public bool includeNotHolyTask;
+
+    public Func<Location[], Location, Unit, bool> pathfindingDeligate;
 
     public void setDefaults()
     {
+        considerAllChallenges = false;
+        forceSafeMove = false;
+
         respectChallengeVisibility = false;
         respectDanger = true;
         respectChallengeAlignment = false;
         valueTimeCost = false;
 
         includeDangerousFoe = true;
-    }
+        includeNotHolyTask = false;
+
+        pathfindingDeligate = null;
+}
 
     /// <summary>
     /// Returns a new instance of InputParams with the following default values: respectChallengeAlignment = false; respectUnitVisibility = false; respectDanger = true; respectChallengeAlignment = false; valueTimeCost = false;
@@ -52,11 +63,15 @@ public struct ControlParameters
 ```
 The Control Parameters struct stores a number of booleans that are used to determine the behaviou of the AI, along with a function `ControlParameters.newDefault()` which returns a new instance of ControlParameters with defaults setup for UAEN agent types.
 
+* `considerAllChallenges` - If true, the AI will use the base profile, validity, and utility functions of challenge Types for which it has not been given an AIChallenge. Rituals for which an AIChallenge has not been provided can only be tested against the agent's own location, not against all locations.
+* `forceSafeMove` - If true, the AI will assume that the agent requires a safeMove path to all challenges, regardless of the AIChallenge's own safeMove value.
 * `respectChallengeVisibility` - If true, the AgentAI will only consider challenges, or locations for rituals, such that the challenge or ritual is visible to it. This makes use of the Profile system.
 * `respectDanger` - If true, the AgentAI will account for danger when deciding to eprform a challenge.
 * `respectChallengeAlignment` - If true, the Agent will consider the `isGoodTernary` of the challenge when deciding if it should be considered. Evil agents will not perform good challenges, and uncorrupted or unenshadowed good agents will not perform evil challenges.
 * `valueTimeCost` - If true, the time AgentAI will utilize the Time Divisor utility modifier used by good agents. This will also show up correctly in the utility UI popup, on the right hand side of thhe screen.
 * `includeDangerousFoe` - If true, the AgentAI will consider dangerous foes to be valid for attack interactions. The normal utility penalties for dangerous foes will apply.
+*  `includeNotHolyTask` - If true, the utility of tasks will be effected by the 'Not Holy Task' that Acolytes use to bias them towards doing only holy tasks.
+*  `pathfindingDeligate` - If not null, the AI will use the Community Library's [pathfinding solution](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding), with this delegate, to check that it can reach a given challenge. If null, it will instead use the base game's `getPathTo` function.
 
 When registering an Agent Type to the AgentAI, make sure that you have correctly configured the ControlParameters.
 
