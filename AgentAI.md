@@ -58,10 +58,6 @@ public struct ControlParameters
         debugProperties = DebugProperties.newOff();
 }
 
-    /// <summary>
-    /// Returns a new instance of InputParams with the following default values: respectChallengeAlignment = false; respectUnitVisibility = false; respectDanger = true; respectChallengeAlignment = false; valueTimeCost = false;
-    /// </summary>
-    /// <returns></returns>
     public static ControlParameters newDefault()
     {
         ControlParameters result = new ControlParameters();
