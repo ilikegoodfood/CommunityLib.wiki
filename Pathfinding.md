@@ -4,8 +4,8 @@ The Community Library provides a clone of the base game's pathfinding algorithm.
 ## The Solution
 The getPathTo functions:
 ```csharp
-Location[] getPathTo(Location locA, Location locB, Func<Location[], Location, Unit, bool> delegate, Unit u = null)
-Location[] getPathTo(Location locA, SocialGroup sg, Func<Location, Unit, bool> deligate, Unit u = null)
+Location[] getPathTo(Location locA, Location locB, Func<Location[], Location, Unit, bool> pathfindingDelegate, Unit u = null)
+Location[] getPathTo(Location locA, SocialGroup sg, Func<Location, Unit, bool> pathfindingDelegate, Unit u = null)
 ```
 
 A dependent mod can call the Community Library's pathfinding function like so:
