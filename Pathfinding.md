@@ -4,7 +4,7 @@ The Community Library provides a clone of the base game's pathfinding algorithm.
 ## The Solution
 The getPathTo functions:
 ```csharp
-Location[] getPathTo(Location locA, Location locB, Func<Location[], Location, Unit, bool> deligate, Unit u = null)
+Location[] getPathTo(Location locA, Location locB, Func<Location[], Location, Unit, bool> delegate, Unit u = null)
 Location[] getPathTo(Location locA, SocialGroup sg, Func<Location, Unit, bool> deligate, Unit u = null)
 ```
 
@@ -15,7 +15,7 @@ CommunityLib.ModCore.core.pathfinding.getPathTo(/*...enter args here...*/)
 
 The argument list includes a delegate, which must have a fixed list of arguments and a fixed return value. Here is an example delegate that mimics the behaviour of `MoveType.AQUAPHIBIOUS`:
 ```csharp
-public bool deligate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u)
+public bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u)
 {
     return location.isOcean || location.isCoastal;
 }
@@ -23,7 +23,7 @@ public bool deligate_AQUAPHIBIOUS(Location[] currentPath, Location location, Uni
 
 When calling the getPathTo function, you must include a reference to the delegate, like so:
 ```csharp
-ModCore.core.pathfinding.getPathTo(locA, locB, ModCore.core.pathfinding.deligate_AQUAPHIBIOUS, u);
+ModCore.core.pathfinding.getPathTo(locA, locB, ModCore.core.pathfinding.delegate_AQUAPHIBIOUS, u);
 ```
 
 ## Using the Solution
