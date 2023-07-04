@@ -1,13 +1,18 @@
 # Utilities
 The Community Library also includes a number of small utilities. These are detailed here.
 
-## Task_GoToPerformChallengeAtLocation
-```csharp
-Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, bool safeMove = false)
-```
-This task combines the functionality of the `Task_GoToLocation` and `Task_GoToPerformChallenge` tasks from the base game. This alloows it to both direct an Agent to a location to perform a Ritual at that location, and to consider SafeMove requirements.
+## Cheat Codes
+The Community Librray includes a small but growing number of custom cheat codes to make testing your mods faster and easier.
 
-It will also cancel moving towards a challenge if it becomes inaccessible or unavailable for any reason.
+### influenceElder
+The `influenceElder [number]` cheat code can be used on any location with a holy order or any agent or unit belonging to a holy order.
+When used without supplying a number, it sets the elder influence over that holy order to the maximum, same as the base game's `holyInf` cheat code.
+When used with a number, it increases, or decreases, the elder influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
+
+### influenceHuman
+The `influenceHuman [number]` cheat code can be used on any location with a holy order or any agent or unit belonging to a holy order.
+When used without supplying a number, it sets the human influence over that holy order to maximum.
+When used with a number, it increases, or decreases, the human influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
 
 ## randStore
 As part of the AgentAI system, the Community Library has a store for random numbers. These numbers are stored by a UA, ChallengeData and string.
@@ -36,15 +41,23 @@ Here you can see that the vampire tries to get the random variable for that AICh
 
 This ensures that the Utility breakdown in the challenge panel on the right hand side of the screen will always show the correct utility value for the next time the vampire chooses which challenge to perform.
 
-## Cheat Codes
-The Community Librray includes a small but growing number of custom cheat codes to make testing your mods faster and easier.
+## Tasks
+### Task_GoToPerformChallengeAtLocation
+```csharp
+Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, bool safeMove = false)
+Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, Func<Location[], Location, Unit, bool> pathfindingDelegate)
+```
+This task combines the functionality of the `Task_GoToLocation` and `Task_GoToPerformChallenge` tasks from the base game. This alloows it to both direct an Agent to a location to perform a Ritual at that location, and to consider SafeMove requirements.
 
-### influenceElder
-The `influenceElder [number]` cheat code can be used on any location with a holy order or any agent or unit belonging to a holy order.
-When used without supplying a number, it sets the elder influence over that holy order to the maximum, same as the base game's `holyInf` cheat code.
-When used with a number, it increases, or decreases, the elder influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
+It will also cancel moving towards a challenge if it becomes inaccessible or unavailable for any reason.
 
-### influenceHuman
-The `influenceHuman [number]` cheat code can be used on any location with a holy order or any agent or unit belonging to a holy order.
-When used without supplying a number, it sets the human influence over that holy order to maximum.
-When used with a number, it increases, or decreases, the human influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
+If provided a pathfinding delegate, it will use the Community Librray's pathfinding solution with that delegate, otherwise it will use the base game's pathfinding solution.
+
+### Task_GoToWilderness
+```csharp
+Task_GoToWilderness(bool goToLand = false, bool safeMove = false)
+Task_GoToWilderness(Func<Location[], Location, Unit, bool> pathfindingDelegate, bool goToLand = false)
+```
+This task can be used to navigate to a location that Wilderness (owned by no social group). If `goToLand` is `true`, it will navigate to the nearest land wilderness, ignoring oceans that may be closer.
+
+If provided a pathfinding delegate, it will use the Community Librray's pathfinding solution with that delegate, otherwise it will use the base game's pathfinding solution.
