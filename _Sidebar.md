@@ -24,5 +24,5 @@
 ## [Orc Expansion](https://github.com/ilikegoodfood/CommunityLib/wiki/Orc-Expansion)
 ## [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
-[Task_GoToPerformChallengeAtLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#task_gotoperformchallengeatlocation)  
-[randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore) | [Cheat Codes](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes)
+[Cheat Codes](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes) | [randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore)
+[Tasks](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#tasks)  
