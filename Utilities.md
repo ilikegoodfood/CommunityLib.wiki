@@ -42,6 +42,8 @@ Here you can see that the vampire tries to get the random variable for that AICh
 This ensures that the Utility breakdown in the challenge panel on the right hand side of the screen will always show the correct utility value for the next time the vampire chooses which challenge to perform.
 
 ## Tasks
+The tasks presented in this section are not unique to the Community Library, and need not make use of any features unique to the Community Library. They are here simply so that any mod which is already dependant upon the Community Library, for its other features, don't have to waste time re-implementing a commonly needed task.
+
 ### Task_GoToPerformChallengeAtLocation
 ```csharp
 Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, bool safeMove = false)
