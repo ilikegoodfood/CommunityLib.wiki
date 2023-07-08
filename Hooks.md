@@ -75,6 +75,14 @@ void onRazeLocation_StartOfProcess(UM um)
 ```
 This hook fires each turn while a military unit is razing a settlement, after validating that the task is still valid. It recieves the military unit that is performing the task (um).
 
+### onRazeLocation_EndOfProcess
+```csharp
+void onRazeLocation_EndOfProcess(UM um)
+```
+This hook fires each turn while a military unit is razing a settlement, after the task's turnTick has occured. It will not fire if the task becomes invalid. It recieves the military unit that is performing the task (um).
+
+If the settlement being razed was destroyed this turn, the task of the military unit (um) will equal null.
+
 ## Settlement Destruction
 The Community Library introduces the following hooks for interacting with the destruction of a settleemnt.
 
