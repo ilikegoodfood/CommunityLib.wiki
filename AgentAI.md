@@ -277,9 +277,9 @@ public struct DebugProperties
             outputUtility_VisibleAgentsAttack = true;
             outputUtility_VisibleAgentsBodyguard = true;
             outputUtility_VisibleAgentsDisrupt = true;
-            outputValidity_AllTasks = false;
-            outputValidity_ValidTasks = false;
-            outputUtility_ValidTasks = false;
+            outputValidity_AllTasks = true;
+            outputValidity_ValidTasks = true;
+            outputUtility_ValidTasks = true;
             outputUtility_ChosenAction = true;
         }
         else
