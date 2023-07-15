@@ -9,6 +9,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 
 **Sections**  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
+[Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death)  
 [Raze Location](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#raze-location)  
 [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
@@ -46,6 +47,19 @@ This hook fires when a patch is requested between a location and a social group.
 If this hook returns any Location[] other than `null`, the rest of the pathFinding process will not happen. Instead, the function will return the array returned by this hook.
 
 All instances of this hook will run whenever a pathfinding call, even those after one which has not returned `null`.
+
+## Events
+The Community Library provides the following hooks that allow dependent mods to modify the processing of events.
+
+### onEvent_IsLocationElderTomb
+```csharp
+bool onEvent_IsLocationElderTomb(Location location)
+```
+This hook fires when an event checks if a location is the location of the Elder Tomb. It only fires if the location's settlement is not an instance of `Set_TombOfGods`, or a subclass thereof. It recieves the Location beibng checked (location) and returns whether the location should be considered to be the elder tomb.
+
+This hook is not called to determine whether a graphical hex should display a property overlay for an atypical Elder Tomb. If you wish your atypical Elder Tomb to not display a property overlay, of if you wish it to display a speciifc property overlay, use the base game's `onGraphicalHexUpdated` hook instead.
+
+No hook after the first hook to return true will be called.
 
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
