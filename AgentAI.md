@@ -11,6 +11,8 @@ It also makes use of several structs that store data vital to the Agent AI's ope
 - The `ControlParameters` struct provides controls, in the form of boolean values, many aspects of the AI's behaviour, such as whether it should use challenge and or unit profile to choose from only visible challenges and units.
 - The `debugProperties` struct provides the ability to have certain data from the Agent AI printed to the player log. This can be useful when developing an agent AI, but should always be disabled for public releases.
 
+These structs are listed [at the end of this page, in the Structs section](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#structs).
+
 In order to make use of the Agent AI, you must create an instance of AIData, populate it with AIChallenges, AITasks, and define the ControlParameters, and then register it to the Community Library by using one of the `RegisterAgentType` functions defined in the AgentAI class.
 
 **Note 1:** Registering an agent type to the Community Library's Agent AI does not automatically run the AI for that agent type. The agent type's `turnTickAI` function must call the Agent AI's `turnTickAI` function. See [turnTickAI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI#turntickai) for more details.
@@ -60,10 +62,11 @@ The functions provided to manipulate the agent Ais are all included in the [`Age
 In addition to the above functions, which are used to setup the AgentAI, or modify an AIChallenge added by another mod, the Agent AI is also supported by a [full set of hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai).
 
 **NOTE:** To avoid duplicate AIChallenges or AITasks for any given challenge or task type, do not directly add to the AIChallenge or AITask lists in the AIData returned by `TryGetAgentType`. Always use `AddChallengeToAgentType` instead.
+
 ## Structs
 The structs described in this section arecentral to the operation of the Community Library's Agent AI.
 
-## AIData
+### AIData
 ```csharp
 public struct AIData
 {
