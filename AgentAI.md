@@ -1,4 +1,4 @@
-# Universal Agent AI
+# Universal Agent AI (Re‐Write In Progress)
 The [`AgentAI` class](https://github.com/ilikegoodfood/CommunityLib/blob/v1.4.00/CommunityLib/AgentAI.cs) contains a pre-built Agent AI with a wide variety of control features. It utilizes the [`AIChallenge` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/AIChallenge.cs), and [`AITask` class](https://github.com/ilikegoodfood/CommunityLib/blob/v1.4.00/CommunityLib/AITask.cs), as intermediates between the Universal Agent AI and the tasks and challenges in the base game.
 
 By using these intermediates, each agent type can have unique profile, validity and utility functions for each challenge and task type, as well as the ability to validate Rituals against all locations on the map.
