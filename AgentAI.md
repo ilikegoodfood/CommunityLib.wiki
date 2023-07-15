@@ -1,20 +1,37 @@
 # Universal Agent AI
-The `AgentAI` class contains a pre-built Agent AI with a wide variety of control features. It utilizes the [`AIChallenge` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/AIChallenge.cs) to allow each agent type to have unique profile, validity and utility functions for each challenge type, as well as the ability to validate Rituals against all locations on the map.
+The [`AgentAI` class](https://github.com/ilikegoodfood/CommunityLib/blob/v1.4.00/CommunityLib/AgentAI.cs) contains a pre-built Agent AI with a wide variety of control features. It utilizes the [`AIChallenge` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/AIChallenge.cs), and [`AITask` class](https://github.com/ilikegoodfood/CommunityLib/blob/v1.4.00/CommunityLib/AITask.cs), as intermediates between the Universal Agent AI and the tasks and challenges in the base game.
 
-See the [AIChallenge page](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge).
+By using these intermediates, each agent type can have unique profile, validity and utility functions for each challenge and task type, as well as the ability to validate Rituals against all locations on the map.
 
-It also makes use of the `ControlParameters` struct to control many aspects of the AI's behaviour, such as whether it should use challenge and or unit profile to choose from only visible challenges and units.
+See the [AIChallenge page](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge) for a breakdown of the class.  
+See the [AITask page](https://github.com/ilikegoodfood/CommunityLib/wiki/AITask) for a breakdown of the class.
 
-In order to make use the of the AgentAI, you must first register the unit type that you wish to control with it.
+It also makes use of several structs that store data vital to the Agent AI's operation:
+- The `AIData` struct contains the data that makes up the AI for a given agent type, includingthe agent type, all `AIChallenge`s, all `AITask`s, and the `ControlParameters` struct.
+- The `ControlParameters` struct provides controls, in the form of boolean values, many aspects of the AI's behaviour, such as whether it should use challenge and or unit profile to choose from only visible challenges and units.
+- The `debugProperties` struct provides the ability to have certain data from the Agent AI printed to the player log. This can be useful when developing an agent AI, but should always be disabled for public releases.
 
-**Note 1:** The valid and validFor functionality in the AIChallenge is there to control how the AI sees and chooses challenges, but if the challenge that it chooses is invalid, it will still abort the challenge on the challenge's turnTick.
+In order to make use of the AGent AI, you must create an instance of AIData, populate it with AIChallenges, AITasks, and define the ControlParameters, and then register it to the Community Library by using one of the `RegisterAgentType` functions defined in the AgentAI class.
+
+**Note 1:** Registering an agent type to the Community Library's Agent AI does not automatically run the AI for that agent type. The agent type's `turnTickAI` function must call the Agent AI's `turnTickAI` function.
+
+**Note 2:** The valid and validFor functionality in the AIChallenge is there to control how the AI sees and chooses challenges, but if the challenge that it chooses is invalid, the agent will still abort the challenge on the challenge's turnTick.
 
 ## Registering an Agent Type
+There are four overloads of the `AgentAI.RegisterAgentType` that allow you to register an agent type to the Community Library's Agent AI. These functions allow the agent AI to be assigned with different levels of data, so you can take your pick to best suit your workflow. The recommended overload is the presented first in the fllowing list:
+```csharp
+bool RegisterAgentType(Type tAgent, AIData aiData)
+bool RegisterAgentType(Type tAgent, ControlParameters control)
+bool RegisterAgentType(Type tAgent, List<AIChallenge> aiChallenges, List<AITask> aiTasks, ControlParameters control)
+bool RegisterAgentType(Type tAgent, AIChallenge[] aiChallenges, AITask[] aiTasks, ControlParameters control)
+```
+All overloads of the `RegisterAGentType` function will return false if the provided type is not a subclasss of Unit, or if the agent type has already been registered by a different mod.
+
+The minimum amount of data required is the agent type and the control parameters for that agent type. These parameters can still be modified after registration.
+
+The maximum amount of data that you pass in is a complete instance of AIData. All of the values stored within the AIData struct can still be modified after registration.
+
 `bool AgentAI.RegisterAgentType(Type t, ControlParameters control)` recieves a type, and an instance of the COntrolParameters struct. It validates that the type passed to it is a subtype of `UA`, stores the control parameters, and creates a list of AIChallenges that are linked to it.
-
-If the type passed to it is not an agent, a subclass of `UA`, or has already been registered by a different mod, the function returns false.
-
-Once registered, you can assign AI Challenges to that agent type using either the `AddChallengeToAgentType` or `AddChallengesToAgentType` functions. See [Manipulating an Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI#manipulating-an-agent-ai) for details.
 
 ## Control Parameters
 ```csharp
@@ -83,7 +100,9 @@ The Control Parameters struct stores a number of booleans that are used to deter
 
 When registering an Agent Type to the AgentAI, make sure that you have correctly configured the ControlParameters.
 
-Also, be aware that these parameters are fixed for all agents of that type. It is possible to use the [AgentAI hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai) to dynamically change these parameters for some agents of that type, but it is not recommended. To do so, use the `onAgentAI_StartOfProcess` hook to change it for that unit, and then change it back to the general configuration in the `onAgentAI_EndOfProcess` hook.
+Also, be aware that these parameters are fixed for all agents of that type. It is possible to use the [AgentAI hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai), or the agent's own `turnTickAI` function, to dynamically change these parameters for some agents of that type. To do so, use the agent's own `turnTickAI` function, or, if you do not have the ability to edit that function, the `onAgentAI_StartOfProcess` hook, to change it for that specific agent.
+
+If you do this, make sure to change it back to the general configuration in the `onAgentAI_EndOfProcess` hook.
 
 ## Manipulating an Agent AI
 The functions provided to manipulate the agent Ais are all included in the [`AgentAI` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/AgentAI.cs). The most common ones that you will need to know are as follows:
