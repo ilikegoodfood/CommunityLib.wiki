@@ -17,9 +17,11 @@ When used with a number, it increases, or decreases, the human influence over th
 ## randStore
 As part of the AgentAI system, the Community Library has a store for random numbers. These numbers are stored by a UA, ChallengeData and string.
 ```csharp
-Dictionary<UA, Dictionary<ChallengeData, Dictionary<string, double>>> randStore;
+Dictionary<Unit, Dictionary<object, Dictionary<string, double>>> randStore;
 ```
-It is accessed using a `setRand` and `tryGetRand` function in the Community Library's ModKernel (ModCore). If you wish to have a random element to the profile, utility, or validity of an AIChallenge, as is used by the UAEN_Vampire AI, you can store the random variable created in the randStore. This prevents the variable from changing each time the agent is clicked on.
+It is accessed using a `setRand` and `tryGetRand` function in the [Community Library's ModKernel](https://github.com/ilikegoodfood/CommunityLib/blob/v1.4.00/CommunityLib/ModCore.cs). If you wish to have a random element to the profile, utility, or validity of an challenge, task or any other value associtaed with a unit, as is used by the `UAEN_Vampire` AI, you can store the random variable created in the randStore. This prevents the variable from changing each time the agent is clicked on.
+
+You will need a means of determining whether the function is being called for display purposes, or if it should be updated. The Community Library's Agent AI uses an `aiRunning` variable for this purpose. You will need your own if it is being used in a different context.
 
 Values in the randStore are persistant across saves.
 
