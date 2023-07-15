@@ -13,7 +13,7 @@ It also makes use of several structs that store data vital to the Agent AI's ope
 
 In order to make use of the AGent AI, you must create an instance of AIData, populate it with AIChallenges, AITasks, and define the ControlParameters, and then register it to the Community Library by using one of the `RegisterAgentType` functions defined in the AgentAI class.
 
-**Note 1:** Registering an agent type to the Community Library's Agent AI does not automatically run the AI for that agent type. The agent type's `turnTickAI` function must call the Agent AI's `turnTickAI` function.
+**Note 1:** Registering an agent type to the Community Library's Agent AI does not automatically run the AI for that agent type. The agent type's `turnTickAI` function must call the Agent AI's `turnTickAI` function. See [turnTickAI]()
 
 **Note 2:** The valid and validFor functionality in the AIChallenge is there to control how the AI sees and chooses challenges, but if the challenge that it chooses is invalid, the agent will still abort the challenge on the challenge's turnTick.
 
@@ -33,21 +33,6 @@ The maximum amount of data that you pass in is a complete instance of AIData. Al
 
 `bool AgentAI.RegisterAgentType(Type t, ControlParameters control)` recieves a type, and an instance of the COntrolParameters struct. It validates that the type passed to it is a subtype of `UA`, stores the control parameters, and creates a list of AIChallenges that are linked to it.
 
-## Manipulating an Agent AI
-The functions provided to manipulate the agent Ais are all included in the [`AgentAI` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/AgentAI.cs). The most common ones that you will need to know are as follows:
-* `bool AddChallengeToAgentType(Type t, AIChallenge aiChallenge)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type.
-* `bool AddChallengesToAgentType(Type t, List<AIChallenge> newAIChallenges)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type for *ALL* of the AIChallenges provided.
-* `bool AddChallengesToAgentType(Type t, AIChallenge[] newAIChallenges)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type for *ALL* of the AIChallenges provided.
-* `bool AddTaskToAgentType(Type tAgent, AITask aiTask)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AITask for the same task type has already been assigned to that agent type.
-* `bool AddTasksToAgentType(Type t, List<AITask> aiTasks)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AITAsk has already been assigned to that agent type for *ALL* of the `AITask`s provided.
-* `bool AddTasksToAgentType(Type tAgent, AITask[] aiTasks)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AITAsk has already been assigned to that agent type for *ALL* of the `AITask`s provided.
-* `bool TryGetAgentType(Type t, out List<AIChallenge> aiChallenges)` - Returns false if the agent type is not a subclass of `UA`, or has not been registered to the `AgentAI` class, and outputs a null list. Returns true if the agent type has been registered to the AgentAI, and outputs the list of AIChallenges assigned to them.
-* `AIChallenge GetAIChallengeFromAgentType(Type t, Type c)` - Returns null if the agent type is not a subtype of `UA`, the agent type has not been registered to the `AgentAI` class, or there is no AIChallenge for that challenge type, otherwise returns the AIChallenge for that agent and challenge type.
-
-In addition to the above functions, which are used to setup the AgentAI, or modify an AIChallenge added by another mod, the Agent AI is also supported by a [full set of hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai).
-
-**NOTE:** To avoid duplicate AIChallenges or AITasks for any given challenge or task type, do not directly add to the AIChallenge or AITask lists in the AIData returned by `TryGetAgentType`. Always use `AddChallengeToAgentType` instead.
-
 ## turnTickAI
 In order to actually run the Agent AI for your agent, all you need to do is call the `turnTickAI(UA ua)` function from within the active instance of the AgentAI class, which can be aquired by using the `GetAgentAI()` function in the [Community Library's ModKernel](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/ModCore.cs).
 
@@ -62,6 +47,21 @@ The Agent AI is reliant on the following functions being properly overridden and
 - `getDisruptUtility`.
 
 **Note:** The AgentAI will not display unit interactions with a utilty value less than -1000 in the list of available challenges and tasks in the UI panel on the right-hand side of the screen. Return any value les than -1000 to prevent the interaction showing up.
+
+## Manipulating an Agent AI
+The functions provided to manipulate the agent Ais are all included in the [`AgentAI` class](https://github.com/ilikegoodfood/CommunityLib/blob/main/CommunityLib/AgentAI.cs). The most common ones that you will need to know are as follows:
+* `bool AddChallengeToAgentType(Type t, AIChallenge aiChallenge)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type.
+* `bool AddChallengesToAgentType(Type t, List<AIChallenge> newAIChallenges)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type for *ALL* of the AIChallenges provided.
+* `bool AddChallengesToAgentType(Type t, AIChallenge[] newAIChallenges)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AIChallenge for the same challenge type has already been assigned to that agent type for *ALL* of the AIChallenges provided.
+* `bool AddTaskToAgentType(Type tAgent, AITask aiTask)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AITask for the same task type has already been assigned to that agent type.
+* `bool AddTasksToAgentType(Type t, List<AITask> aiTasks)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AITAsk has already been assigned to that agent type for *ALL* of the `AITask`s provided.
+* `bool AddTasksToAgentType(Type tAgent, AITask[] aiTasks)` - Returns false if the agent type is not a subtype of `UA`, has not been registered to the `AgentAI` class, or an AITAsk has already been assigned to that agent type for *ALL* of the `AITask`s provided.
+* `bool TryGetAgentType(Type t, out List<AIChallenge> aiChallenges)` - Returns false if the agent type is not a subclass of `UA`, or has not been registered to the `AgentAI` class, and outputs a null list. Returns true if the agent type has been registered to the AgentAI, and outputs the list of AIChallenges assigned to them.
+* `AIChallenge GetAIChallengeFromAgentType(Type t, Type c)` - Returns null if the agent type is not a subtype of `UA`, the agent type has not been registered to the `AgentAI` class, or there is no AIChallenge for that challenge type, otherwise returns the AIChallenge for that agent and challenge type.
+
+In addition to the above functions, which are used to setup the AgentAI, or modify an AIChallenge added by another mod, the Agent AI is also supported by a [full set of hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai).
+
+**NOTE:** To avoid duplicate AIChallenges or AITasks for any given challenge or task type, do not directly add to the AIChallenge or AITask lists in the AIData returned by `TryGetAgentType`. Always use `AddChallengeToAgentType` instead.
 
 ## Control Parameters
 ```csharp
