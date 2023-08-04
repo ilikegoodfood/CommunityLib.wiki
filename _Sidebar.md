@@ -22,6 +22,7 @@
 [Constructor](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge#constructor) | [Fields](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge#fields)
 ## [UAEN Override AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI)
 ## [Orc Expansion](https://github.com/ilikegoodfood/CommunityLib/wiki/Orc-Expansion)
+## [Shipwrecks](https://github.com/ilikegoodfood/CommunityLib/wiki/Shipwrecks)
 ## [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
 [Cheat Codes](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes) | [randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore)  
