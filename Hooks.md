@@ -283,10 +283,18 @@ This hook fires after an action taking monster social group gets the utility of 
 The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
 
 Some of these changes are not hooks, but modifications to the way the game handles certain calls to the HolyOrder class. These changes are both detailed here, and in the [Popup Holy Order page](https://github.com/ilikegoodfood/CommunityLib/wiki/Popup-Holy-Order).
-* The Next and previous buttons will not display religions for which `isGone()` returns false.
+* The Next and previous buttons will not display religions for which `isGone()` returns true.
 * The Popoup Holy Order will now check if the HolyOrder subclass has hidden the following inherited functions (using the `new` keyword), and call those preferentially: `computeInfluenceDark`, `computeInfluenceHuman`, and `processIncome`.
 
 The following hooks allow a mod to recieve data about the religion UI, modify that data, and have it displayed in the appropriate panels of the UI.
+
+### onPopupHolyOrder_DisplayPageText
+```csharp
+string onPopupHolyOrder_DisplayPageText(HolyOrder order, string s, int pageIndex)
+```
+This hook fires when a religion is viewed in the religion screen. It recieves the holy order (order), the string (s) that will be displayed in the large central text box, and the index of the page that is being viewed (pageIndex). It returns the string that will be displayed in the large central text box for that page.
+
+If any other mods have already mdofiied the string prior to yours, those changes will already be present in the argument s.
 
 ### onPopupHolyOrder_DisplayInfluenceElder
 ```csharp
