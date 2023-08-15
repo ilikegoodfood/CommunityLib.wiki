@@ -17,6 +17,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Army Battles (Retreat and Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
 [Army Battles (Misc.)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-misc)  
 [Get Visible Units](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-visible-units)  
+[Agent Recruitability](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-recruitability)  
 [Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
 [Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)  
 [Action Taking Monsters](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#action-taking-monsters)  
@@ -219,6 +220,21 @@ All instances of this hook will run whenever an AgentAI runs, even those after o
 List<Unit> getVisibleUnits_EndOfProcess(UA ua, List<Unit> visibleUnits)
 ```
 This hook fires immediately after an agent has gathered visible units to test for unit interactions. It recieves the agent (ua), and the list of units that it considers visible (visibleUnits). It returns the list of visible units.
+
+## Agent Recruitability
+The Community Library provides the following hooks that allow you to manage the recruitability of an agent.
+
+### onAgentIsRecruitable
+```csharp
+bool onAgentIsRecruitable(UA ua, bool result)
+```
+This hook fires when the Recruit Agent menu is being populated, once for each agent on the map that is not already commandable. It recieves the agent being considered (ua), and the current determination on if it should be recruitable (result), including the base game's output and all previous instances of this hook, and returns if the should be reqruitable.
+
+If you do not wish to change the recruitability of a given agent, simply return result.
+
+**Note:** Returning true from this hook will result in a recruitement buttong being made for the agent. The button functions by changing the agent's `corrupted` boolean to true. If the agent's type's `isCommandable()` function does not return a result based on this value, clicking the button will not give the player control over the agent, but will still cost a recruitement point.  
+It is recommended that any agent type you create be given the same `isCommandable()` function as UAG.  
+The Community Library replaces the `isCommandable()` function for all base game agent types of UAEN (Cordyceps' `UAEN_Drone`, `UAEN_DeepOne`, `UAEN_Ghast`, `UAEN_OrcUpstart`, and `UAEN_Vampire`), allowing them to be recruited through the use of this hook.
 
 ## Agent Level Up
 The Community Library provides the following hooks that allow you to manipulate how an agent levels up.
