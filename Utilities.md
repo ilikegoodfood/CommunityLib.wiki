@@ -55,8 +55,6 @@ The tasks presented in this section are not unique to the Community Library, and
 ### Task_GoToPerformChallengeAtLocation
 ```csharp
 Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, bool safeMove = false)
-```
-```csharp
 Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, Func<Location[], Location, Unit, bool> pathfindingDelegate)
 ```
 This task combines the functionality of the `Task_GoToLocation` and `Task_GoToPerformChallenge` tasks from the base game. This alloows it to both direct an Agent to a location to perform a Ritual at that location, and to consider SafeMove requirements.
