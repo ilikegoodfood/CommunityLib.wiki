@@ -53,7 +53,7 @@ This ensures that the Utility breakdown in the challenge panel on the right hand
 The tasks presented in this section are not unique to the Community Library, and need not make use of any features unique to the Community Library. They are here simply so that any mod which is already dependant upon the Community Library, for its other features, don't have to waste time re-implementing a commonly needed task.
 
 ### Task_GoToPerformChallengeAtLocation
-```csharp
+```
 Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, bool safeMove = false)
 Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, Func<Location[], Location, Unit, bool> pathfindingDelegate)
 ```
@@ -64,7 +64,7 @@ It will also cancel moving towards a challenge if it becomes inaccessible or una
 If provided a pathfinding delegate, it will use the Community Librray's pathfinding solution with that delegate, otherwise it will use the base game's pathfinding solution.
 
 ### Task_GoToWilderness
-```csharp
+```
 Task_GoToWilderness(bool goToLand = false, bool safeMove = false)
 Task_GoToWilderness(Func<Location[], Location, Unit, bool> pathfindingDelegate, bool goToLand = false)
 ```
