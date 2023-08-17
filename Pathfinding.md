@@ -40,6 +40,7 @@ Location[] interceptGetPathTo_SocialGroup(Location loc, SocialGroup sg, Unit u, 
 If either of these hooks return null, then the base game's pathfinding process will take place. Otherwise, they must return a path as a location array, which the game will assume to be a valid path.  
 Any function can be used to create this array, but it is highly recommended to use the Community Library's pathfinding functions.
 
+### onPopulatingPathfindingDelegates
 The second set of hooks is called when the Community Library's pathfinding function has been called.
 ```csharp
 void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, bool>> pathfindingDelegates)
