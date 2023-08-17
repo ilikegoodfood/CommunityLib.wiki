@@ -62,6 +62,22 @@ If this hook returns any Location[] other than `null`, the rest of the pathFindi
 
 All instances of this hook will run whenever a pathfinding call, even those after one which has not returned `null`.
 
+### onPopulatingPathfindingDelegates_Location
+```csharp
+void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, bool>> pathfindingDelegates)
+```
+This hook fires when the Community Library's pathfiding algorithm is called. It recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+
+In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
+
+### onPopulatingPathfindingDelegates_SocialGroup
+```csharp
+void onPopulatingPathfindingDelegates_SocialGroup(Location loc, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, bool>> pathfindingDelegates)
+```
+This hook fires when the Community Library's pathfiding algorithm is called. It recieves the location the path is from (loc), the social group the path is trying to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+
+In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
+
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
 
