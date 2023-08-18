@@ -33,7 +33,7 @@ When calling the getPathTo function, you must include a reference to the delegat
 ```csharp
     pathfindingDelegates.Add(CommunityLib.Pathfinding.delegate_AQUAPHIBIOUS);
 ```
-The Community Library comes with some delegates already made, both to fulfill the move type and safe move requirements, and some just for fun. These are [detailed below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#example_delegates).
+The Community Library comes with some delegates already made, both to fulfill the move type and safe move requirements, and some just for fun. These are [detailed below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#example-delegates).
 
 **NOTE:** Before any mod's `onPopulatingPathfindingDelegates` hook is called, the pathfinding system will have already added any required delegates for the unit's moveType (aquaphibious and desert only), and for safeMove.
 
@@ -62,3 +62,77 @@ It recieves the location the path is from (locA), the location the path is aimin
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
 ## Example Delegates
+The Community Library contains the following delegates, some of which match move types or safe move requirements, and others which serve as examples.
+
+### Move Types
+#### Aquaphibious
+```csharp
+public static bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u)
+{
+    return location.isOcean || location.isCoastal;
+}
+```
+This delegate matches the aquabhibious move type, and is automatically added to any pathfinding request for a unit with that move type.
+
+#### Desert Only
+```csharp
+public static bool delegate_DESERT_ONLY(Location[] currentPath, Location location, Unit u)
+{
+    return location.hex.terrain == Hex.terrainType.ARID || location.hex.terrain == Hex.terrainType.DESERT || location.hex.terrain == Hex.terrainType.DRY;
+}
+```
+This delegate matches the desert only move type, and is automatcially added to any pathfinding request for a unit with that move type. Currently, the only base-game unit that makes use of this move type is the First Daughter.
+
+### Safe Move
+```csharp
+public static bool delegate_SAFE_MOVE(Location[] currentPath, Location location, Unit u)
+{
+    return u == null || location.soc == null || !location.soc.hostileTo(u);
+}
+```
+This delegates matches the checks performed when a unit is ordered to use sfaeMove, and is automatically added to any pathfinding request that was made with safeMove equal to true.
+
+### Examples
+#### Landlocked
+```csharp
+public static bool delegate_LANDLOCKED(Location[] currentPath, Location location, Unit u)
+{
+   return !location.isOcean;
+}
+```
+This delegate prevents a unit from travelling over water.
+
+#### Shadow Only
+```chsarp
+public static bool delegate_SHADOW_ONLY(Location[] currentPath, Location location, Unit u)
+{
+    return location.getShadow() >= 0.5;
+}
+```
+This delegate prevents a unit from travelling through any location that is not at least 50% enshadowed.
+
+#### Shadowbound
+```csharp
+public static bool delegate_SHADOWBOUND(Location[] currentPath, Location location, Unit u)
+{
+    int hp = 0;
+
+    if (u != null)
+    {
+        hp = u.hp;
+    }
+
+    if (location.getShadow() < 0.5)
+    {
+        if (currentPath.Where(l => l.getShadow() < 0.5).Count() + 1 < hp)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    return true;
+}
+```
+This delegate allows a unit to path through any number of locations with shadow ate least 50%, and a number of locations with shadow less than 50% that is smaller than it's current HP. This would prevent the Shadow agent that you can create using She Who Will Feast's Split Shadow power, from killing itself while travelling between enshadowed areas, but will not prevent it from travelling to locations that have less than 50% shadow.
