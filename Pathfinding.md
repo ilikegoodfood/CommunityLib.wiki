@@ -4,10 +4,8 @@ The Community Library provides a clone of the base game's pathfinding algorithm.
 ## The Solution
 The getPathTo functions:
 ```csharp
-Location[] getPathTo(Location locA, Location locB, Func<Location[], Location, Unit, bool> pathfindingDelegate = null, Unit u = null, bool safeMove = false)
-Location[] getPathTo(Location locA, Location locB, List<Func<Location[], Location, Unit, bool>> pathfindingDelegates = null, Unit u = null, bool safeMove = false)
-Location[] getPathTo(Location loc, SocialGroup sg, Func<Location[], Location, Unit, bool> pathfindingDelegate = null, Unit u = null, bool safeMove = false)
-Location[] getPathTo(Location locA, SocialGroup sg, List<Func<Location[], Location, Unit, bool>> pathfindingDelegates = null, Unit u = null, bool safeMove = false)
+Location[] getPathTo(Location locA, Location locB, bool safeMove = false)
+Location[] getPathTo(Location locA, SocialGroup sg, Unit u = null, bool safeMove = false)
 ```
 
 A dependent mod can call the Community Library's pathfinding function like so:
@@ -15,18 +13,30 @@ A dependent mod can call the Community Library's pathfinding function like so:
 CommunityLib.ModCore.core.pathfinding.getPathTo(/*...enter args here...*/)
 ```
 
-The argument list includes a delegate, or list of delegates, which must have a fixed list of arguments and a fixed return value. Here is an example delegate that mimics the behaviour of `MoveType.AQUAPHIBIOUS`:
+## Delegates
+In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates_` hooks [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding/_edit#onPopulatingPathfindingDelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm.
+
+Tyhese delegates are functions with a very specfic format that they must follow. They receive the path up to this point as a Location array (Locatioon[] currentPath), The location that is being tested to see if it is a valid next step in the path (Location location), and the unit that the check is being conducted for (Unit u), if any. It returns, as a boolean, whether the location is a valid next step.
+
+Here is an example delegate that mimics the behaviour of `MoveType.AQUAPHIBIOUS`:
 ```csharp
-public bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u)
+public static bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u)
 {
     return location.isOcean || location.isCoastal;
 }
 ```
+Each delegate should be a simple, self contained unit that only concerns itself with one soecific constraint that you wish to add to the pathfidning system. That way, other mods can remove delegates without worrying about loosing multiple conststarints at a time.
+
+When using the hook, all you need to do is add a reference to the delegate, to the pathfindingDelegates list that is passed into the hook, like so:
 
 When calling the getPathTo function, you must include a reference to the delegate, like so:
 ```csharp
-ModCore.core.pathfinding.getPathTo(locA, locB, CommunityLib.Pathfinding.delegate_AQUAPHIBIOUS, u);
+    pathfindingDelegates.Add(CommunityLib.Pathfinding.delegate_AQUAPHIBIOUS);
 ```
+
+**NOTE:** Before any mod's `onPopulatingPathfindingDelegates` hook is called, the pathfinding system will have already added any required delegates for the unit's moveType (aquaphibious and desert only), and for safeMove.
+
+**NOTE 2:** Since this hook is called on each mod in the order bthat they are loaded, you will only be able to detect and remove delegates from mods bthat load before your mod. This may be changed at a later date, through the addition of a second hook, if there is demand.
 
 ## Hooks
 The Community Library provides two hooks for both pathing to locations and pathing to social groups. (see [hooks, pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)].
