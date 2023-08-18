@@ -93,6 +93,15 @@ public static bool delegate_SAFE_MOVE(Location[] currentPath, Location location,
 This delegates matches the checks performed when a unit is ordered to use sfaeMove, and is automatically added to any pathfinding request that was made with safeMove equal to true.
 
 ### Examples
+#### Aquatic
+```csharp
+public static bool delegate_AQUATIC(Location[] currentPath, Location location, Unit u)
+{
+    return location.isOcean;
+}
+```
+This delegate only allows a unit to travel through ocean locations.
+
 #### Landlocked
 ```csharp
 public static bool delegate_LANDLOCKED(Location[] currentPath, Location location, Unit u)
