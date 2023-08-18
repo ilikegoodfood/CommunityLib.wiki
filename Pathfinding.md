@@ -33,6 +33,7 @@ When calling the getPathTo function, you must include a reference to the delegat
 ```csharp
     pathfindingDelegates.Add(CommunityLib.Pathfinding.delegate_AQUAPHIBIOUS);
 ```
+The Community Library comes with some delegates already made, both to fulfill the move type and safe move requirements, and some just for fun. These are [detailed below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#example_delegates).
 
 **NOTE:** Before any mod's `onPopulatingPathfindingDelegates` hook is called, the pathfinding system will have already added any required delegates for the unit's moveType (aquaphibious and desert only), and for safeMove.
 
@@ -59,3 +60,5 @@ void onPopulatingPathfindingDelegates_SocialGroup(Location loc, SocialGroup sg, 
 It recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
+
+## Example Delegates
