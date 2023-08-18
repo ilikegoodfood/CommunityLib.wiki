@@ -112,8 +112,6 @@ public struct ControlParameters
     public bool includeDangerousFoe;
     public bool includeNotHolyTask;
 
-    public Func<Location[], Location, Unit, bool> pathfindingDeligate;
-
     public bool hideThoughts;
     public DebugProperties debugProperties;
 
@@ -137,7 +135,6 @@ public struct ControlParameters
                 includeDangerousFoe = true;
                 includeNotHolyTask = false;
 
-                pathfindingDeligate = null;
                 hideThoughts = false;
                 debugProperties = new DebugProperties(false);
             }
@@ -160,7 +157,6 @@ public struct ControlParameters
                 includeDangerousFoe = true;
                 includeNotHolyTask = false;
 
-                pathfindingDeligate = null;
                 hideThoughts = false;
                 debugProperties = new DebugProperties(false);
             }
@@ -182,7 +178,6 @@ The Control Parameters struct stores a number of booleans that are used to deter
 * `valueTimeCost` - If true, the time AgentAI will utilize the Time Divisor utility modifier used by good agents. This will also show up correctly in the utility UI popup, on the right hand side of thhe screen.
 * `includeDangerousFoe` - If true, the AgentAI will consider dangerous foes to be valid for attack interactions. The normal utility penalties for dangerous foes will apply.
 *  `includeNotHolyTask` - If true, the utility of tasks will be effected by the 'Not Holy Task' that Acolytes use to bias them towards doing only holy tasks.
-*  `pathfindingDeligate` - If not null, the AI will use the Community Library's [pathfinding solution](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding), with this delegate, to check that it can reach a given challenge. If null, it will instead use the base game's `getPathTo` function.
 * `debugProperties` - If `debugProperties.debug`, and any of the other debug control booleans, are true, the appropriate debug messages will be printed to the games log file, irrespective of the Agent AI's overall debug status. This should only be enabled for testing developement of specific units in your mod which make use of the Universal Agent AI, and should be disabled for all release versions.
 
 When registering an Agent Type to the AgentAI, make sure that you have correctly configured the ControlParameters.
