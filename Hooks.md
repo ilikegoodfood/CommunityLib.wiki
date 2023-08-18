@@ -50,7 +50,7 @@ This hook fires when a patch is requested between two locations. It recieves the
 
 If this hook returns any Location[] other than `null`, the rest of the pathFinding process will not happen. Instead, the function will return the array returned by this hook.
 
-All instances of this hook will run whenever a pathfinding call is made, even those after one which has not returned `null`.
+No instances of this hook will run after one which has not returned `null`.
 
 ### interceptGetPathTo_SocialGroup
 ```csharp
@@ -60,7 +60,7 @@ This hook fires when a patch is requested between a location and a social group.
 
 If this hook returns any Location[] other than `null`, the rest of the pathFinding process will not happen. Instead, the function will return the array returned by this hook.
 
-All instances of this hook will run whenever a pathfinding call, even those after one which has not returned `null`.
+No instances of this hook will run after one which has not returned `null`.
 
 ### onPopulatingPathfindingDelegates_Location
 ```csharp
