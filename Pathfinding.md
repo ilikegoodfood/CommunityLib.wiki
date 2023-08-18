@@ -14,7 +14,7 @@ CommunityLib.ModCore.core.pathfinding.getPathTo(/*...enter args here...*/)
 ```
 
 ## Delegates
-In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates_` hooks [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onPopulatingPathfindingDelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm.
+In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates_` hooks [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#onPopulatingPathfindingDelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm.
 
 Tyhese delegates are functions with a very specfic format that they must follow. They receive the path up to this point as a Location array (Locatioon[] currentPath), The location that is being tested to see if it is a valid next step in the path (Location location), and the unit that the check is being conducted for (Unit u), if any. It returns, as a boolean, whether the location is a valid next step.
 
