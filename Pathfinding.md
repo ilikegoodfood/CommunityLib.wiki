@@ -14,7 +14,7 @@ CommunityLib.ModCore.core.pathfinding.getPathTo(/*...enter args here...*/)
 ```
 
 ## Delegates
-In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates_` hooks [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding/_edit#onPopulatingPathfindingDelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm.
+In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates_` hooks [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onPopulatingPathfindingDelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm.
 
 Tyhese delegates are functions with a very specfic format that they must follow. They receive the path up to this point as a Location array (Locatioon[] currentPath), The location that is being tested to see if it is a valid next step in the path (Location location), and the unit that the check is being conducted for (Unit u), if any. It returns, as a boolean, whether the location is a valid next step.
 
@@ -39,7 +39,7 @@ When calling the getPathTo function, you must include a reference to the delegat
 **NOTE 2:** Since this hook is called on each mod in the order bthat they are loaded, you will only be able to detect and remove delegates from mods bthat load before your mod. This may be changed at a later date, through the addition of a second hook, if there is demand.
 
 ## Hooks
-The Community Library provides two hooks for both pathing to locations and pathing to social groups. (see [hooks, pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)].
+The Community Library provides two hooks for both pathing to locations and pathing to social groups. (see [hooks, pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding).
 
 ### interceptGetPathTo
 The first pair of hooks fires when a task makes a call to the base game's pathfinding system using either the
