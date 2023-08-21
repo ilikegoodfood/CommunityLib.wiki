@@ -22,14 +22,7 @@ public static CommunityLib.AgentAI comLibAI;
 
 public override void beforeMapGen(Map map)
 {
-    foreach(ModKernel core in map.mods)
-    {
-        if (core is CommunityLib.ModCore)
-        {
-            comLib = core as CommunityLib.ModCore;
-            break;
-        }
-    }
+    getModkernels(map);
 }
 
 public override void afterMapGenBeforeHistorical(Map map)
@@ -38,6 +31,11 @@ public override void afterMapGenBeforeHistorical(Map map)
 }
 
 public override void afterLoading(Map map)
+{
+    getModKernels(map);
+}
+
+public void getModKernels(Map map)
 {
     foreach (ModKernel core in map.mods)
     {
