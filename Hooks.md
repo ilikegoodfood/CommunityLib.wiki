@@ -229,9 +229,11 @@ This batch of hooks covers miscellaneous cases. There is currently only one hook
 ```csharp
 int onUnitReceivesArmyBattleDamage(BattleArmy battle, UM u, int dmg)
 ```
-This hook fires when a military unit is about to recieve damage in an army battle. It recieves the army battle (battle), the military unit (u), and the total damage it is about to recieve (dmg). It returns the damage the unit is about to recieve as an int.
+This hook fires when a military unit is about to recieve damage in an army battle. It recieves the army battle (battle), the military unit (u), and the total damage it is about to recieve (dmg). It returns the damage the unit is about to recieve as an int. <br></br>
 
-The damage that the unit is about to recieve is the total of all damage sources being applied to that unit in that battle cycle. This hook does not fire for each individual damage source. If you wish to modify the damage sources individually, use the `onArmyBattleCycle_DamageCalculated` hook.
+The damage that the unit is about to recieve is the total of all damage sources being applied to that unit in that battle cycle. This hook does not fire for each individual damage source. If you wish to modify the damage sources individually, use the 'onArmyBattleCycle_DamageCalculated' hook.
+
+**Note:** The messages generated in the combat log, and the messages that are sent to the player, have already been genereated at this point. Only use this hook if you must change the total damage value, rather than the individual values, and make sure to add a new message to the battle log that explains the discrepancy.
 
 ## Get Visible Units
 The Community Library provides the following hooks for modifying the list of units that a given unit can see.
