@@ -78,6 +78,12 @@ This hook fires when the Community Library's pathfiding algorithm is called. It 
 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
+### onMoveTaken
+```csharp
+void onMoveTaken(Unit u, Location locA, Location locB)
+```
+This hook fires when a unit is taking a step to a new location. All base-game movement processing has already been completed, except for moving the unit from it's current location to it's next location. It receives the unit moving (u), the unit's current location (locA), and the unit's new location (locB).
+
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
 
@@ -306,6 +312,12 @@ Some of these changes are not hooks, but modifications to the way the game handl
 * The Popoup Holy Order will now check if the HolyOrder subclass has hidden the following inherited functions (using the `new` keyword), and call those preferentially: `computeInfluenceDark`, `computeInfluenceHuman`, and `processIncome`.
 
 The following hooks allow a mod to recieve data about the religion UI, modify that data, and have it displayed in the appropriate panels of the UI.
+
+### onPlayerOpensReligionUI
+```csharp
+void onPlayerOpensReligionUI(HolyOrder order)
+```
+This hook fires when the relgion UI is openned. It recieves the holy order that the ui has opened to. This hook does not fire when a player switches which religion they are viewing.
 
 ### onPopupHolyOrder_DisplayPageText
 ```csharp
