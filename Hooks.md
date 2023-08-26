@@ -44,7 +44,7 @@ No hook after the first hook to return true will be called.
 The Community Library offers the following hooks that interact with the game's pathfinding system. They are designed to be used in conjunction with the delegate-capable pathfinding solution provided within the Community Library, but also work with any other custom pathfinding solution.
 
 This section also includes a hook for detecting when a unit has moved.  
-If making an item, minion, or other system, that grants additional movement points to an agent, either allways or conditionally, such as ovr certain terrian types, it is also vital to make use of **both** the [unitAgentAI_getChallengeUtility_getDistanceForDivisor]() and [onAgentAI_getChallengeUtility_getDistanceForDivisor]() hooks, so that agents properly calculate the utiltiy of challenges, as a result of the changed travel times.
+If making an item, minion, or other system, that grants additional movement points to an agent, either allways or conditionally, such as ovr certain terrian types, it is also vital to make use of **both** the [unitAgentAI_getChallengeUtility_getDistanceForDivisor](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unitagentai_getchallengeutility_getdistancefordivisor) and [onAgentAI_getChallengeUtility_getDistanceForDivisor](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onagentai_getchallengeutility_getdistancefordivisor) hooks, so that agents properly calculate the utiltiy of challenges, as a result of the changed travel times.
 
 ### interceptGetPathTo_Location
 ```csharp
@@ -87,6 +87,8 @@ In order to modify how the path is calculated, add one or more new pathfinding d
 void onMoveTaken(Unit u, Location locA, Location locB)
 ```
 This hook fires when a unit is taking a step to a new location. All base-game movement processing has already been completed, except for moving the unit from it's current location to it's next location. It receives the unit moving (u), the unit's current location (locA), and the unit's new location (locB).
+
+**OTE:** The unit's `int movesTaken` value will not yet have been incremented, as that is done by the function that called for the movement to take place, not by the movment function itself. To refund a move taken, simply decrement the unit's movesTaken value in this hook, even if that results in a temporariliy negative value.
 
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
@@ -292,7 +294,7 @@ This hook does not fire if the agent is already at the challenge.
 **NOTE:** Agents that call the distance divisor function, which this hook is connected to, use the time it takes them to travel to a challenge as a factor in determining the utility of the challenge. This prevents the agents from wasting time by travelling to do equivelent challenges further away.  
 If you wish to create an item or minion that grants additional movement steps over specific kinds of terrain, such as a Camal minion that grants an extra movement in arid and desert terrain, it is vital to not only grant the additional movement points, using the [onMoveTaken hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onmovetaken) or in the item or minion's turnTick functions, but also to re-calculate the distance to a challenge that is is considering doing.  
 This is because, to continue the Camal example, a challenge a short distance across a desert may now take an agent with a camal less time to reach than a challenge of equivelent utility that is nearer in terms of distance alone.
-When making these changes, you must not only do so in this hook, but also in the [onAgentAI_getChallengeUtility_getDistanceForDivisor hook](), so that agents using the Community Library's Agent AI are also effected.
+When making these changes, you must not only do so in this hook, but also in the [onAgentAI_getChallengeUtility_getDistanceForDivisor hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onagentai_getchallengeutility_getdistancefordivisor), so that agents using the Community Library's Agent AI are also effected.
 
 ## Agent Gains Items
 The Community Library provides the following hook to manipulate agents gaining items.
@@ -498,6 +500,21 @@ All instances of this hook will run whenever an AgentAI runs, even those after o
 double onAgentAI_GetChallengeUtility(UA ua, AgentAI.AIData aiData, AgentAI.ChallengeData challengeData, double utility, List<ReasonMsg> reasonMsgs)
 ```
 This hook fires when the Community Library's Agent AI has finished processing the utility of a challenge for an agent. It recieves the agent (ua), the AIData for its Agent AI (aiData), the AgentAI.ChallengeData (challengeData), the utility (utility), and a list of ReasonMsgs (reasonMsgs), which may be null.
+
+### onAgentAI_GetChallengeUtility_GetDistanceForDivisor
+```csharp
+int onAgentAI_GetChallengeUtility_GetDistanceForDivisor(UA ua, AgentAI.AIData aiData, AgentAI.ChallengeData challengeData, int stepDistance)
+```
+This hook fires when the Community Library's AGent AI checks the distance to a challenge for the purposes of the distance divisor component of it's utility calculation for that challenge. It recieves the agent (ua), the AIData for its Agent AI (aiData), the AgentAI.ChallengeData (challengeData), and the calculated distance (stepDistance). It returns the distance to the challenge as the number of turns required to reach it (typically equal to the step distance).
+
+If another mod has already returned a modified value, the distance as time value (stepDistance) that you recieve will already include that alteration.
+
+This hook does not fire if the agent is already at the challenge.
+
+**NOTE:** Agents that call the distance divisor function, which this hook is connected to, use the time it takes them to travel to a challenge as a factor in determining the utility of the challenge. This prevents the agents from wasting time by travelling to do equivelent challenges further away.  
+If you wish to create an item or minion that grants additional movement steps over specific kinds of terrain, such as a Camal minion that grants an extra movement in arid and desert terrain, it is vital to not only grant the additional movement points, using the [onMoveTaken hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onmovetaken) or in the item or minion's turnTick functions, but also to re-calculate the distance to a challenge that it is considering doing.  
+This is because, to continue the Camal example, a challenge a short distance across a desert may now take an agent with a camal less time to reach than a challenge of equivelent utility that is nearer in terms of distance alone.
+When making these changes, you must not only do so in this hook, but also in the [unitAgentAI_getChallengeUtility_getDistanceForDivisor hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unitagentai_getchallengeutility_getdistancefordivisor), so that agents using the Community Library's Agent AI are also effected.
 
 ### interceptAgentAI_GetTaskUtility
 ```csharp
