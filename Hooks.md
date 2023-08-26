@@ -174,6 +174,9 @@ void onArmyBattleCycle_AllocateDamage(BattleArmy battle, List<UM> units, int[] d
 ```
 This hook fires when an army battle has allocated damage to the military units fighting on a side, but before the damage is applied. It recieves the army battle (battle), the list of units (units) that are about to recieve damage, and an integer array of the total damage that the units are about to recieve (dmgs). These values are matched by index.
 
+**NOTE:** The messages generated in the combat log, and the messages that are sent to the player, have already been genereated at this point. Only use this hook if you must change the total damage value, rather than the individual values, and add make sure to add a new message to the batle log that explains the discrepancy.  
+You may also wish to compile all of these changes locatlly, and, using the EndOfProcess, termination and Victory hooks, send an additional message to the player explaining the discrepancies.
+
 ### onArmyBattleCycle_EndOfProcess
 ```csharp
 void onArmyBattleCycle_EndOfProcess(BattleArmy battle)
