@@ -4,7 +4,7 @@ The Community Library also includes a number of small utilities. These are detai
 ## Cheat Codes
 The Community Librray includes a small but growing number of custom cheat codes to make testing your mods faster and easier.
 
-## gold [number]
+### gold [number]
 The `gold [number]` cheat code increases or decreases the gold of the selected agent, or the selected settlement's ruler, by the specified amount. This change will not reduce their gold below 0.
 
 ### influenceElder
