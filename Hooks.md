@@ -18,9 +18,9 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Army Battles (Retreat and Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
 [Army Battles (Misc.)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-misc)  
 [Get Visible Units](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-visible-units)  
+[Get Challenge Utility](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-uchallenge-utility)  
 [Agent Recruitability](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-recruitability)  
 [Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
-[Agent Gets Challenge Utility](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gets-uchallenge-utility)  
 [Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)  
 [Action Taking Monsters](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#action-taking-monsters)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
@@ -278,6 +278,24 @@ List<Unit> getVisibleUnits_EndOfProcess(UA ua, List<Unit> visibleUnits)
 ```
 This hook fires immediately after an agent has gathered visible units to test for unit interactions. It recieves the agent (ua), and the list of units that it considers visible (visibleUnits). It returns the list of visible units.
 
+## Get Challenge Utility
+The Community Library provides the following additional hooks for modifying when an agent gets the utility of a challenge.
+
+### unitAgentAI_getChallengeUtility_getDistanceForDivisor
+```csahrp
+int unitAgentAI_getChallengeUtility_getDistanceForDivisor(UA ua, Challenge c, int stepDistance)
+```
+This hook fires when an agent's AI checks the distance to a challenge for the purposes of the distance divisor component of its utility calculation for that challenge. It receives the agent (ua), the challenge (challenge), and the calculated distance (stepDistance). It returns the distance to the challenge as the number of turns required to reach it (typically equal to the step distance).
+
+If another mod has already returned a modified value, the distance as time value (stepDistance) that you recieve will already include that alteration.
+
+This hook does not fire if the agent is already at the challenge.
+
+**NOTE:** Agents that call the distance divisor function, which this hook is connected to, use the time it takes them to travel to a challenge as a factor in determining the utility of the challenge. This prevents the agents from wasting time by travelling to do equivelent challenges further away.  
+If you wish to create an item or minion that grants additional movement steps over specific kinds of terrain, such as a Camal minion that grants an extra movement in arid and desert terrain, it is vital to not only grant the additional movement points, using the [onMoveTaken hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onmovetaken) or in the item or minion's turnTick functions, but also to re-calculate the distance to a challenge that is is considering doing.  
+This is because, to continue the Camal example, a challenge a short distance across a desert may now take an agent with a camal less time to reach than a challenge of equivelent utility that is nearer in terms of distance alone.
+When making these changes, you must not only do so in this hook, but also in the [onAgentAI_getChallengeUtility_getDistanceForDivisor hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onagentai_getchallengeutility_getdistancefordivisor), so that agents using the Community Library's Agent AI are also effected.
+
 ## Agent Recruitability
 The Community Library provides the following hooks that allow you to manage the recruitability of an agent.
 
@@ -303,24 +321,6 @@ void onAgentLevelup_GetTraits(UA ua, List<Trait> availableTraits, bool startingT
 This hook fires when an agent gets the valid list of traits that they can choose from when levelling up, but before they have chosen one. It receives the agent (ua), the list of traits (availableTraits) and whether it is getting the starting traits for specific agent types (isStartingTraits)
 
 The function that this hook fires after caches if the agent ua has any possible traits left to get, in the 'ua.person.cachedOutOfTraits' boolean. If adding new traits to the list, make sure to set 'cachedOutOfTraits' to false if your trait is still available. If removing traits, make sure to set 'cachedOutOfTraits' to true if trait other than the one you are removing are not available.
-
-## Agent Gets Challenge Utility
-The Community Library provides the following additional hooks for modifying when an agent gets the utility of a challenge.
-
-### unitAgentAI_getChallengeUtility_getDistanceForDivisor
-```csahrp
-int unitAgentAI_getChallengeUtility_getDistanceForDivisor(UA ua, Challenge c, int stepDistance)
-```
-This hook fires when an agent's AI checks the distance to a challenge for the purposes of the distance divisor component of its utility calculation for that challenge. It receives the agent (ua), the challenge (challenge), and the calculated distance (stepDistance). It returns the distance to the challenge as the number of turns required to reach it (typically equal to the step distance).
-
-If another mod has already returned a modified value, the distance as time value (stepDistance) that you recieve will already include that alteration.
-
-This hook does not fire if the agent is already at the challenge.
-
-**NOTE:** Agents that call the distance divisor function, which this hook is connected to, use the time it takes them to travel to a challenge as a factor in determining the utility of the challenge. This prevents the agents from wasting time by travelling to do equivelent challenges further away.  
-If you wish to create an item or minion that grants additional movement steps over specific kinds of terrain, such as a Camal minion that grants an extra movement in arid and desert terrain, it is vital to not only grant the additional movement points, using the [onMoveTaken hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onmovetaken) or in the item or minion's turnTick functions, but also to re-calculate the distance to a challenge that is is considering doing.  
-This is because, to continue the Camal example, a challenge a short distance across a desert may now take an agent with a camal less time to reach than a challenge of equivelent utility that is nearer in terms of distance alone.
-When making these changes, you must not only do so in this hook, but also in the [onAgentAI_getChallengeUtility_getDistanceForDivisor hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onagentai_getchallengeutility_getdistancefordivisor), so that agents using the Community Library's Agent AI are also effected.
 
 ## Agent Gains Items
 The Community Library provides the following hook to manipulate agents gaining items.
