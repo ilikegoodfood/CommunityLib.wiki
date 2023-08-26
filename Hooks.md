@@ -43,6 +43,9 @@ No hook after the first hook to return true will be called.
 ## Pathfinding
 The Community Library offers the following hooks that interact with the game's pathfinding system. They are designed to be used in conjunction with the delegate-capable pathfinding solution provided within the Community Library, but also work with any other custom pathfinding solution.
 
+This section also includes a hook for detecting when a unit has moved.  
+If making an item, minion, or other system, that grants additional movement points to an agent, either allways or conditionally, such as ovr certain terrian types, it is also vital to make use of **both** the [unitAgentAI_getChallengeUtility_getDistanceForDivisor]() and [onAgentAI_getChallengeUtility_getDistanceForDivisor]() hooks, so that agents properly calculate the utiltiy of challenges, as a result of the changed travel times.
+
 ### interceptGetPathTo_Location
 ```csharp
 Location[] interceptGetPathTo_Location(Location locA, Location locB, Unit u, bool safeMove)
@@ -287,7 +290,7 @@ If another mod has already returned a modified value, the distance as time value
 This hook does not fire if the agent is already at the challenge.
 
 **NOTE:** Agents that call the distance divisor function, which this hook is connected to, use the time it takes them to travel to a challenge as a factor in determining the utility of the challenge. This prevents the agents from wasting time by travelling to do equivelent challenges further away.  
-If you wish to create an item or minion that grants additional movement steps over specific kinds of terrain, such as a Camal minion that grants an extra movement in arid and desert terrain, it is vital to not only grant the additional movement points, using the [onMoveTaken hook]() or in the item or minion's turnTick functions, but also to re-calculate the distance to a challenge that is is considering doing.  
+If you wish to create an item or minion that grants additional movement steps over specific kinds of terrain, such as a Camal minion that grants an extra movement in arid and desert terrain, it is vital to not only grant the additional movement points, using the [onMoveTaken hook](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onmovetaken) or in the item or minion's turnTick functions, but also to re-calculate the distance to a challenge that is is considering doing.  
 This is because, to continue the Camal example, a challenge a short distance across a desert may now take an agent with a camal less time to reach than a challenge of equivelent utility that is nearer in terms of distance alone.
 When making these changes, you must not only do so in this hook, but also in the [onAgentAI_getChallengeUtility_getDistanceForDivisor hook](), so that agents using the Community Library's Agent AI are also effected.
 
