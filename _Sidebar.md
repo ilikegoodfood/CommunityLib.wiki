@@ -5,6 +5,7 @@
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events) | [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
 [Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death) | [Raze Location](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#raze-location)  
 [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
+[Agent Battles](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-battles)  
 [Army Battles (Battle Cycle)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battles-battle-cycle)  
 [Army Battles (Retreat and Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
 [Army Battles (Misc.)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-misc) | [Get Visible Units](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#get-visible-units)  
