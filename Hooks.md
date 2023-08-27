@@ -89,7 +89,7 @@ void onMoveTaken(Unit u, Location locA, Location locB)
 ```
 This hook fires when a unit is taking a step to a new location. All base-game movement processing has already been completed, except for moving the unit from it's current location to it's next location. It receives the unit moving (u), the unit's current location (locA), and the unit's new location (locB).
 
-**OTE:** The unit's `int movesTaken` value will not yet have been incremented, as that is done by the function that called for the movement to take place, not by the movment function itself. To refund a move taken, simply decrement the unit's movesTaken value in this hook, even if that results in a temporariliy negative value.
+**NOTE:** The unit's `int movesTaken` value will not yet have been incremented, as that is done by the function that called for the movement to take place, not by the movment function itself. To refund a move taken, set the unit's movesTaken value, in this hook, **to 1 less than the unit's max moves**, even if that results in a temporariliy negative value.
 
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
