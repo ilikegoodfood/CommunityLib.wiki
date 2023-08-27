@@ -79,7 +79,7 @@ In order to modify how the path is calculated, add one or more new pathfinding d
 ```csharp
 void onPopulatingPathfindingDelegates_SocialGroup(Location loc, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, bool>> pathfindingDelegates)
 ```
-This hook fires when the Community Library's pathfiding algorithm is called. It recieves the location the path is from (loc), the social group the path is trying to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+This hook fires when the Community Library's pathfiding algorithm is called. It recieves the location the path is from (loc), the social group the path is trying to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
@@ -87,9 +87,11 @@ In order to modify how the path is calculated, add one or more new pathfinding d
 ```csharp
 void onMoveTaken(Unit u, Location locA, Location locB)
 ```
-This hook fires when a unit is taking a step to a new location. All base-game movement processing has already been completed, except for moving the unit from it's current location to it's next location. It receives the unit moving (u), the unit's current location (locA), and the unit's new location (locB).
+This hook fires when a unit is taking a step to a new location. All base-game movement processing has already been completed, except for incerementing the unti's `movesTaken` value. It receives the unit moving (u), the unit's current location (locA), and the unit's new location (locB).
 
-**NOTE:** The unit's `int movesTaken` value will not yet have been incremented, as that is done by the function that called for the movement to take place, not by the movment function itself. To refund a move taken, set the unit's movesTaken value, in this hook, **to 1 less than the unit's max moves**, even if that results in a temporariliy negative value.
+**NOTE:** The unit's `int movesTaken` value will not yet have been incremented, as that is done by the function that called for the movement to take place, not by the movment function itself. To refund a move taken, descrement the unit's `movesTaken` value by 1, even if that results in a temporariliy negative value.
+
+**NOTE 2:** It is currently impossible to fully account for multiple mods refunding moves taken on the same move action. The Community Librray does perform some basic safety checks though, as it will not allow the final `movesTaken` value, after all mods have adjusted it, to be less than -1, which would indicate multiple mods refunding movement steps, or greater than the agent's max moves.
 
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
