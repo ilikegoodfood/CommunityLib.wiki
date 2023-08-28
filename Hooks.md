@@ -103,6 +103,8 @@ It receives the unit (u), the target location (target), and the time it will tak
 
 If a mod that is loaded before yours has already altered the travel time, the travelTime passed into this hook will already include that change.
 
+**NOTE:** It is impossible to properly account for an unit having multiple means of reducing their travel cost, such as the cursed boots from the Coven's Curses and Curios mod, and a hypothetical Camal minion that grants an extra movement step on arid and desert locations. This will lead to agents slightly under-estimating the time cost of paths that are effected in this way.
+
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
 
