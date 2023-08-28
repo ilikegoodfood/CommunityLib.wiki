@@ -8,7 +8,7 @@ Once this is done, you will then need to register your new class instance with t
 To register your hooks class instance, call the `RegisterHooks` function in the CommunityLibrary's ModCore class, the Community Library's ModKernel.
 
 **Sections**  
-[Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)
+[Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)  
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
 [Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death)  
