@@ -8,6 +8,7 @@ Once this is done, you will then need to register your new class instance with t
 To register your hooks class instance, call the `RegisterHooks` function in the CommunityLibrary's ModCore class, the Community Library's ModKernel.
 
 **Sections**  
+[Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
 [Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death)  
@@ -26,6 +27,15 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
+
+## Graphical Updates
+The Community Library provides the following hooks as part of the graphical updates system.
+
+### onGraphicalUnitUpdated
+```csharp
+void onGraphicalUnitUpdated(GraphicalUnit graphicalUnit)
+```
+This hook fires just after a graphical unit has been updated. It recieves the graphical unit (graphicalUnit).
 
 ## Events
 The Community Library provides the following hooks that allow dependent mods to modify the processing of events.
