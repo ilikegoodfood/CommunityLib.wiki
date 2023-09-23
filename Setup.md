@@ -10,7 +10,7 @@ In Visual Studio, this is done by selecting the reference in the Solution Explor
 ## Find the Community Library
 For a detailed explination of what the Complete Example is doing and why, [see Integration > Finding a Mod](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#finding-a-mod).
 
-The Integrations page also containds a details and code templates, of how to interact with some of the Community Library's systems, and how non-dependent mods can do so.
+The Integrations page also contains a details and code templates, describing of how bot dependent and **non-dependent** mods can interact with the Community Library's systems.
 
 <details>
 <summary>Complete Example</summary>
