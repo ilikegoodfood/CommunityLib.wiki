@@ -115,7 +115,7 @@ namespace ExampleMod
 				}
 			}
 		}
-		// Pick only one of the two options above
+		// Use only one of the two options above
 	}
 }
 ```
@@ -188,6 +188,55 @@ namespace ExampleMod
 		// Use only one of the two options above
 	}
 }
+```
+</details>
+
+## Orc Settlement Regfistration
+The Community Library introduces the ability to allow orc tribes to build camps in locations that already contain a settlement. The settlements that they may overrite in this way is srictly controlled through the use of a settlement type whitelist and a subsettlement type blacklist.
+
+The data is stored in a `dictionary<Type, List<Type>>`. The Value is the exact type of the settlement that they can overrite (they will not overrite subtypes unless they are also registered), and the Key is a list of Subsettlement Types that will block settlement.
+
+Whenever a mod adds a new settlement type to the game that they believe orcs should be able to overrite, such as a new ruin type, the mod must register this settlemnt type to the Community Library in its `getModKernels` function, using one of the three overloads of `registerSettlementTypeForOrcExpansion` ([see source code](https://github.com/ilikegoodfood/CommunityLib/blob/b14d2e2221adee5865a7ea8b33fe4f4faeb72046/CommunityLib/ModCore.cs#L504)).
+
+<details>
+<summary>Function Overload Signitures</summary>
+
+```csharp
+public bool registerSettlementTypeForOrcExpansion(Type t)
+public bool registerSettlementTypeForOrcExpansion(Type t, List<Type> subsettlementBlacklist = null)
+public bool registerSettlementTypeForOrcExpansion(Type t, Type[] subsettlementBlacklist = null)
+```
+</details>
+
+A dependent mod can simply call the function it desires, once for each settlement type.
+
+<details>
+<summary>Code Example (Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    comLib = core;
+    core.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleRuin));
+```
+</details>
+
+A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be caled before it can call the function.
+
+<details>
+<summary>Code Example (Non-Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    comLib = kernel;
+
+    // The type[] in this function contains the types of the parameters of the function that you are trageting, in the order that they appear in the function's signiture. To target an overload with a blacklist entry, simply choose which signiture you want to use and add the additional parameter to the Type[].
+    // Get the function overload without a subsettlement blacklist
+    MethodInfo registerMethodInfo = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type) });
+    // Get the function overload with a subsettlement blacklist, passed in as a List parameter
+    MethodInfo registerMethodInfo = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(List<Type>) });
+    // Get the function overload with a subsettlement blacklist, passed in as an Array parameter
+    MethodInfo registerMethodInfo = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(Type[]) });
+    // Use one of the three options above.
 ```
 </details>
 
