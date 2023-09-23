@@ -237,6 +237,15 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
     // Get the function overload with a subsettlement blacklist, passed in as an Array parameter
     MethodInfo registerMethodInfo = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(Type[]) });
     // Use one of the three options above.
+    
+    // The parameters object[] must contain all of the parameters required by the function overload that you have chosen above.
+    object[] parameters = new object[] { typeof(Set_ExampleRuin) };
+    registerMethodInfo.Invoke(kernel, parameters);
+    // These two lines make up the function call. They must be repeated for each additional settlement type that you wish to register.
+
+    // Example of registering a second settlement type.
+    parameters = new object[] { typeof(Set_ExampleWildSettlement) };
+    registerMethodInfo.Invoke(kernel, parameters);
 ```
 </details>
 
