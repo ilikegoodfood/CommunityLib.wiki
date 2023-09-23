@@ -50,6 +50,8 @@ private void getModKernels (Map map)
 </details>
 The `getModKernels` function iterates over all of the loaded mods, stored in `Map.mods`, and stores a reference to the mod kernel of the desired mod.
 
+Dependent mods can set the variable type to `CommunityLib.ModCore` when storing the `ModKernel` of the Community Library, allowing for direct calls to its many functions, without needing to cast it each time. Non-dependent mods will need to use
+
 **NOTE:** The game saves any class variable with `public` accessability. Since the game creates a new instance of a mod kernel each time it launches the game, a saved kernel reference will result in two different mod kernels, one that is the current mod kernel of the mod, and one that was saved in the variable. To avoid this behaviour, make the mod kernel variabes `private`.
 
 <details>
@@ -69,12 +71,22 @@ namespace ExampleMod
 {
 	public class ExampleModKernel
 	{
+		// Use this variable and getter for non-dependent mods
 		private static ModKernel comLib;
 		
 		public static ModKernel getComLib()
 		{
 			return comLib;
 		}
+
+		// Use this variable and getter for dependent mods
+		private static CommunityLib.ModCore comLib;
+		
+		public static CommunityLib.ModCore getComLib()
+		{
+			return comLib;
+		}
+		// Pick only on of the two options above
 		
 		public override void beforeMapGen(Map map)
 		{
@@ -98,8 +110,6 @@ namespace ExampleMod
 					  break;
 					default:
 					  break;
-						}
-					}
 				}
 			}
 		}
@@ -115,6 +125,7 @@ namespace ExampleMod
 				}
 			}
 		}
+		// Pick only on of the two options above
 	}
 }
 ```
