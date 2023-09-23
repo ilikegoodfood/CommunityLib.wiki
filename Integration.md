@@ -36,7 +36,6 @@ private void getModKernels (Map map)
 {
     foreach (ModKernel kernel in map.mods)
     {
-        switch (kernel.GetType().Namespace)
         if (kernel.GetType().Namespace == "targetModNamespaceOne")
         {
             modKernelOne = kernel;
@@ -52,6 +51,74 @@ private void getModKernels (Map map)
 The `getModKernels` function iterates over all of the loaded mods, stored in `Map.mods`, and stores a reference to the mod kernel of the desired mod.
 
 **NOTE:** The game saves any class variable with `public` accessability. Since the game creates a new instance of a mod kernel each time it launches the game, a saved kernel reference will result in two different mod kernels, one that is the current mod kernel of the mod, and one that was saved in the variable. To avoid this behaviour, make the mod kernel variabes `private`.
+
+<details>
+<summary>Complete Example</summary>
+
+```csharp
+using Assets.Code;
+using Assets.Code.Modding;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UnityEngine;
+
+namespace ExampleMod
+{
+	public class ExampleModKernel
+	{
+		private static ModKernel comLib;
+		
+		public static ModKernel comLib()
+		{
+			return comLib;
+		}
+		
+		public override void beforeMapGen(Map map)
+		{
+			getModkernels(map);
+		}
+
+		public override void afterLoading(Map map)
+		{
+			getModKernels(map);
+		}
+		
+		// Template using a Switch statement
+		private void getModKernels (Map map)
+		{
+			foreach (ModKernel kernel in map.mods)
+			{
+				switch (kernel.GetType().Namespace)
+				{
+					case "CommunityLib"
+					  comLib = kernel;
+					  break;
+					default:
+					  break;
+						}
+					}
+				}
+			}
+		}
+
+		// Template using an else if construction
+		private void getModKernels (Map map)
+		{
+			foreach (ModKernel kernel in map.mods)
+			{
+				if (kernel.GetType().Namespace == "CommunityLib")
+				{
+					comLib = kernel;
+				}
+			}
+		}
+	}
+}
+```
+,/details.
 
 ## UA.getChallengeUtility
 The Community Library implements a bulk harmony patch to all isntances of UA and it's subclasses.
