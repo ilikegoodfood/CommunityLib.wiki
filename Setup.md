@@ -76,7 +76,7 @@ namespace ExampleMod
 				}
 			}
 		}
-		// Pick only on of the two options above
+		// Use only on of the two options above
 	}
 }
 ```
