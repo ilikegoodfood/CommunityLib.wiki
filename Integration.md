@@ -216,11 +216,14 @@ A dependent mod can simply call the function it desires, once for each settlemen
 ```csharp
 // Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
     comLib = core;
+
     core.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleRuin));
+    // Each settlement type must be registered separately
+    core.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleWildSettlement));
 ```
 </details>
 
-A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be caled before it can call the function.
+A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be called before it can call the function.
 
 <details>
 <summary>Code Example (Non-Dependent)</summary>
