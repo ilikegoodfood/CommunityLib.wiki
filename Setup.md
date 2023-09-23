@@ -54,7 +54,7 @@ namespace ExampleMod
 				switch (kernel.GetType().Namespace)
 				{
 					case "CommunityLib"
-					  if (kernel.GetType().Namespace == "CommunityLib" && kernel is CommunityLib.ModCore core)
+					  if (kernel is CommunityLib.ModCore core)
 				          {
 					      comLib = core;
 				          }
