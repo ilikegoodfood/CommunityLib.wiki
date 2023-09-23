@@ -1,4 +1,4 @@
-# Integrations
+# Integration
 This page contains information and sdample code for ensuring that your mod, be it dependent on the Community Library or not, takes account of and interacts with the Community Library's override features. Some of these features will not operate correctly without these intergrations.
 
 ## Finding a Mod
