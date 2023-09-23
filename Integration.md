@@ -115,7 +115,7 @@ namespace ExampleMod
 				}
 			}
 		}
-		// Pick only on of the two options above
+		// Pick only one of the two options above
 	}
 }
 ```
@@ -185,7 +185,7 @@ namespace ExampleMod
 				}
 			}
 		}
-		// Pick only on of the two options above
+		// Use only one of the two options above
 	}
 }
 ```
