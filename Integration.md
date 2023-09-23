@@ -71,7 +71,7 @@ namespace ExampleMod
 	{
 		private static ModKernel comLib;
 		
-		public static ModKernel comLib()
+		public static ModKernel getComLib()
 		{
 			return comLib;
 		}
