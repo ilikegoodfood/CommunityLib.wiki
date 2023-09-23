@@ -79,4 +79,6 @@ namespace ExampleMod
 </details>
 
 ## Done
-Now that you have reference to the CommunityLib ModKernel, you can access the AgentAI, or register your `CommunityLib.Hooks` subclass as required.
+Now that you have a reference to the CommunityLib ModKernel, you can access the AgentAI, or register your `CommunityLib.Hooks`, or use any of the Community Library's other features as desired.
+
+The next step is to look through the rest of the features.
