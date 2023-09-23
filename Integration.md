@@ -4,7 +4,11 @@ This page contains information and sdample code for ensuring that your mod, be i
 ## Finding a Mod
 The first step of operating interacting with code in another mod is getting areference to that mods implementation of `ModKernel`. In order to do this you will need to create a `getModKernel` function, and call it from both `ModKernel.beforeMapGen(Map map)` and `afterLoading(Map map)`.
 
+<details>
+<summary>Code Template</summary>
+
 The getModKernels function can be structured as a series of "else if" staements, or using a switch statement, based on your preference. The two templates below operate in exactly the same way, but the first uses a switch, and the second an "else if" construction.
+
 ```csharp
 // Template using a Switch statement
 private void getModKernels (Map map)
@@ -14,8 +18,10 @@ private void getModKernels (Map map)
         switch (kernel.GetType().Namespace)
         {
             case "targetModNamespaceOne"
+              modKernelOne = kernel;
               break;
             case "targetModNamespaceTwo"
+              modkernelTwo = kernel;
               break;
             default:
               break;
@@ -33,15 +39,19 @@ private void getModKernels (Map map)
         switch (kernel.GetType().Namespace)
         if (kernel.GetType().Namespace == "targetModNamespaceOne")
         {
-            
+            modKernelOne = kernel;
         }
         else if (kernel.GetType().Namespace == "targetModNamespaceTwo")
         {
-            
+            modKernelTwo = kernel;
         }
     }
 }
 ```
+</details>
+The `getModKernels` function iterates over all of the loaded mods, stored in `Map.mods`, and stores a reference to the mod kernel of the desired mod.
+
+**NOTE:** The game saves any class variable with `public` accessability. Since the game creates a new instance of a mod kernel each time it launches the game, a saved kernel reference will result in two different mod kernels, one that is the current mod kernel of the mod, and one that was saved in the variable. To avoid this behaviour, make the mod kernel variabes `private`.
 
 ## UA.getChallengeUtility
 The Community Library implements a bulk harmony patch to all isntances of UA and it's subclasses.
