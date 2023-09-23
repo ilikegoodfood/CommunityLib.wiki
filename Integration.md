@@ -118,7 +118,7 @@ namespace ExampleMod
 	}
 }
 ```
-,/details.
+</details>
 
 ## UA.getChallengeUtility
 The Community Library implements a bulk harmony patch to all isntances of UA and it's subclasses.
