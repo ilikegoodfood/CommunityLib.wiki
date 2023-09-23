@@ -1,6 +1,7 @@
 # [Home](https://github.com/ilikegoodfood/CommunityLib/wiki)
 ## [Setup](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup)
 [Download](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#download) | [Reference](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#reference) | [Find at Runtime](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup#find-at-runtime)
+## [Integration](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration)
 ## [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks)
 [Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)  
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events) | [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
