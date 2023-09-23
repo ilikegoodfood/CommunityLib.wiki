@@ -54,7 +54,10 @@ namespace ExampleMod
 				switch (kernel.GetType().Namespace)
 				{
 					case "CommunityLib"
-					  comLib = kernel;
+					  if (kernel.GetType().Namespace == "CommunityLib" && kernel is CommunityLib.ModCore core)
+				          {
+					      comLib = core;
+				          }
 					  break;
 					default:
 					  break;
@@ -67,9 +70,9 @@ namespace ExampleMod
 		{
 			foreach (ModKernel kernel in map.mods)
 			{
-				if (kernel.GetType().Namespace == "CommunityLib")
+				if (kernel.GetType().Namespace == "CommunityLib" && kernel is CommunityLib.ModCore core)
 				{
-					comLib = kernel;
+					comLib = core;
 				}
 			}
 		}
