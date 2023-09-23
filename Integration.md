@@ -1,8 +1,8 @@
 # Integration
-This page contains information and sdample code for ensuring that your mod, be it dependent on the Community Library or not, takes account of and interacts with the Community Library's override features. Some of these features will not operate correctly without these intergrations.
+This page contains information and sample code for ensuring that your mod, be it dependent on the Community Library or not, takes account of and interacts with the Community Library's override features. Some of these features will not operate correctly without these intergrations.
 
 ## Finding a Mod
-The first step of operating interacting with code in another mod is getting areference to that mods implementation of `ModKernel`. In order to do this you will need to create a `getModKernel` function, and call it from both `ModKernel.beforeMapGen(Map map)` and `afterLoading(Map map)`.
+The first step of interacting with another mod is getting a reference to that mod's implementation of `ModKernel`. In order to do this you will need to create a `getModKernel` function, and call it from both `ModKernel.beforeMapGen(Map map)` and `afterLoading(Map map)`.
 
 <details>
 <summary>Code Template</summary>
