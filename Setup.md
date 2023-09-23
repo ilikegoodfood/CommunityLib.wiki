@@ -5,49 +5,76 @@ In order to develop a mod that is dependant on the CommunityLib, you first need 
 ## Reference
 Once downloaded, go into your mod's code project, in your preffered IDE, and add the CommunityLib.dll as a reference. Make sure to set the reference's properties so that it isn't cloned when you compile your mod. In Visual Studio, this is done by selecting the reference in the Solution Explorer and setting Copy Local to false.
 
-## Find at Runtime
-In order to interact with the CommunityLib from your mod, you will need to find its ModKernel instance and save a reference to it in your own ModKernel. It is recommended that this is done as early as possible in the mod loading process, either in the `beforeMapGen` or `afterMapGenBeforeHistorical` hooks.
+## Find the Community Library
+For a detailed explination of what the Complete Example is doing and why, [see Integration > Finding a Mod](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#finding-a-mod).
+The Integrations page also containds a details and code templates, of how to interact with some of the Community Library's systems, and how non-dependent mods can do so.
 
-To do this, iterate over `Map.mods` and check if each ModKernel is the `CommunityLib.ModCore`. If it is, store a reference to it and end the iterator.
+<details>
+<summary>Complete Example</summary>
 
-This must aslo be done in the `afterLoading` hook.
-
-**NOTE:** The CommunityLib does not create its subsidiary classes until the `beforeMapGen` hook. If you want to store a direct reference to the AgentAI, or Register your `CommunityLib.Hooks` subclass, it must be done in the `beforeMapGen` hook at earliest.
-
-#### Code Example
 ```csharp
-public static CommunityLib.ModCore comLib;
+using Assets.Code;
+using Assets.Code.Modding;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UnityEngine;
 
-public static CommunityLib.AgentAI comLibAI;
-
-public override void beforeMapGen(Map map)
+namespace ExampleMod
 {
-    getModkernels(map);
-}
+	public class ExampleModKernel
+	{
+		private static CommunityLib.ModCore comLib;
+		
+		public static CommunityLib.ModCore getComLib()
+		{
+			return comLib;
+		}
+		
+		public override void beforeMapGen(Map map)
+		{
+			getModkernels(map);
+		}
 
-public override void afterMapGenBeforeHistorical(Map map)
-{
-    comLibAI = comLib.GetAGentAI();
-}
+		public override void afterLoading(Map map)
+		{
+			getModKernels(map);
+		}
+		
+		// Template using a Switch statement
+		private void getModKernels (Map map)
+		{
+			foreach (ModKernel kernel in map.mods)
+			{
+				switch (kernel.GetType().Namespace)
+				{
+					case "CommunityLib"
+					  comLib = kernel;
+					  break;
+					default:
+					  break;
+				}
+			}
+		}
 
-public override void afterLoading(Map map)
-{
-    getModKernels(map);
-}
-
-public void getModKernels(Map map)
-{
-    foreach (ModKernel core in map.mods)
-    {
-        if (core is CommunityLib.ModCore)
-        {
-            comLib = core as CommunityLib.ModCore;
-            comLibAI = comLib.GetAGentAI();
-            break;
-        }
-    }
+		// Template using an else if construction
+		private void getModKernels (Map map)
+		{
+			foreach (ModKernel kernel in map.mods)
+			{
+				if (kernel.GetType().Namespace == "CommunityLib")
+				{
+					comLib = kernel;
+				}
+			}
+		}
+		// Pick only on of the two options above
+	}
 }
 ```
+</details>
 
 ## Done
 Now that you have reference to the CommunityLib ModKernel, you can access the AgentAI, or register your `CommunityLib.Hooks` subclass as required.
