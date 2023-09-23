@@ -35,7 +35,37 @@ The Community Library provides the following hooks as part of the graphical upda
 ```csharp
 void onGraphicalUnitUpdated(GraphicalUnit graphicalUnit)
 ```
-This hook fires just after a graphical unit has been updated. It recieves the graphical unit (graphicalUnit).
+This hook fires just after a graphical unit has been updated. It receives the graphical unit (graphicalUnit).
+
+## onGraphicalLinkUpdated
+```csharp
+void onGraphicalLinkUpdated(GraphicalLink graphicalLink)
+```
+This hook fires just after a graphical link has been updated. It receives the graphical link (graphicalLink).
+
+**NOTE:** Graphical links are updated as part of Unity's `Update()` function, which is called every time a frame is generated. As such, this hook should not contan any logic for determining what type a hook is or how it should be handled. That should be done on link creation, and or in any of the mod kernel's turn tick hooks, i.e. `onTurnStart` or `onTurnEnd`.  
+In order to minimize the cost of checking if a link is of a particular type, it is highly recommended to store the pre-determined links in a `HashSet<GraphicalLink>`. These enumerators are a form of unordered list that are optimized for searching. See the example code below:
+
+```csharp
+{
+    HashSet<GraphicalLink> redLinks;
+    HashSet<GraphicalLink> invisibleLinks;
+    HashSet<GraphicalLink> greenLinks;
+
+    public override void onGraphicalLinkUpdated(GraphicalLink graphicalLink)
+        {
+            if (redLinks.Contains(graphicalLink))
+                {
+                    // Do Stuff
+                }
+            else if (greenLinks.Contains(graphicalLink))
+                {
+                    // Do other stuff
+                }
+            // And so on.
+        }
+}
+```
 
 ## Events
 The Community Library provides the following hooks that allow dependent mods to modify the processing of events.
