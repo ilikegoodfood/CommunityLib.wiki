@@ -71,22 +71,12 @@ namespace ExampleMod
 {
 	public class ExampleModKernel
 	{
-		// Use this variable and getter for non-dependent mods
-		private static ModKernel comLib;
-		
-		public static ModKernel getComLib()
-		{
-			return comLib;
-		}
-
-		// Use this variable and getter for dependent mods
 		private static CommunityLib.ModCore comLib;
 		
 		public static CommunityLib.ModCore getComLib()
 		{
 			return comLib;
 		}
-		// Pick only on of the two options above
 		
 		public override void beforeMapGen(Map map)
 		{
@@ -106,7 +96,10 @@ namespace ExampleMod
 				switch (kernel.GetType().Namespace)
 				{
 					case "CommunityLib"
-					  comLib = kernel;
+					  if (kernel is CommunityLib.ModCore core)
+				          {
+					      comLib = core;
+				          }
 					  break;
 					default:
 					  break;
