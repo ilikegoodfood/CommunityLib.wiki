@@ -1,9 +1,11 @@
 # Setup
 ## Download
-In order to develop a mod that is dependant on the CommunityLib, you first need to download the latest release, either [directly from this github repository](https://github.com/ilikegoodfood/CommunityLib/releases), or from the Steam Worskshop (not yet available).
+In order to develop a mod that is dependant on the CommunityLib, you first need to download the latest release, either [directly from this github repository](https://github.com/ilikegoodfood/CommunityLib/releases), or from the [Steam Worskshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2968835416).
 
 ## Reference
-Once downloaded, go into your mod's code project, in your preffered IDE, and add the CommunityLib.dll as a reference. Make sure to set the reference's properties so that it isn't cloned when you compile your mod. In Visual Studio, this is done by selecting the reference in the Solution Explorer and setting Copy Local to false.
+Once downloaded, go into your mod's code project, in your preffered IDE, and add the CommunityLib.dll as a reference. Make sure to set the reference's properties so that it isn't cloned when you compile your mod.
+
+In Visual Studio, this is done by selecting the reference in the Solution Explorer and setting Copy Local to false.
 
 ## Find the Community Library
 For a detailed explination of what the Complete Example is doing and why, [see Integration > Finding a Mod](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#finding-a-mod).
