@@ -191,7 +191,7 @@ namespace ExampleMod
 ```
 </details>
 
-## Orc Settlement Regfistration
+## Orc Settlement Registration
 The Community Library introduces the ability to allow orc tribes to build camps in locations that already contain a settlement. The settlements that they may overrite in this way is srictly controlled through the use of a settlement type whitelist and a subsettlement type blacklist.
 
 The data is stored in a `dictionary<Type, List<Type>>`. The Value is the exact type of the settlement that they can overrite (they will not overrite subtypes unless they are also registered), and the Key is a list of Subsettlement Types that will block settlement.
