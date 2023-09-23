@@ -119,9 +119,9 @@ namespace ExampleMod
 		{
 			foreach (ModKernel kernel in map.mods)
 			{
-				if (kernel.GetType().Namespace == "CommunityLib")
+				if (kernel.GetType().Namespace == "CommunityLib" && kernel is CommunityLib.ModCore core)
 				{
-					comLib = kernel;
+					comLib = core;
 				}
 			}
 		}
