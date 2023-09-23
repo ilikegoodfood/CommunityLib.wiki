@@ -7,7 +7,9 @@ All of these hooks are within the `CommunityLib.Hooks` class. In order to make u
 Once this is done, you will then need to register your new class instance with the Community Library. This must be done when a new game starts, in the `beforeMapGen` hook in the ModKernel, and when loading a game, in the `afterLoading` hook in the ModKernel.  
 To register your hooks class instance, call the `RegisterHooks` function in the CommunityLibrary's ModCore class, the Community Library's ModKernel.
 
-**Sections**  
+<details>
+<Summary>Table of Contents</summary>
+
 [Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)  
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
@@ -27,6 +29,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
+</details>
 
 ## Graphical Updates
 The Community Library provides the following hooks as part of the graphical updates system.
