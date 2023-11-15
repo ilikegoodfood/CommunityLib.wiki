@@ -25,6 +25,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
 [Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)  
 [Action Taking Monsters](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#action-taking-monsters)  
+[Sovereigns](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#sovereigns)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
@@ -378,7 +379,7 @@ All instances of this hook will run whenever a non-commandable agent, even those
 ## Action Taking Monsters
 `SG_ActionTakingMonsters` is the parent class for DeepOne and Orc social groups. It contains code for choosing between national actions in the `turnTick()`, with the action list being populated in the subclasses.
 
-The Community Library provides the folowing hooks for interacting with these action lists.
+The Community Library provides the following hooks for interacting with these action lists.
 
 **NOTE:** Any mod that makes a subclass of `SG_ActionTakingMonsters`, and makes sure to use the `base.turnTick()` in its `turnTick()` function, will automatically be linked to these hooks.
 
@@ -393,6 +394,23 @@ This hook fires immediately after an action taking monster social group populate
 void onActionTakingMonster_getUtility(SG_ActionTakingMonster monster, MonsterAction action, double utility, List<ReasonMsg> reasonMsgs)
 ```
 This hook fires after an action taking monster social group gets the utility of a monster action. It recieves the action taking monster social group (monster), the monster action (action), the utility score (utility) and the list of reason messages (reasonMsgs), and returns the utility value.
+
+### onActionTakingMonsterAIDecision
+```csahrp
+void onActionTakingMonsterAIDecision(SG_ActionTakingMonster actionTakingMonster)
+```
+This hook fires after an action taking monster social group starts a new monster action. It recieves the action taking monster social group (monster).
+
+## Sovereigns
+Sovereigns are the rulers of the `Society` social group subtype. Society includes code for national actions and other modifiers which are dependant on the sovereign.
+
+The Community Library provides the following hooks for interacting with the sovereign's logic:
+
+### onSoveignAIDecision
+```csharp
+void onSovereignAIDecision(Society society, Person sovereign)
+```
+This hook fires after a society social group with a sovereign starts a new national action. It recieves the society social group (society) and the sovereign (sovereign).
 
 ## Popup Holy Order
 The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
