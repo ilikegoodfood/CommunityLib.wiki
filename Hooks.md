@@ -28,6 +28,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Sovereigns](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#sovereigns)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
+[UILeftLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uileftlocation)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
 </details>
@@ -475,6 +476,19 @@ The Community Librray provides the following hook for the HolyTenet System.
 void onPlayerInfluenceTenet(HolyOrder order, HolyTenet tenet)
 ```
 This hook fires just after a player influences a HolyTenet from the Holy Order UI. It recieves the holy order (order), and the holy tenet (tenet).
+
+## UILeftLocation
+`UILeftLocation` is the UI panel that shows up on the left hand side of the screen, showing the information about the selected location.
+
+The Community Library introduces the following hooks in order to allow modifications to that information:
+
+### onLocationViewFaithButton_GetHolyOrder
+```csharp
+HolyOrder onLocationViewFaithButton_GetHolyOrder(Location loc)
+```
+This hook fires when a settlement without a default relgion source is selected. It recieves the location of the settlement (loc). It returns the holy order that the view holy order button should be linked to.
+
+No hook after the first that does not return null, will be called.
 
 ## UIScroll_Unit
 `UIScroll_Unit` is the UI panel that shows up on the right hand side of the screen, showing the availables tasks and utility scores, of AI units, or the possible challenges and tasks that a commandable unit can perform.
