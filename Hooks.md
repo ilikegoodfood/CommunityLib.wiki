@@ -25,7 +25,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Agent Level Up](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-level-up)  
 [Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)  
 [Action Taking Monsters](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#action-taking-monsters)  
-[Sovereigns](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#sovereigns)  
+[Regional Actions](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#regional-actions)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UILeftLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uileftlocation)  
@@ -396,22 +396,22 @@ void onActionTakingMonster_getUtility(SG_ActionTakingMonster monster, MonsterAct
 ```
 This hook fires after an action taking monster social group gets the utility of a monster action. It recieves the action taking monster social group (monster), the monster action (action), the utility score (utility) and the list of reason messages (reasonMsgs), and returns the utility value.
 
-### onActionTakingMonsterAIDecision
-```csahrp
-void onActionTakingMonsterAIDecision(SG_ActionTakingMonster actionTakingMonster)
-```
-This hook fires after an action taking monster social group starts a new monster action. It recieves the action taking monster social group (monster).
+## Regional Action
+National and Local Actions are actions that can be underttaken by the ruler of a location, or by the ruler of a society. Action Taking Monsters, such as Orc Hordes, have their own kind of National Action called a Monster Action.
 
-## Sovereigns
-Sovereigns are the rulers of the `Society` social group subtype. Society includes code for national actions and other modifiers which are dependant on the sovereign.
-
-The Community Library provides the following hooks for interacting with the sovereign's logic:
+The Community Library provides the following hooks for interacting with Regional Actions:
 
 ### onSoveignAIDecision
 ```csharp
 void onSovereignAIDecision(Society society, Person sovereign)
 ```
 This hook fires after a society social group with a sovereign starts a new national action. It recieves the society social group (society) and the sovereign (sovereign).
+
+### onActionTakingMonsterAIDecision
+```csahrp
+void onActionTakingMonsterAIDecision(SG_ActionTakingMonster actionTakingMonster)
+```
+This hook fires after an action taking monster social group starts a new monster action. It recieves the action taking monster social group (monster).
 
 ## Popup Holy Order
 The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
