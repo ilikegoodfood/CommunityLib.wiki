@@ -229,26 +229,24 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 <summary>Code Example (Non-Dependent)</summary>
 
 ```csharp
-// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
-    comLib = kernel;
-
+    // Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
     // The type[] in this function contains the types of the parameters of the function that you are trageting, in the order that they appear in the function's signiture. To target an overload with a blacklist entry, simply choose which signiture you want to use and add the additional parameter to the Type[].
     // Get the function overload without a subsettlement blacklist
-    MethodInfo registerMethodInfo = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type) });
+    MethodInfo MI_RegisterSettlementType = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type) });
     // Get the function overload with a subsettlement blacklist, passed in as a List parameter
-    MethodInfo registerMethodInfo = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(List<Type>) });
+    MethodInfo MI_RegisterSettlementType = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(List<Type>) });
     // Get the function overload with a subsettlement blacklist, passed in as an Array parameter
-    MethodInfo registerMethodInfo = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(Type[]) });
+    MethodInfo MI_RegisterSettlementType = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(Type[]) });
     // Use one of the three options above.
     
-    // The parameters object[] must contain all of the parameters required by the function overload that you have chosen above.
+    // The parameters object[] must contain all of the parameters required by the function overload that you have chosen above, in the order that they appear in the function's signiture.
     object[] parameters = new object[] { typeof(Set_ExampleRuin) };
-    registerMethodInfo.Invoke(kernel, parameters);
+    MI_RegisterSettlementType.Invoke(kernel, parameters);
     // These two lines make up the function call. They must be repeated for each additional settlement type that you wish to register.
 
     // Example of registering a second settlement type.
     parameters = new object[] { typeof(Set_ExampleWildSettlement) };
-    registerMethodInfo.Invoke(kernel, parameters);
+    MI_RegisterSettlementType.Invoke(kernel, parameters);
 ```
 </details>
 
