@@ -1,4 +1,4 @@
-# Mod Culture Data
+# Mod Culture Data (WIP)
 The Community Library offers mods that add new cultures to the game, the ability to alsomake culture specific graphics for minor human settlements.
 
 All of this data is passed to the Community Library within the CommunityLib.ModCultureData class, using the registerModCultureData function in the Community Library's mod kernel.
