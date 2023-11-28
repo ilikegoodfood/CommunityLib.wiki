@@ -3,8 +3,6 @@ The Community Library has changed the logic used to determine if an orc society 
 
 **NOTE:** When an orc camp is created at a location, it copies all of the subsettlements into itself. If a subsettlement should not exist within an Orc Camp, you will need to detect it's presence, from within the subsettlements `turnTick` function, and then remove it from the orc camp.
 
-The removal of the subsettlement cannot be performed within the `turnTick` function, as the settlement is currently iterating over the subsettlement list (subs). Instead, create a list in your mod core where you can store undesired subsettlements, and remove them in the `onTurnStart` hook.
-
 ## Functions
 The following public functions are made available within the Community Library's modKernel (ModCore), to register settlement types, de-register settlement types, and check for a settlement type and its associtaed subsettlement type blacklist.
 
