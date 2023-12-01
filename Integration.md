@@ -250,6 +250,120 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 ```
 </details>
 
+If the `registerSettlementTypeForOrcExpansion` function returns false, it means that the settlement type you are trying to register has already been registered to the Community Library. If you were attempting to include a subsettlement blacklist with the registration, it will not have been added to subsettlement blacklist for that settlement type.
+
+Instead, you will need to get the subsettlement blacklist for that settlement type, and any additional subsettlement types to it.
+
+### Modifying Subsettlement Blacklist
+If trying to check if a settlement type has already been registered to the Community Library, or if trying to add subsettlement types to the subsettlement blacklist, you will need to use the `tryGetSettlementTypeForOrcExpansion` function.
+
+<details>
+<summary>Function Signiture</summary>
+
+```csharp
+public bool tryGetSettlementTypeForOrcExpansion(Type t, out List<Type> subsettlementBlacklist)
+```
+</details>
+
+This function is a wrapper for the `TryGetValue` function inherent to Dictionaries. It returns a bool result, true if the key exists, false if not, and uses the out keyword to grant access to the subsettlement blacklist for that settlement type.
+
+A dependent mod can simply call the function, and add to the output list.
+
+<details>
+<summary>Code Example (Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    comLib = core;
+
+    if (core.tryGetSettlementTypeForOrcExpansion(typeof(Set_ExampleRuin), out List<Type> subsettlementBlacklist))
+    {
+        // Subsettlement types should be added individually to prevent them being added multiple times
+        if (!subsettlementBlacklist.Contains(typeof(Sub_HauntedRuin)))
+        {
+            subsettlementBlacklist.Add(typeof(Sub_HauntedRuin));
+        }
+    }
+```
+</details>
+
+A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be called before it can call the function. Once it has the output subsettlement blacklist, it can add to the list as normal.
+
+<details>
+<summary>Code Example (Non-Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    // The type[] in this function contains the types of the parameters of the function that you are trageting, in the order that they appear in the function's signiture. To target an overload with a blacklist entry, simply choose which signiture you want to use and add the additional parameter to the Type[].
+    MethodInfo MI_tryGetSettlementType = kernel.GetType().GetMethod("tryGetSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(List<Type>).MakeByRefType() });
+    // The .MakeByRefType() call is required to represent the out keyword attached to the parameter.
+
+    // The parameter with the out keyword requires a null reference to be passed into it when the function is called. The null reference will be replaced with the reference to the List<Type> subsettlement blacklist in the called function.
+    object[] parameters = new object[] { typeof(Set_MinorOther), null };
+    // The retrun value of the function is a bool, as can be seen in the function signiture above, but reflection assumes it is an object. As such, the result must be cast to the bool type.
+    bool result = (bool)MI_tryGetSettlementType.Invoke(kernel, parameters);
+    if (result)
+    {
+        // The null parameter that we passed in earlier now contains the subsettlement blacklist, as type object. This must also be cast to the correct type, in this case List<Type>
+        List<Type> blacklist = (List<Type>)parameters[1];
+        if (!blacklist.Contains(typeof(Sub_HauntedRuin)))
+        {
+            blacklist.Add(typeof(Sub_HauntedRuin));
+        }
+    }
+```
+</details>
+
+### Final Form
+In order to minimize the risk of registering a settlement type with a subsettlement blacklist from failing, it is recommended to use the above functions together.
+
+**NOTE:** When registering a settlment type without a subsettlmeent blacklist, it is irrelevent if the `registerSettlementTypeForOrcExpansion` function returns false, as it will only do so if it has already been registered.
+
+<details>
+<summary>Code Example (Dependent)</summary>
+
+```csharp
+comLib = core;
+
+    if (core.tryGetSettlementTypeForOrcExpansion(typeof(Set_ExampleRuin), out List<Type> subsettlementBlacklist))
+    {
+        if (!subsettlementBlacklist.Contains(typeof(Sub_HauntedRuin)))
+        {
+            subsettlementBlacklist.Add(typeof(Sub_HauntedRuin));
+        }
+    }
+    else
+    {
+        core.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleRuin), new List<Type> { typeof(Sub_HauntedRuin) });
+    }
+```
+</details>
+
+<details>
+<summary>Code Example (Non-Dependent)</summary>
+
+```csharp
+    MethodInfo MI_tryGetSettlementType = kernel.GetType().GetMethod("tryGetSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(List<Type>).MakeByRefType() });
+
+    object[] parameters = new object[] { typeof(Set_MinorOther), null };
+    bool result = (bool)MI_tryGetSettlementType.Invoke(kernel, parameters);
+    if (result)
+    {
+        List<Type> blacklist = (List<Type>)parameters[1];
+        if (!blacklist.Contains(typeof(Sub_HauntedRuin)))
+        {
+            blacklist.Add(typeof(Sub_HauntedRuin));
+        }
+    }
+    else
+    {
+        MethodInfo MI_RegisterSettlementType = kernel.GetType().GetMethod("registerSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(List<Type>) });
+        object[] parameters = new object[] { typeof(Set_ExampleRuin), new List<Type> { typeof(Sub_HauntedRuin) } };
+        MI_RegisterSettlementType.Invoke(kernel, parameters);
+    }
+```
+</details>
+
 ## UA.getChallengeUtility
 The Community Library implements a bulk harmony patch to all isntances of UA and it's subclasses.
 
