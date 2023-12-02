@@ -213,11 +213,11 @@ A dependent mod can simply call the function, once for each settlement type.
 
 ```csharp
 // Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
-    comLib = kernel;
+    CommunityLib.ModCore comLib = kernel as CommunityLib.ModCore;
 
-    kernel.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleRuin), new HashSet<Type> { typeof(Sub_HauntedRuin) });
+    comLib.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleRuin), new HashSet<Type> { typeof(Sub_HauntedRuin) });
     // Each settlement type must be registered separately
-    kernel.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleWildSettlement));
+    comLib.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleWildSettlement));
 ```
 </details>
 
