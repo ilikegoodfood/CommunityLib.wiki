@@ -231,9 +231,12 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
     // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
     MethodInfo MI_registerSettlementTypeForOrcAxpansion = kernel.GetType().GetMethod("tryGetSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(HashSet<Type>) });
 
-    // If adding a subsettlement blacklist, replace the second parameter "null" with "new HashSet<Type> { typeof(Some Type) }"
-    object[] parameters = new object[] { typeof(Set_MinorOther), null };
-    // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". You will need to duplicate this line, and the parameters declaration once for each settlement type you wish to add.
+    // The parameters object array contains the parameters that will be passed into the function.
+    object[] parameters = new object[] { typeof(Set_ExampleRuin), new HashSet<Type> { typeof(Sub_HauntedRuin) } };
+    // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
+    MI_registerSettlementTypeForOrcAxpansion.Invoke(kernel, parameters);
+    // Each settlement type must be registered seperately.
+    parameters = new object[] { typeof(Set_ExampleWildSettlement), null };
     MI_registerSettlementTypeForOrcAxpansion.Invoke(kernel, parameters);
 ```
 </details>
