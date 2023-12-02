@@ -229,15 +229,15 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 ```csharp
 // Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
     // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
-    MethodInfo MI_registerSettlementTypeForOrcAxpansion = kernel.GetType().GetMethod("tryGetSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(HashSet<Type>) });
+    MethodInfo MI_registerSettlementTypeForOrcExpansion = kernel.GetType().GetMethod("tryGetSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(HashSet<Type>) });
 
     // The parameters object array contains the parameters that will be passed into the function.
     object[] parameters = new object[] { typeof(Set_ExampleRuin), new HashSet<Type> { typeof(Sub_HauntedRuin) } };
     // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
-    MI_registerSettlementTypeForOrcAxpansion.Invoke(kernel, parameters);
+    MI_registerSettlementTypeForOrcExpansion.Invoke(kernel, parameters);
     // Each settlement type must be registered seperately.
     parameters = new object[] { typeof(Set_ExampleWildSettlement), null };
-    MI_registerSettlementTypeForOrcAxpansion.Invoke(kernel, parameters);
+    MI_registerSettlementTypeForOrcExpansion.Invoke(kernel, parameters);
 ```
 </details>
 
