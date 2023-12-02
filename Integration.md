@@ -194,7 +194,7 @@ namespace ExampleMod
 ## Orc Settlement Registration
 The Community Library introduces the ability to allow orc tribes to build camps in locations that already contain a settlement. The settlements that they may overrite in this way are srictly controlled through the use of a settlement type whitelist and a subsettlement type blacklist.
 
-The data is stored in a `dictionary<Type, HashSet<Type>>`. The Key is the exact type of the settlement that they can overrite (they will not overrite subtypes unless they are also registered), and the Value is a collection (HashSet) of Subsettlement Types that will block settlement.
+The data is stored in a `Dictionary<Type, HashSet<Type>>`. The Key is the exact type of the settlement that they can overrite (they will not overrite subtypes unless they are also registered), and the Value is a collection (HashSet) of Subsettlement Types that will block settlement.
 
 Whenever a mod adds a new settlement type to the game that they believe orcs should be able to build camps on, thus distroying the original settlement, such as a new ruin type, the mod must register this settlemnt type to the Community Library in its `getModKernels` function, using the `registerSettlementTypeForOrcExpansion` function ([see source code](https://github.com/ilikegoodfood/CommunityLib/blob/b14d2e2221adee5865a7ea8b33fe4f4faeb72046/CommunityLib/ModCore.cs#L504)).
 
