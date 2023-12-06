@@ -277,7 +277,9 @@ You may also wish to compile all of these changes locatlly, and, using the EndOf
 ```csharp
 void onArmyBattleCycle_EndOfProcess(BattleArmy battle)
 ```
-This hook fires at the end of a cycle of an ongoing army battle, not if the battle was won. It recieves the battle (battle) that has just undergone its cycle.
+This hook fires at the end of a cycle of an ongoing army battle. It recieves the battle (battle) that has just undergone its cycle.
+
+**NOTE:** If the battle has been won, `battle.done` will return true, and the `onArmyBattleVictory` hook will have already fired.
 
 ## Army Battle (Retreat and Victory)
 This second batch of hooks cover units fleeing the battle, and the battle being won or terminated.
