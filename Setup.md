@@ -56,7 +56,7 @@ namespace ExampleMod
 					case "CommunityLib"
 					  if (kernel is CommunityLib.ModCore core)
 				          {
-					      comLib = core;
+					      comLib = kernel;
 				          }
 					  break;
 					default:
@@ -72,7 +72,7 @@ namespace ExampleMod
 			{
 				if (kernel.GetType().Namespace == "CommunityLib" && kernel is CommunityLib.ModCore core)
 				{
-					comLib = core;
+					comLib = kernel;
 				}
 			}
 		}
