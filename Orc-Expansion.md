@@ -1,2 +1,0 @@
-# Orc Expansion
-This page is being depreciated. The information required can be found at [Integrations > Orc Settlement Registration](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#orc-settlement-registration).
