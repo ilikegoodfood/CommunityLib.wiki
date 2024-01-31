@@ -162,7 +162,7 @@ This hook fires when a unit is instructed to die. It recieves the Unit (u), a st
 
 If this hook returns true, the rest of the death proccess will not happen. If you wish to keep the unit alive and prevent this check being performed multiple times per turn, make sure that their health is greater than 0, or their cause of death has been removed. The process which initially instructed the unit to die will still continue, so if you wish to keep the unit alive, make to sure to account for, and act in response to, the method of its death.
 
-All instances of this hook will run whenever a unit is instructed to die, even those after one which has returned true.
+Instances of this hook will be called up to the first to return true, aborting the death process.
 
 ### onUnitDeath_StartOfProcess
 ```csharp
