@@ -52,6 +52,14 @@ This ensures that the Utility breakdown in the challenge panel on the right hand
 ## Tasks
 The tasks presented in this section are not unique to the Community Library, and need not make use of any features unique to the Community Library. They are here simply so that any mod which is already dependant upon the Community Library, for its other features, don't have to waste time re-implementing a commonly needed task.
 
+### Task_AttackUnitWithCustomEscort
+```
+Task_AttackUnitWithCustomEscort(Unit self, Unit c, UM escort)
+```
+This task exactly mimics the behaviour of the base game's `Task_AttackUnitWithEscort`. It allows an agent to chase down and attack another agent while escorted by a military unit. To function correctly, the escort must be present at the same location as the agent when it is given this task.
+
+The base game does not automatically check what Minion type should be created when an agent reinforces from an escort, defaulting to a Knight (`M_Knight`). To control this behaviour, your mod will need to use the `onAgentBattle_ReinforceFromEscort` hook provided in the COmmunity Library.
+
 ### Task_GoToPerformChallengeAtLocation
 ```
 Task_GoToPerformChallengeAtLocation(Challenge c, Location loc, bool safeMove = false)
