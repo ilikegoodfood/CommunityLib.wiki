@@ -235,6 +235,15 @@ The Row directly corrisponds to the index of the minions on both agents. If mini
 
 If another mod has already modified the damage value using this hook, that change will be in the damage value that you receive.
 
+### onAgentBattle_ReinforceFromEscort
+```csharp
+Minion onAgentBattle_ReinforceFromEscort(UA ua, UM escort)
+```
+
+This hook fires once for each dead minion or empty minion slot of each agent in the battle that has an escort. It recieves the agent who is attempting to reinforce (ua), and the military escort (escort). It returns the Minion that will fill the agent's minion slot.
+
+No instance of this hook will fire after the first to return a result that is not null.
+
 ## Army Battles (Battle Cycle)
 The Community Library introduces a complete set of hooks for interacting with Army Battles. This fisr batch of hooks follow the standard battle cycle, in order of operations.
 
