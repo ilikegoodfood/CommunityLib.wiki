@@ -1,24 +1,27 @@
 # Utilities
 The Community Library also includes a number of small utilities. These are detailed here.
 
-## Cheat Codes
-The Community Librray includes a small but growing number of custom cheat codes to make testing your mods faster and easier.
+## Console Commands
+The Community Librray includes a small but growing number of custom console commands (cheat codes) to make testing your mods faster and easier.
 
 ### gold
-The `gold [number]` cheat code increases or decreases the gold of the selected agent, or the selected settlement's ruler, by the specified amount. This change will not reduce their gold below 0.
+The `gold [number]` console comand increases or decreases the gold of the selected agent, or the selected settlement's ruler, by the specified amount. This change will not reduce their gold below 0.
 
 ### influenceElder
-The `influenceElder [number]` cheat code can be used on any location with a holy order or any agent or unit belonging to a holy order.
+The `influenceElder [number]` console comand can be used on any location with a holy order or any agent or unit belonging to a holy order.
 When used without supplying a number, it sets the elder influence over that holy order to the maximum.
 When used with a number, it increases, or decreases, the elder influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
 
 ### influenceHuman
-The `influenceHuman [number]` cheat code can be used on any location with a holy order or any agent or unit belonging to a holy order.
+The `influenceHuman [number]` console comand can be used on any location with a holy order or any agent or unit belonging to a holy order.
 When used without supplying a number, it sets the human influence over that holy order to maximum.
 When used with a number, it increases, or decreases, the human influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
 
+### noDeath
+The `noDeath` console comand will give the selected unit's person, if the unit has one, or the selected settlement's ruler, if it has one, a "Potion of Perfect Healing". If a person holding this item dies, they will be saved from death.
+
 ### shipwreck
-The `shipwreck` cheat code will spawn a shipwreck at the selected location, if the location is ocean or coastal. If a shipwreck already exists at that location, it will increase the wreck's integrity instead.
+The `shipwreck` console comand will spawn a shipwreck at the selected location, if the location is ocean or coastal. If a shipwreck already exists at that location, it will increase the wreck's integrity instead.
 
 ## randStore
 As part of the AgentAI system, the Community Library has a store for random numbers. These numbers are stored by a UA, ChallengeData and string.
