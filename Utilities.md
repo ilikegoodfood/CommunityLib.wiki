@@ -1,6 +1,43 @@
 # Utilities
 The Community Library also includes a number of small utilities. These are detailed here.
 
+## Checker Functions
+The game's modding support allows modders to create a wide variety of new features, but the game's internal structure does not provide intermediate classes for the bulk identification of things such as Magic types, other types of magical Locus, or other types of Vampires.
+
+The Community Library has a number of registration functions so that mods can report when they add new things of these types (see the [Integration page](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration)), and a matching set of functions that let you check if one of those things is present.
+
+### checkIsElderTomb
+```csharp
+bool checkIsElderTomb(Location location)
+```
+The base game assumes that the Elder Tomb is always a settlement of type `Set_TombOfGods`, but this may not be the case for all modded Gods.
+
+This function checks if the provided location is a `Set_TombOfGods`, and if not, calls the Community Library's `onEvent_IsLocationElderTomb` hook, allowing dependent mods to check for and report on the presence of their custom Elder Tombs.
+
+### checkIsVampire
+```csharp
+bool checkIsVampire(Unit unit)
+```
+In the base game only units that are of the type `UAEN_Vampire` are vampires, but this may not be the case for all mods. This function checks if the provided unit is of the type of `UAEN_Vampire` or any type that has been registered by a mod.
+
+**NOTE:** The Vampire registration system is currently only setup for unit types. This will be expanded if requested.
+
+### checkHasLocus
+```csharp
+bool checkHasLocus(Location location)
+```
+The base game only has Geomantic Locii (type of `Pr_GeomanticLocus`). Other mods have introduced new types of locii, such as the Abyssal Locus from Deep Ones Plus, or the Corrupted Locus from Escamrak.
+
+This function checks the provided location for a property of type `Pr_GeomanticLocus`, or any registered locus type.
+
+### checkKnowsMagic
+```csharp
+bool checkKnowsMagic(Person person)
+```
+The base game has three different magic typoes, mastery of which is handled as a trait.
+
+This function checks if the provided Person has any trait of any of the base game's three magic mastery types (`T_MasteryBlood`, `T_MasteryDeath`, and `T_MastergyGeomancy`), or of any registered magic type.
+
 ## Console Commands
 The Community Librray includes a small but growing number of custom console commands (cheat codes) to make testing your mods faster and easier.
 
