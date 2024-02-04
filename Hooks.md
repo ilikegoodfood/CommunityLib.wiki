@@ -10,7 +10,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 <details>
 <Summary><b>Table of Contents</b></summary>
 
-[Map Generation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#map-generation)
+[Map Generation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#map-generation)  
 [Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)  
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
