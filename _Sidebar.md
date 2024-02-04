@@ -2,6 +2,7 @@
 ## [Setup](https://github.com/ilikegoodfood/CommunityLib/wiki/Setup)
 ## [Integration](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration)
 [Finding a Mod](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#finding-a-mod) | [Orc Settlement Registration](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#orc-settlement-registration)
+## [Collections](https://github.com/ilikegoodfood/CommunityLib/wiki/Collections)
 ## [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks)
 ## [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Popup-Holy-Order)
 ## [Universal Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI)
