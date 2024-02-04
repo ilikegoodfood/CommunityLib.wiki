@@ -299,6 +299,102 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 
 The function will only fail if the Type you passed in is not a subtype of `Trait`.
 
+### Magical Locus Types
+The Magical Locus Types collection contains Properties that are local sources of magical power. The only base game example is the Geomantic Locus, and mods have introduced, at time of writting, the Abyssal Locus (Deep Ones Plus), and the Corrupted Locus (Escamrak).
+
+<details>
+<summary>Function Signiture</summary>
+
+```csharp
+void registerLocusType(Type type)
+```
+</details>
+
+A dependent mod can simply call the function, once for each locus type.
+
+<details>
+<summary>Code Example (Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    CommunityLib.ModCore comLib = kernel as CommunityLib.ModCore;
+
+    comLib.registerLocusType(typeof(Pr_AbstractionLocus));
+    // Each locus type must be registered separately
+    comLib.registerLocusType(typeof(Pr_AnnihilitationLocus));
+```
+</details>
+
+A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be called before it can call the function.
+
+<details>
+<summary>Code Example (Non-Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
+    MethodInfo MI_registerLocusType = kernel.GetType().GetMethod("registerLocusType", new Type[] { typeof(Type) });
+
+    // The parameters object array contains the parameters that will be passed into the function.
+    object[] parameters = new object[] { typeof(Pr_AbstractionLocus) };
+    // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
+    MI_registerLocusType.Invoke(kernel, parameters);
+    // Each vampire type must be registered seperately.
+    parameters = new object[] { typeof(Pr_AnnihiliationLocus) };
+    MI_registerLocusType.Invoke(kernel, parameters);
+```
+</details>
+
+The function will only fail if the Type you passed in is not a subtype of `Property`.
+
+### Natural Wonder Types
+The Natural Wonder Types collection contains Settlement or Subsettlemnts that define a natural wonder. The base game examples are Brother of Sleep,, Primal Font, and The Entrance.
+
+<details>
+<summary>Function Signiture</summary>
+
+```csharp
+void registerNaturalWonderType(Type type)
+```
+</details>
+
+A dependent mod can simply call the function, once for each natural wonder type.
+
+<details>
+<summary>Code Example (Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    CommunityLib.ModCore comLib = kernel as CommunityLib.ModCore;
+
+    comLib.registerNaturalWonderType(typeof(Sub_TowerOfBabal));
+    // Each magic mastery trait type must be registered separately
+    comLib.registerNaturalWonderType(typeof(Set_ThePit));
+```
+</details>
+
+A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be called before it can call the function.
+
+<details>
+<summary>Code Example (Non-Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
+    MethodInfo MI_registerNaturalWonderType = kernel.GetType().GetMethod("registerMagicType", new Type[] { typeof(Type) });
+
+    // The parameters object array contains the parameters that will be passed into the function.
+    object[] parameters = new object[] { typeof(Sub_owerOfBabal) };
+    // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
+    MI_registerNaturalWonderType.Invoke(kernel, parameters);
+    // Each locus type must be registered seperately.
+    parameters = new object[] { typeof(Set_ThePit) };
+    MI_registerNaturalWonderType.Invoke(kernel, parameters);
+```
+</details>
+
+The function will only fail if the Type you passed in is not a subtype of `Settlement` or of `Subsettlement`.
+
 ### Vampire Types
 The Vampire Types collection contains Units that are Vampires. The only base game example is the Vampire (`UAEN_Vampire`), and mods have introduced, at time of writting, Vampire Noble (Living Characters).
 
@@ -346,102 +442,6 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 </details>
 
 The function will only fail if the Type you passed in is not a subtype of `Unit`.
-
-### Natural Wonder Types
-The Natural Wonder Types collection contains Settlement or Subsettlemnts that define a natural wonder. The base game examples are Brother of Sleep,, Primal Font, and The Entrance.
-
-<details>
-<summary>Function Signiture</summary>
-
-```csharp
-void registerNaturalWonderType(Type type)
-```
-</details>
-
-A dependent mod can simply call the function, once for each natural wonder type.
-
-<details>
-<summary>Code Example (Dependent)</summary>
-
-```csharp
-// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
-    CommunityLib.ModCore comLib = kernel as CommunityLib.ModCore;
-
-    comLib.registerNaturalWonderType(typeof(Sub_TowerOfBabal));
-    // Each magic mastery trait type must be registered separately
-    comLib.registerNaturalWonderType(typeof(Set_ThePit));
-```
-</details>
-
-A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be called before it can call the function.
-
-<details>
-<summary>Code Example (Non-Dependent)</summary>
-
-```csharp
-// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
-    // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
-    MethodInfo MI_registerNaturalWonderType = kernel.GetType().GetMethod("registerMagicType", new Type[] { typeof(Type) });
-
-    // The parameters object array contains the parameters that will be passed into the function.
-    object[] parameters = new object[] { typeof(Sub_owerOfBabal) };
-    // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
-    MI_registerNaturalWonderType.Invoke(kernel, parameters);
-    // Each locus type must be registered seperately.
-    parameters = new object[] { typeof(Set_ThePit) };
-    MI_registerNaturalWonderType.Invoke(kernel, parameters);
-```
-</details>
-
-The function will only fail if the Type you passed in is not a subtype of `Settlement` or of `Subsettlement`.
-
-### Natural Wonder Types
-The Natural Wonder Types collection contains Settlement or Subsettlemnts that define a natural wonder. The base game examples are Brother of Sleep,, Primal Font, and The Entrance.
-
-<details>
-<summary>Function Signiture</summary>
-
-```csharp
-void registerNaturalWonderType(Type type)
-```
-</details>
-
-A dependent mod can simply call the function, once for each natural wonder type.
-
-<details>
-<summary>Code Example (Dependent)</summary>
-
-```csharp
-// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
-    CommunityLib.ModCore comLib = kernel as CommunityLib.ModCore;
-
-    comLib.registerNaturalWonderType(typeof(Sub_TowerOfBabal));
-    // Each magic mastery trait type must be registered separately
-    comLib.registerNaturalWonderType(typeof(Set_ThePit));
-```
-</details>
-
-A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be called before it can call the function.
-
-<details>
-<summary>Code Example (Non-Dependent)</summary>
-
-```csharp
-// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
-    // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
-    MethodInfo MI_registerNaturalWonderType = kernel.GetType().GetMethod("registerMagicType", new Type[] { typeof(Type) });
-
-    // The parameters object array contains the parameters that will be passed into the function.
-    object[] parameters = new object[] { typeof(Sub_owerOfBabal) };
-    // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
-    MI_registerNaturalWonderType.Invoke(kernel, parameters);
-    // Each locus type must be registered seperately.
-    parameters = new object[] { typeof(Set_ThePit) };
-    MI_registerNaturalWonderType.Invoke(kernel, parameters);
-```
-</details>
-
-The function will only fail if the Type you passed in is not a subtype of `Settlement` or of `Subsettlement`.
 
 ## UA.getChallengeUtility
 The Community Library implements a bulk harmony patch to all isntances of UA and it's subclasses.
