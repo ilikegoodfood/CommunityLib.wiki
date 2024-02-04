@@ -11,5 +11,5 @@
 ## [Shipwrecks](https://github.com/ilikegoodfood/CommunityLib/wiki/Shipwrecks)
 ## [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
-[Cheat Codes](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes) | [randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore)  
-[Tasks](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#tasks)  
+[Console Commands](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes) | [Checker Functions](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#checker-functions)  
+[randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore) | [Tasks](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#tasks)  
