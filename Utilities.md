@@ -1,11 +1,6 @@
 # Utilities
 The Community Library also includes a number of small utilities. These are detailed here.
 
-## Checker Functions
-The game's modding support allows modders to create a wide variety of new features, but the game's internal structure does not provide intermediate classes for the bulk identification of things such as Magic types, other types of magical Locus, or other types of Vampires.
-
-The Community Library has a number of registration functions so that mods can report when they add new things of these types (see the [Integration page](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration)), and a matching set of functions that let you check if one of those things is present.
-
 ### checkIsElderTomb
 ```csharp
 bool checkIsElderTomb(Location location)
