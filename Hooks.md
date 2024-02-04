@@ -10,6 +10,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 <details>
 <Summary><b>Table of Contents</b></summary>
 
+[Map Generation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#map-generation)
 [Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)  
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
@@ -32,6 +33,22 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
 </details>
+
+## Map Generation
+The Community Library provides the following hooks that allow modification of the map generation system.
+
+### onMapGen_PlaceWonders
+There are two different overrides of the `onMapGen_PlaceWonders` hook. If you are using oneof these hooks, you will want to use the other.
+```csharp
+List<Type> onMapGen_PlaceWonders()
+```
+This hook is called when the map generation system is preparing to generate the natural wonders. It should return null, or a list containg the Types of all natural wonders that you wish to add to the spawn pool.
+
+The map generation ssytem wil then pick a wonder at random from the wonder type pool, spawning them if they are from the base game, or calling the second version of the hook if they are not.
+```csharp
+void onMapGen_PlaceWonders(Type t)
+```
+This second version of the hook will recieve the Type of natural wonder that the map generation system wants spawned (t). If that type matches one of the types provided by your mod, it should be spawned in this hook.
 
 ## Graphical Updates
 The Community Library provides the following hooks as part of the graphical updates system.
