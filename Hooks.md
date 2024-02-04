@@ -85,6 +85,22 @@ This hook is not called to determine whether a graphical hex should display a pr
 
 No hook after the first hook to return true will be called.
 
+### onRevivePerson_CreateAgent
+```csharp
+UA onRevivePerson_CreateAgent(Person person, Location location)
+```
+This hook fires when the revivePerson function is attempting to determine what agent should be produced for a person who does not have an Agent (UA) assigned to them. It recieves the Person (person) that is being revived, and the Location (location) at which they should be revived. It should return the intended Agent for that person, or null.
+
+Hooks after the first to return something other than null do not fire. If all mods return null, a new agent will be selected based on hard-coded defaults.
+
+### void onRevivePerson_EndOfProcess
+```csharp
+void onRevivePerson_EndOfProcess(Person person, Location location)
+```
+This hook fires after the revivePerson function has revived a person. It recieves the Person that is being revived (person), and their current Location (location).
+
+It is intended to provide dependent mods the opportunity to reset any values that the base function does not know exists.
+
 ## Pathfinding
 The Community Library offers the following hooks that interact with the game's pathfinding system. They are designed to be used in conjunction with the delegate-capable pathfinding solution provided within the Community Library, but also work with any other custom pathfinding solution.
 
