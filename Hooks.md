@@ -140,11 +140,11 @@ This hook fires when a unit is taking a step to a new location. All base-game mo
 
 ### onUnitAI_GetsDistanceToLocation
 ```csharp
-int onUnitAI_GetsDistanceToLocation(Unit u, Location target, int travelTime)
+int onUnitAI_GetsDistanceToLocation(Unit u, Location target,, Location[] pathTo, int travelTime)
 ```
 This hook fires when several key functions in the base game tries to get the shortest distance to a location. These functions are `UA.distanceDivisor`, `Task_AttackArmy`, `Task_AttackUnit`, `Task_AttackUnitWithEscort`, `Task_Bodyguard`, `Task_DisruptUA`, and `CommunityLibrary.AgentAI.getDistanceDivisor`.
 
-It receives the unit (u), the target location (target), and the time it will take the agent to traverse it's path to the destination (travelTime). By default the travelTime is equal to `Map.getStepDistance(u.location, loc) / u.getMaxSteps()`, rounded up. It returns the calculated travelTime.
+It receives the unit (u), the target location (target), the path to the target location (pathTo), and the time it will take the agent to traverse it's path to the destination (travelTime). By default the travelTime is equal to `Map.getStepDistance(u.location, loc) / u.getMaxSteps()`, rounded up. It returns the calculated travelTime.
 
 If a mod that is loaded before yours has already altered the travel time, the travelTime passed into this hook will already include that change.
 
