@@ -244,6 +244,59 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 The function will only fail if the Type you passed in is not a subtype of `Settlement`.
 If the settlement type has already been registered, and you pass in a blacklist, it will automatically add the new items to the existing blacklist without duplicates.
 
+## Revive Agent Creation Function Registration
+The Community Library has introduced a `REVIVE_PERSON` event outcome that can be used to prevent a person from dying. When using this event outcome, there are several hoops that need to be jumped through, so check the Community Library's own test-implementation and documentation before proceeding.
+
+The revivePerson function ([see source code](https://github.com/ilikegoodfood/CommunityLib/blob/8033c81224f2842f0813de0f0e2e7b4abd3d6ee1/CommunityLib/ModCore.cs#L603)) will restore all of the values that need to be reset when a person dies, to the best of it's ability. This includes making a new agent for the person if they don't have one, and their current location (settlement or military unit) is destroyed, using hard-coded defaults.
+
+Dependent mods can, when needed, provide a different agent for the person to inhabit using the `onRevivePerson_CreateAgent` hook (see hooks).
+
+<details>
+<summary>Function Signiture</summary>
+
+```csharp
+public void registerSettlementTypeForOrcExpansion(Type t, HashSet<Type> subsettlementBlacklist = null)
+```
+</details>
+
+A dependent mod can simply call the function, once for each settlement type.
+
+<details>
+<summary>Code Example (Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    CommunityLib.ModCore comLib = kernel as CommunityLib.ModCore;
+
+    comLib.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleRuin), new HashSet<Type> { typeof(Sub_HauntedRuin) });
+    // Each settlement type must be registered separately
+    comLib.registerSettlementTypeForOrcExpansion(typeof(Set_ExampleWildSettlement));
+```
+</details>
+
+A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be called before it can call the function.
+
+<details>
+<summary>Code Example (Non-Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
+    MethodInfo MI_registerSettlementTypeForOrcExpansion = kernel.GetType().GetMethod("tryGetSettlementTypeForOrcExpansion", new Type[] { typeof(Type), typeof(HashSet<Type>) });
+
+    // The parameters object array contains the parameters that will be passed into the function.
+    object[] parameters = new object[] { typeof(Set_ExampleRuin), new HashSet<Type> { typeof(Sub_HauntedRuin) } };
+    // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
+    MI_registerSettlementTypeForOrcExpansion.Invoke(kernel, parameters);
+    // Each settlement type must be registered seperately.
+    parameters = new object[] { typeof(Set_ExampleWildSettlement), null };
+    MI_registerSettlementTypeForOrcExpansion.Invoke(kernel, parameters);
+```
+</details>
+
+The function will only fail if the Type you passed in is not a subtype of `Settlement`.
+If the settlement type has already been registered, and you pass in a blacklist, it will automatically add the new items to the existing blacklist without duplicates.
+
 ## UA.getChallengeUtility
 The Community Library implements a bulk harmony patch to all isntances of UA and it's subclasses.
 
