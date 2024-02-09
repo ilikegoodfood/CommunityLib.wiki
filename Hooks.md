@@ -154,7 +154,8 @@ This hook fires when the Community Library's pathfiding algorithm is called. It 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
 <details>
-<summary>2.0 (Underground Expansion)</summary>
+<summary>#### 2.0 (Underground Expansion)</summary>
+
 In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed, and by extension, the function signiture for this hook has changed to the following:
 ```csharp
 void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
