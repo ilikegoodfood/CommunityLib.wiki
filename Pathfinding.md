@@ -1,14 +1,3 @@
-<style>
-  .details-container {
-    border-left: 2px solid #888; /* Adjust the color and thickness as needed */
-    padding-left: 10px; /* Adjust the left padding as needed */
-  }
-
-  .details-container summary {
-    /* Styles for summary if needed */
-  }
-</style>
-
 # Pathfinding
 The Community Library provides a clone of the base game's pathfinding algorithm. Unlike the base game's algorithm, which makes use of a hardcoded list of `MoveType`s, the Community Library's Function makes use of delegates to validate each location the algorithm considers.
 
@@ -38,7 +27,7 @@ public static bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location locati
 ```
 Each delegate should be a simple, self contained unit that only concerns itself with one soecific constraint that you wish to add to the pathfidning system. That way, other mods can remove delegates without worrying about loosing multiple conststarints at a time.
 
-<details class="details-container">
+<details>
 <summary><b>2.0 (Underground Expansion)</b></summary>
 
 In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed to the following:
@@ -52,6 +41,9 @@ The additional `Location`s passed into the pathfinding delegate after the `Unit`
 This information should only be required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
 
 <b>NOTE:</b> If the path is going towards a Social Group the destination will be the capital of the target social group. The path need not reach the capital specifically, only any territory controlled by the social group.
+
+---
+
 </details>
 
 When using the hook, all you need to do is add a reference to the delegate, to the pathfindingDelegates list that is passed into the hook, like so:
@@ -103,6 +95,9 @@ The additional `Location`s passed into the pathfinding delegate after the `Unit`
 This information should only be required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
 
 <b>NOTE:</b> If the path is going towards a Social Group the destination will be the capital of the target social group. The path need not reach the capital specifically, only any territory controlled by the social group.
+
+---
+
 </details>
 
 ## Example Delegates
@@ -145,6 +140,9 @@ public static bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location locati
 public static bool delegate_DESERT_ONLY(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
 public static bool delegate_SAFE_MOVE(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
 ```
+
+---
+
 </details>
 
 ### Examples
@@ -232,4 +230,7 @@ public static bool delegate_LANDLOCKED(Location[] currentPath, Location location
 public static bool delegate_SHADOWBOUND(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
 public static bool delegate_SHADOW_ONLY(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
 ```
+
+---
+
 </details>
