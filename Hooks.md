@@ -207,7 +207,7 @@ int onUnitAI_GetsDistanceToLocation(Unit u, Location target, Location[] pathTo, 
 ```
 This hook fires when several key functions in the base game tries to get the shortest distance to a location. These functions are `UA.distanceDivisor`, `Task_AttackArmy`, `Task_AttackUnit`, `Task_AttackUnitWithEscort`, `Task_Bodyguard`, `Task_DisruptUA`, and `CommunityLibrary.AgentAI.getDistanceDivisor`.
 
-It receives the unit (u), the target location (target), the path to the target location (pathTo), and the time it will take the agent to traverse it's path to the destination (travelTime). The travelTime is equal to the length of the pathTo, unles the PathTo is null, in which case it will be equal to `Map.getStepDistance(u.location, loc) / u.getMaxSteps()`, rounded up. It returns the calculated travelTime.
+It receives the unit (u), the target location (target), the path to the target location (pathTo), and the time it will take the agent to traverse it's path to the destination (travelTime). The travelTime is equal to the length of the pathTo, unles the PathTo is null, in which case it will be equal to `Map.getStepDistance(u.location, loc) / u.getMaxSteps()`, divided by the unit's max moves, rounded up. It returns the calculated travelTime.
 
 If a mod that is loaded before yours has already altered the travel time, the travelTime passed into this hook will already include that change.
 
