@@ -294,9 +294,6 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 ```
 </details>
 
-The function will only fail if the Type you passed in is not a subtype of `Settlement`.
-If the settlement type has already been registered, and you pass in a blacklist, it will automatically add the new items to the existing blacklist without duplicates.
-
 ## UA.getChallengeUtility
 The Community Library implements a bulk harmony patch to all isntances of UA and it's subclasses.
 
