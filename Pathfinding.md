@@ -77,6 +77,23 @@ It recieves the location the path is from (locA), the location the path is aimin
 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
+<details>
+<summary><b>2.0 (Underground Expansion)</b></summary>
+
+In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed, and by extension, the function signiture for this hook has changed to the following:
+```csharp
+void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+void onPopulatingPathfindingDelegates_SocialGroup(Location loc, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+```
+The function signiture of these hooks, will need to be adjusted to match this change.
+
+The additional `Location`s passed into the pathfinding delegate after the `Unit` are the origin (the start location), and the destination (the place the path is trying to reach) respectively (in that order).
+
+This information should only be required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+
+<b>NOTE:</b> If the path is going towards a Social Group the destination will be the capital of the target social group. The path need not reach the capital specifically, only any territory controlled by the social group.
+</details>
+
 ## Example Delegates
 The Community Library contains the following delegates, some of which match move types or safe move requirements, and others which serve as examples.
 
