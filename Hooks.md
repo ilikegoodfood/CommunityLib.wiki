@@ -32,6 +32,9 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [UILeftLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uileftlocation)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
+
+---
+
 </details>
 
 ## Map Generation
@@ -163,6 +166,9 @@ void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Uni
 The additional `Location`s passed into the pathfinding delegate after the `Unit` are the origin (the start location), and the destination (the place the path is trying to reach) respectively (in that order).
 
 This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+
+---
+
 </details>
 
 ### onPopulatingPathfindingDelegates_SocialGroup
@@ -183,6 +189,9 @@ void onPopulatingPathfindingDelegates_Location(Location locA, SocialGroup sg, Un
 The additional `Location`s passed into the pathfinding delegate after the `Unit` are the origin (the start location), and the destination (the capital of the target social group) respectively (in that order). The path need not reach the capital specifically, only any territory controlled by the social group.
 
 This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+
+---
+
 </details>
 
 ### onMoveTaken
