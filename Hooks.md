@@ -160,9 +160,9 @@ In the upcoming underground expansion, the function signiture for the pathfindin
 ```csharp
 void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
 ```
-The additional `Location`s passed into the pathfinding delegate after the `Unit` are the start location, and the end location respectively. This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+The additional `Location`s passed into the pathfinding delegate after the `Unit` are the start location, and the end location respectively.
 
-<b>NOTE:</b> If the path is to a social group, the end location will be the capital of that social group, but the path need not reach that point specifically, only any territory controlled by the social group.
+This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
 </details>
 
 ### onPopulatingPathfindingDelegates_SocialGroup
@@ -172,6 +172,17 @@ void onPopulatingPathfindingDelegates_SocialGroup(Location loc, SocialGroup sg, 
 This hook fires when the Community Library's pathfiding algorithm is called. It recieves the location the path is from (loc), the social group the path is trying to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
+
+<details>
+<summary><b>2.0 (Underground Expansion)</b></summary>
+
+In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed, and by extension, the function signiture for this hook has changed to the following:
+```csharp
+void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+```
+The additional `Location`s passed into the pathfinding delegate after the `Unit` are the start location, and the capital of the target social group respectively. The path need not reach the capital specifically, only any territory controlled by the social group.
+
+This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
 
 ### onMoveTaken
 ```csharp
