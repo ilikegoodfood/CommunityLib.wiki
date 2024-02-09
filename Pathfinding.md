@@ -125,6 +125,17 @@ public static bool delegate_SAFE_MOVE(Location[] currentPath, Location location,
 ```
 This delegates matches the checks performed when a unit is ordered to use sfaeMove, and is automatically added to any pathfinding request that was made with safeMove equal to true.
 
+<details>
+<summary><b>2.0 (Underground Expansion)</b></summary>
+
+The delegates provided for move types have had their function signitures changed to the following:
+```csharp
+public static bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static bool delegate_DESERT_ONLY(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static bool delegate_SAFE_MOVE(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+```
+</details>
+
 ### Examples
 #### Aquatic
 ```csharp
@@ -178,3 +189,36 @@ public static bool delegate_SHADOWBOUND(Location[] currentPath, Location locatio
 }
 ```
 This delegate allows a unit to path through any number of locations with shadow ate least 50%, and a number of locations with shadow less than 50% that is smaller than it's current HP. This would prevent the Shadow agent that you can create using She Who Will Feast's Split Shadow power, from killing itself while travelling between enshadowed areas, but will not prevent it from travelling to locations that have less than 50% shadow.
+
+<details>
+<summary><b>2.0 (Underground Expansion)</b></summary>
+
+The examples provided have been changed in the underground expansion, and a new delegate has been added.
+
+### Layer Bound
+```
+public static bool delegate_LayerBound(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+{
+    HashSet<int> layers = new HashSet<int> { origin.hex.z };
+    if (destination.hex.z != origin.hex.z)
+    {
+        layers.Add(destination.hex.z);
+    }
+
+    return layers.Contains(location.hex.z);
+}
+```
+This delegate prevents the agent from pathing through any layers that are not the origin's layer or destination's layer.
+
+The pathfinding algorithm automatically includes this delegate when attempting to find a path. If that attempt fails, this delegate is removed from the pathfindingDelegates list, and a second attempt is amde to find a valid path.
+
+### Examples
+The above examples signitures have been changed to the following:
+
+```csharp
+public static bool delegate_AQUATIC(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static bool delegate_LANDLOCKED(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static bool delegate_SHADOWBOUND(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static bool delegate_SHADOW_ONLY(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+```
+</details>
