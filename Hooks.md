@@ -160,7 +160,7 @@ In the upcoming underground expansion, the function signiture for the pathfindin
 ```csharp
 void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
 ```
-The additional `Location`s passed into the pathfinding delegate after the `Unit` are the start location, and the end location respectively.
+The additional `Location`s passed into the pathfinding delegate after the `Unit` are the origin (the start location), and the destination (the place the path is trying to reach) respectively (in that order).
 
 This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
 </details>
@@ -178,11 +178,12 @@ In order to modify how the path is calculated, add one or more new pathfinding d
 
 In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed, and by extension, the function signiture for this hook has changed to the following:
 ```csharp
-void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+void onPopulatingPathfindingDelegates_Location(Location locA, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
 ```
-The additional `Location`s passed into the pathfinding delegate after the `Unit` are the start location, and the capital of the target social group respectively. The path need not reach the capital specifically, only any territory controlled by the social group.
+The additional `Location`s passed into the pathfinding delegate after the `Unit` are the origin (the start location), and the destination (the capital of the target social group) respectively (in that order). The path need not reach the capital specifically, only any territory controlled by the social group.
 
 This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+</details>
 
 ### onMoveTaken
 ```csharp
