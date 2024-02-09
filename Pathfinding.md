@@ -4,19 +4,19 @@ The Community Library provides a clone of the base game's pathfinding algorithm.
 ## The Solution
 The getPathTo functions:
 ```csharp
-Location[] getPathTo(Location locA, Location locB, bool safeMove = false)
+Location[] getPathTo(Location locA, Location locB, Unit u = null, bool safeMove = false)
 Location[] getPathTo(Location locA, SocialGroup sg, Unit u = null, bool safeMove = false)
 ```
 
 A dependent mod can call the Community Library's pathfinding function like so:
 ```csharp
-CommunityLib.ModCore.core.pathfinding.getPathTo(/*...enter args here...*/)
+CommunityLib.ModCore.Get().pathfinding.getPathTo(/*...enter args here...*/)
 ```
 
 ## Delegates
 In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates_` hooks [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#onpopulatingpathfindingdelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm.
 
-Tyhese delegates are functions with a very specfic format that they must follow. They receive the path up to this point as a Location array (Locatioon[] currentPath), The location that is being tested to see if it is a valid next step in the path (Location location), and the unit that the check is being conducted for (Unit u), if any. It returns, as a boolean, whether the location is a valid next step.
+These delegates are functions with a very specfic format that they must follow. They receive the path up to this point as a Location array (Locatioon[] currentPath), The location that is being tested to see if it is a valid next step in the path (Location location), and the unit that the check is being conducted for (Unit u), if any. It returns, as a boolean, whether the location is a valid next step.
 
 Here is an example delegate that mimics the behaviour of `MoveType.AQUAPHIBIOUS`:
 ```csharp
@@ -26,6 +26,22 @@ public static bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location locati
 }
 ```
 Each delegate should be a simple, self contained unit that only concerns itself with one soecific constraint that you wish to add to the pathfidning system. That way, other mods can remove delegates without worrying about loosing multiple conststarints at a time.
+
+<details>
+<summary><b>2.0 (Underground Expansion)</b></summary>
+
+In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed to the following:
+```csharp
+Func<Location[], Location, Unit, Location, Location, bool>
+```
+All pathfinding delegates, as well as the hook function signitures, will need to be adjusted to match this change.
+
+The additional `Location`s passed into the pathfinding delegate after the `Unit` are the origin (the start location), and the destination (the place the path is trying to reach) respectively (in that order).
+
+This information should only be required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+
+<b>NOTE:</b> If the path is going towards a Social Group the destination will be the capital of the target social group. The path need not reach the capital specifically, only any territory controlled by the social group.
+</details>
 
 When using the hook, all you need to do is add a reference to the delegate, to the pathfindingDelegates list that is passed into the hook, like so:
 
