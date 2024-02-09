@@ -32,9 +32,6 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [UILeftLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uileftlocation)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
 [AgentAI](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-ai)
-
----
-
 </details>
 
 ## Map Generation
