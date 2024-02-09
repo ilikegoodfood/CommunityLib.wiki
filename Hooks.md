@@ -160,7 +160,7 @@ In the upcoming underground expansion, the function signiture for the pathfindin
 void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
 ```
 The additional Locations passed into the pathfinding delegate after the Unit are the start location, and the end location respectively. If the path is to a socialg group, the end location will be the capital of that social group, but the path need not reach that point specifically, only any territory controlled by the social group.
-</detail>
+</details>
 
 ### onPopulatingPathfindingDelegates_SocialGroup
 ```csharp
