@@ -1,3 +1,14 @@
+<style>
+  .details-container {
+    border-left: 2px solid #888; /* Adjust the color and thickness as needed */
+    padding-left: 10px; /* Adjust the left padding as needed */
+  }
+
+  .details-container summary {
+    /* Styles for summary if needed */
+  }
+</style>
+
 # Pathfinding
 The Community Library provides a clone of the base game's pathfinding algorithm. Unlike the base game's algorithm, which makes use of a hardcoded list of `MoveType`s, the Community Library's Function makes use of delegates to validate each location the algorithm considers.
 
@@ -27,7 +38,7 @@ public static bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location locati
 ```
 Each delegate should be a simple, self contained unit that only concerns itself with one soecific constraint that you wish to add to the pathfidning system. That way, other mods can remove delegates without worrying about loosing multiple conststarints at a time.
 
-<details>
+<details class="details-container">
 <summary><b>2.0 (Underground Expansion)</b></summary>
 
 In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed to the following:
