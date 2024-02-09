@@ -154,13 +154,15 @@ This hook fires when the Community Library's pathfiding algorithm is called. It 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
 <details>
-<summary>#### 2.0 (Underground Expansion)</summary>
+<summary><b>2.0 (Underground Expansion)</b></summary>
 
 In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed, and by extension, the function signiture for this hook has changed to the following:
 ```csharp
 void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
 ```
-The additional Locations passed into the pathfinding delegate after the Unit are the start location, and the end location respectively. If the path is to a socialg group, the end location will be the capital of that social group, but the path need not reach that point specifically, only any territory controlled by the social group.
+The additional `Location`s passed into the pathfinding delegate after the `Unit` are the start location, and the end location respectively. This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+
+<b>NOTE:</b> If the path is to a social group, the end location will be the capital of that social group, but the path need not reach that point specifically, only any territory controlled by the social group.
 </details>
 
 ### onPopulatingPathfindingDelegates_SocialGroup
