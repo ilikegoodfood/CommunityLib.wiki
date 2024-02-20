@@ -191,6 +191,14 @@ This information should only required if a mod wishes to prevent a path being ma
 
 </details>
 
+### onPathfinding_FailedLayerRestrictedSearch
+```csharp
+bool onPathfinding_FailedLayerRestrictedSearch(Unit u)
+```
+This hook fires when the pathfinding system has failed to find a valid path to the destination via only the layers of the path's origin and destination. It recieves the unit that is attempting to find a valid path (u). It returns if the unit should be allowed to path via other layers to try and reach the destination, as a bool.
+
+After the first to return false, no other instance of this hook will be called.
+
 ### onMoveTaken
 ```csharp
 void onMoveTaken(Unit u, Location locA, Location locB)
