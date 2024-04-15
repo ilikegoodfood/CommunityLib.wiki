@@ -125,79 +125,54 @@ This section also includes a hook for detecting when a unit has moved.
 
 **NOTE:** If you plan on implementing an item, minion, trait or any other effect that changes a unit's max movements, or blocks or refunds movements in any way, it is imperrative that you use the `onUnitAI_GetsDistanceToLocation` hook [included below](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onunitai_getsdistancetolocation). It will allow units to account for the changed tarvel time to a location in it's utility scores, and in the duration of distance-dependant tasks.
 
-### interceptGetPathTo_Location
+### interceptGetPathTo
 ```csharp
 Location[] interceptGetPathTo_Location(Location locA, Location locB, Unit u, bool safeMove)
-```
-This hook fires when a path is requested between two locations. It recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and whether to consider safeMove (safeMove).
-
-If this hook returns any Location[] other than `null`, the rest of the pathFinding process will not happen. Instead, the function will return the array returned by this hook.
-
-No instances of this hook will run after one which has not returned `null`.
-
-### interceptGetPathTo_SocialGroup
-```csharp
 Location[] interceptGetPathTo_SocialGroup(Location loc, SocialGroup sg, Unit u, bool safeMove)
 ```
-This hook fires when a path is requested between a location and a social group. It recieves the location the path is from (loc), the social group the path is trying to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and whether to consider safeMove (safeMove).
+This hook has two overloads, both of which should be overriden to ensure that a unit always uses the Community Library's pathfinding solution if desired.
 
-If this hook returns any Location[] other than `null`, the rest of the pathFinding process will not happen. Instead, the function will return the array returned by this hook.
+This hook fires when a path is requested between two locations.
+
+The first overload recieves the location the path is from (locA), the location or sogial group the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and whether to consider safeMove (safeMove).
+
+The second overload recieves the location the path is from (loc), the social group the path is trying to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and whether to consider safeMove (safeMove).
+
+If either of these hooks returns any Location[] other than `null`, the rest of the pathfinding process will not happen. Instead, the function will return the array returned by this hook.
 
 No instances of this hook will run after one which has not returned `null`.
 
-### onPopulatingPathfindingDelegates_Location
-```csharp
-void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, bool>> pathfindingDelegates)
-```
-This hook fires when the Community Library's pathfiding algorithm is called. It recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
-
-In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
-
-<details>
-<summary><b>2.0 (Underground Expansion)</b></summary>
-
-In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed, and by extension, the function signiture for this hook has changed to the following:
+### onPopulatingPathfindingDelegates
 ```csharp
 void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+void onPopulatingPathfindingDelegates_Location(Location locA, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
 ```
-The additional `Location`s passed into the pathfinding delegate after the `Unit` are the origin (the start location), and the destination (the place the path is trying to reach) respectively (in that order).
+This hook has two overloads, both of which should be overriden to ensure that a unit using the Community Library's pathfinding solution is properly populated with all neccessary delegates.
 
-This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+This hook fires when the Community Library's pathfiding algorithm is called.
 
----
+The first overload recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
 
-</details>
-
-### onPopulatingPathfindingDelegates_SocialGroup
-```csharp
-void onPopulatingPathfindingDelegates_SocialGroup(Location loc, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, bool>> pathfindingDelegates)
-```
-This hook fires when the Community Library's pathfiding algorithm is called. It recieves the location the path is from (loc), the social group the path is trying to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+The second overload recieves the location the path is from (loc), the social group the path is aiming to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
-<details>
-<summary><b>2.0 (Underground Expansion)</b></summary>
-
-In the upcoming underground expansion, the function signiture for the pathfinding delegates has changed, and by extension, the function signiture for this hook has changed to the following:
+### onPathfinding_AllowSecondPass
 ```csharp
-void onPopulatingPathfindingDelegates_Location(Location locA, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+bool onPathfinding_AllowSecondPass(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+bool onPathfinding_AllowSecondPass(Location loc, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
 ```
-The additional `Location`s passed into the pathfinding delegate after the `Unit` are the origin (the start location), and the destination (the capital of the target social group) respectively (in that order). The path need not reach the capital specifically, only any territory controlled by the social group.
+This hook has two overloads, both of which should be overriden to ensure that a unit using the Community Library's pathfinding solution is allowed a second pathfinding pass in all appropriate instances, and so that the constraining pathfidning delegates can be removed from the pathfindingDelegates variable.
 
-This information should only required if a mod wishes to prevent a path being made through a layer that is not the origin or destination layer.
+This hook fires when the pathfinding system has failed to find a valid path to the destination in the first pass. By default, if you have the DLC enabled, the first pass is via only the layers of the path's origin and destination.
 
----
+The first overload recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements. It returns if the unit should be allowed to path via other layers to try and reach the destination, as a bool.
 
-</details>
+The second overload recieves the location the path is from (loc), the social group the path is aiming to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have alsready been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements. It returns if the unit should be allowed to path via other layers to try and reach the destination, as a bool.
 
-### onPathfinding_AllowMultiLayerPathfinding
-```csharp
-bool onPathfinding_AllowMultiLayerPathfinding(Unit u)
-```
-This hook fires when the pathfinding system has failed to find a valid path to the destination via only the layers of the path's origin and destination. It recieves the unit that is attempting to find a valid path (u). It returns if the unit should be allowed to path via other layers to try and reach the destination, as a bool.
+In order to modify how the path is calculated, remove one or more pathfinding delegates from the pathfindingDelegates variable.
 
-After the first to return true, no other instance of this hook will be called.
+All instances of this hook are called, even after one returns true, so that all required delegates get removed.
 
 ### onMoveTaken
 ```csharp
