@@ -200,6 +200,14 @@ The Community Library caps the minimum time, for an intial distance greater than
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
 
+### unitIsSubsumed
+```csharp
+bool isUnitSubsumed(Unit uOriginal, Unit uSubsuming)
+```
+This hook fires when a mod needs to check if a unit is subsumed (marked as dead but is actually alive as part of another unit). It recieves the original unit (uOriginal), and the current unit that is assigned to the person of the original unit (uSubsuming). It returns if the original unit is subsumed by the subsuming unit as a bool.
+
+No instance of this hook is called after the first to retun true.
+
 ### interceptUnitDeath
 ```csharp
 bool interceptUnitDeath(Unit u, string v, Person kiler = null)
