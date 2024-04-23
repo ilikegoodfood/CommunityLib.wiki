@@ -27,7 +27,7 @@ bool checkIsVampire(Unit unit)
 This section provides detailed instructions for registering items to these collection for both dependent and non-dependent mods.
 
 ### Magic Mastery Trait Types
-The Magic Mastery Trait Types collection contains Traits that grant holders the ability to perform magic. The base game examples are Blood Master, Death Master, and Geomancy Mastery, and mods have, at time of writting, aslo introduced Curseweaving Mastery (Covens, Curses, and Curios), and Fleshcrafting (Escamrak).
+The Magic Mastery Trait Types collection contains Traits that grant holders the ability to perform magic. The base game examples are Blood Mastery, Death Mastery, and Geomancy Mastery, and mods have, at time of writting, aslo introduced Curseweaving Mastery (Covens, Curses, and Curios), and Fleshcrafting (Escamrak).
 
 <details>
 <summary>Function Signiture</summary>
