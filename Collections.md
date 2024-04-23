@@ -1,7 +1,7 @@
 # Collections
-The base game has a variety of features that could be grouped together, such as natural wonders, magic mastery traits, or magical locii, which are not grouped under intermediate classes. This means that whenever any mod wwnats to check for any, rather than a specific, ersion of tthese things, they would have to get references to all types of these things from the base game and from all mods, and check against all of them.
+The base game has a variety of features that could be grouped together, such as natural wonders, magic mastery traits, or magical locii, which are not grouped under intermediate classes. This means that whenever any mod wants to check for any, rather than a specific, version of these things, they would have to get references to all types of these things from the base game and from all other mods, and check against all of them.
 
-The Community Library has a number of Collections, with associtaed with [Checker Functions](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#checker-functions) in order to overcome this complexity. Both dependent and non-dependent mods can register things as belonging to one or more of these collections, such as Magic Mastery Traits, and the checker function will check if any base-game or modded items in the collection are present.
+The Community Library has a number of Collections, with associated [Checker Functions](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#checker-functions) in order to overcome this complexity. Both dependent and non-dependent mods can register things as belonging to one or more of these collections, such as Magic Mastery Traits, and the checker function will check if any base-game or modded items in the collection are present.
 
 <details>
 <summary>Collections List</summary>
