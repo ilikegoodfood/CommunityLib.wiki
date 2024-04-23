@@ -4,7 +4,7 @@ The base game has a variety of features that could be grouped together, such as 
 The Community Library has a number of Collections, with associated [Checker Functions](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#checker-functions) in order to overcome this complexity. Both dependent and non-dependent mods can register things as belonging to one or more of these collections, such as Magic Mastery Traits, and the checker function will check if any base-game or modded items in the collection are present.
 
 <details>
-<summary>Collections List</summary>
+<summary>Checker Function Summary</summary>
 
 **Magic Mastery Traits**
 ```csharp
