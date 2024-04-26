@@ -33,6 +33,14 @@ The base game has three different magic typoes, mastery of which is handled as a
 
 This function checks if the provided Person has any trait of any of the base game's three magic mastery types (`T_MasteryBlood`, `T_MasteryDeath`, and `T_MastergyGeomancy`), or of any registered magic type.
 
+### checkIsUnitSubsumed
+```csharp
+bool checkIsUnitSubsumed(Unit u)
+```
+In the base game, a unit is marked as dead both if it is truly dead, and if it needs to not be processed. This can lead to issues such as a holy order believing that thir prophet has died because the agent was marked isDead to prvent processing, as a result of that agent being subsumed into another unit (a Warlord becoming a group of Orcish Raiders).
+
+This function checks if the agent is dead, but their person is alive and associated with a new living unit. If this is the case, it asks all dependant mods if this is a situation where the agent is actually alive but not processing because it has been absorbed into another unit. If any mod claims that this is the case, it return true.
+
 ## Console Commands
 The Community Librray includes a small but growing number of custom console commands (cheat codes) to make testing your mods faster and easier.
 
