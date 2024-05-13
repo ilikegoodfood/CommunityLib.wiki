@@ -1,21 +1,82 @@
 # CommunityLib Wiki
-This wiki documents how to use the CommunityLib in your mods. For a general about, [see the readme on the homepage of this repository](https://github.com/ilikegoodfood/CommunityLib).
+The Community Library is a framework and foundation mod that makes expansive changes to the vanilla code, providing improved mod support, greater cross-mod compatability, generalised helper functions and features that make some things easier to do, and to fix bugs in the vanilla code.
 
-## Features
-### Helper Functions
-The Community Library includes a number of helper classes and functions which can be used by other mods.
-#### Task_GoPerformChallengeAtLocation
-This class operates in the same way as the base game's `Task_GoPerformChallenge`, but it can also handle performing rituals at locations other than the agent's current location, and it can make use of safeMove.
+**Vanilla Code** - Since the game has two branches, base-game and DLC, using "base-game" to both describe the branch, and the game's code before modding is ambiguous. Instead, I shall endevour to use "vanilla code" when refereing to the game's unmodded code throughout thgis document and wiki.
 
-### Universal Agent AI
-The Community Library now features its very own universal agent AI. By making use of a data class called AIChallenge, it is possible to introduce new challenges and rituals to agent types that are using this AI, along with custom profile, validity, and utility functions just for them. The AIChallenge also allows the use of tags (`AIChallenge.challengeTags`) to access a large collection of pre-built validity and utility checks, removing the need to repeeatedly clone common code chunks from the core game.
+Modders who wish to make use of the COmmunity Library in their own mods should look at the navigation bar on the right hand side, starting with Setup.
 
-Multiple mods can all manipulate the AI of a single agent that is making use of this AI.
+Players who are using the Community Library, and want an overview of the Mod Options and Bugfixes that have been implemented, see below.
 
-### UAEN Override AI
-The basse games UAEN (Deep Ones, Ghasts, Orc Upstarts, and Vampires) make use of hardcoded AI. All agents of those types now use the Universal Agent AI, which have been configured to closely, but not exactly, mimic their base game behaviour. The changes are small, resulting these agent types behaving slightly more intelligently.
+## Mod Options
+### Auto-Relaunch on Mod List Change
+*Not Yet Released. Default Value: false*  
+If enabled, this mod will attempt to relaunch the game, using an external batch file (relauncher.bat) stored in its root folder. It will visually appear as the system console opening for several seconds, while it waits for the application to close.  
+If you are not comfortable with this feature, leave it disabled.
 
-### Custom Hooks
-Using the Harmony Library, the community library now implements a large, and rapidly growing, number of custom hooks. These hooks operate much like those already available in the ModKernal.
+### Spawn Shipwrecks
+*Default value: false*  
+Shipwrecks are a temporary form of ancient ruin that can appear when a unit dies at sea, or a city's docks are destroyed.  
+If enabled, shipwrecks will appear in your game even if no mod requires them.  
+This option exists to allow you to use shipwrecks even when you do not use a mod that requires them. It does not disable shipwrecks if another mod requires them.
 
-To implement them in your mod, create aan instance of a class that inherits the `CommunityLib.Hooks` class, and call `RegisterHooks()` on the CommunityLib ModKernel. This must be done once when starting a new game, or when loading a game.
+### Pan To Holy Order Screen
+*Default Value: true*  
+If enabled, when you select "GO TO" from a message, and the the target is a holy order, it will automatically open the holy order screen to that holy order, in addition to panning to their capitol.
+
+### Show Ophanim's Faith at Elder Tomb
+*Default Value: true*  
+If enabled, and playing as Ophanim, the Elder Tomb will display Ophanim's faith, and Ophanim's faith will be accessible using the location's view faith button.
+
+### Enhanced Trade Route Links
+*Default Value: true*  
+If enabled, trade route links are drawn slightly thicker than other links, and disrupted trade routes are dimmed.
+
+### Allow Culture-Specific Minor Settlement Graphics
+*Default Value: true*  
+The Community Library provides mods with a means of adding minor settlement graphics to cultures. While this can enhance immersion, it can also result in the map being less readable.  
+If enabled, culture mods can display culture specific graphics for minor human settlements, such as farms and cathedrals.
+
+### Force Community Library Pathfinding
+*Default Value: true*  
+If enabled, all pathfinding calls will use the Community Library's pathfinding solution. This solution is more powerful, and supports modded pathfinding types, but may negatively impact performance.
+
+### Use Precise Distance Divisor
+*Default Value: true*  
+If enabled, the distance-related divisor for challenge utilities will find exact paths to the challenge instead of assuming that the shortest possible path is valid. This makes the AI smarter, but it will negatively impact performance.  
+If disabled, AI will not be able to account for modded features that change their movement speed, or pathfinding types that may prevent them from taking the shortest path. Vanilla examples of this is include Aquaphibious, used by Deep Ones, and DesertOnly, used by the First Daughter.
+
+### Target Orc Horde Count
+*Default Value: 2*  
+The number of orc hordes that should exist on the map. To disable orc hordes, turn them off in the new game settings, and, for performance benefits, disable the Orcs Plus mod, if enabled (disabling Orcs Plus requires the game to be relaunched).
+
+### Dynamic Orc Horde Count
+*Default Value; false*  
+If enabled, reduces the Target Orc Horde Count by 1 on small maps, and increases it by 1 on large maps.
+
+### Target Natural Wonder Count
+*Default Value: 1*  
+The number of natural wonders that should exist on the map.
+
+### Dynamic Natural Wonder Count
+*Default Value: false*  
+If enabled, reduces the Target Natural Wonder Count by 1 on small maps, and increases it by 1 on large maps.
+
+### God Sorting Option
+The Community Library offers a variety of options for sorting the gods on the new game screen. These are:
+
+**God Sort: Alphabetise** (false) - If enabled, the gods in the new game screen will be sorted alphabetically, within their respective blocks.  
+**God Sort: Keep SWWF First** (true) - If enabled, She Who Will Feast will always be the first god in the list.  
+**God Sort: Last Played First** (false) - If enabled, the god of the last game that you started or loaded will be first, before SWWF.  
+**God Sort: Differentiate Modded Gods** (true) - If enabled, all modded gods will be listed after all base-game gods.  
+**God Sort: Bonus Gods Last** (true) - If enabled, all gods whose names start with "Bonus God: " will be sorted after all other gods in their respective blocks (vanilla and modded).  
+**God Sort: Minor Gods After Major Gods** (true) - If enabled, all gods whose names start with "Minor God: " will be sorted after all other gods in their respective blocks (vanilla and modded), but before all gods whose names start with "Bonus God: ".  
+**God Sort: Ignore God-Name Prefixes** - If enabled, the sorting algorithm will skip prefixes to a god's name, and sort by the god's actual name, when placing them within their block. This only support prefixes that end in ": ".
+
+The default settings will provide gods in the following blocks:  
+```
+She Who Will Feast > All Vanilla Gods without prefixes > Vanilla Gods with "Bonus God: " prefix >
+All Moded Gods without prefixes > Modded Gods with "Minor God: " prefix > Modded Gods with "Bonus God: " prefixes.
+```
+By default these gods will appear in the default order within those blocks, which is release order for vanilla gods, and load order for modded gods.
+
+## Vanilla Fixes
