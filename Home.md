@@ -80,3 +80,28 @@ All Moded Gods without prefixes > Modded Gods with "Minor God: " prefix > Modded
 By default these gods will appear in the default order within those blocks, which is release order for vanilla gods, and load order for modded gods.
 
 ## Vanilla Fixes
+This section lists all fixes that have been applied to the base game's code, and that are not covered by a mod option.
+
+They are split between four categories: DLC Only (fixes that only effect the DLC), Base-Game Only (fixes that only effect the base-game), Both (fixes that effect both the base-game and DLC), Temporary Mod Fixes (temporary fixes to other mods that conflict with the Community Library)
+
+### DLC Only
+- Make agents prefer their current layer when retreating from combat.
+- Prevent Diplomatic actions (war, improve relations, worsen relations) between factions on the surface and underground if awareness is below 100%.
+- Prevent Diplomatic actions (war) between Orcs and another faction when one is on the surface and the other underground, and the orcs do not yet have access to the underground (have not ever had a mine).
+- Opportunistic Encroachment now cannot effect Dwarven cities, and considers if orcs have knowledge of the underground before operating across links connecting the surface and underground.
+- Fixed a typo in the Xerxes event chain that prevented the image from being loaded.
+
+### Base-Game Only
+- Renames `Human Soul ` to `Soul` in properties map mode to match DLC.
+
+### Both
+- When a Warlord that is a Prophet of a religion forms an orcish raiding party, the religion no longer believes they are dead.
+- Fixed Orc Hordebanner "Attack Here" challenge being usable even when the hordebanner's associated orcs have been wiped out.
+- Fixed "Enshadowed Population outside of Dark Empire" victory score counting those inside the Dark Empire. This will make the game noticeably harder when aiming for Dark Empire wins.
+- Fixed Null reference exception when searching houses in the House map mode.
+
+### Temporary Mod Fixes
+When those mods update, these fixes will render the mods incompatible with the Community Library until I remove them.
+
+- (Ixthus (Base Game)) Eternal Cities will no longer cause a crash when a shipwreck expires in their location.
+- (Covens, Curses, and Curios (Base Game)) Cursed Boots will now also check for pending agent battles where the player agent is the attacker in the battle.
