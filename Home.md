@@ -5,7 +5,7 @@ The Community Library is a framework and foundation mod that makes expansive cha
 
 Modders who wish to make use of the COmmunity Library in their own mods should look at the navigation bar on the right hand side, starting with Setup.
 
-Players who are using the Community Library, and want an overview of the [Mod Options](https://github.com/ilikegoodfood/CommunityLib/wiki/Home/#mod_options) and [Vanilla Fixes]() that have been implemented, see below.
+Players who are using the Community Library, and want an overview of the [Mod Options](https://github.com/ilikegoodfood/CommunityLib/wiki#mod-options) and [Vanilla Fixes](https://github.com/ilikegoodfood/CommunityLib/wiki#vanilla-fixes) that have been implemented, see below.
 
 ## Mod Options
 ### Auto-Relaunch on Mod List Change
