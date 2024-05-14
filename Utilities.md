@@ -116,9 +116,11 @@ If provided a pathfinding delegate, it will use the Community Librray's pathfind
 
 ### Task_GoToWilderness
 ```
-Task_GoToWilderness(bool goToLand = false, bool safeMove = false)
-Task_GoToWilderness(Func<Location[], Location, Unit, bool> pathfindingDelegate, bool goToLand = false)
+Task_GoToWilderness(Location targetLocation, bool safeMove = false)
+Task_GoToWilderness(bool goToLandOnly = false, int mapLayer = -1, bool safeMove = false)
+Task_GoToWilderness(bool goToLandOnly = false, int[] mapLayers = null, bool safeMove = false)
 ```
-This task can be used to navigate to a location that Wilderness (owned by no social group). If `goToLand` is `true`, it will navigate to the nearest land wilderness, ignoring oceans that may be closer.
+This task can be used to navigate to a location that is Wilderness (owned by no social group).
 
-If provided a pathfinding delegate, it will use the Community Librray's pathfinding solution with that delegate, otherwise it will use the base game's pathfinding solution.
+If `goToLand` is `true`, it will navigate to the nearest land wilderness, ignoring oceans that may be closer.  
+If the DLC is enabled, the latter two constructors can be used to restrict the map layers that the task will navigate to.
