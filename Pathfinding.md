@@ -1,37 +1,82 @@
 # Pathfinding
-The Community Library provides a clone of the base game's pathfinding algorithm. Unlike the base game's algorithm, which makes use of a hardcoded list of `MoveType`s, the Community Library's Function makes use of delegates to validate each location the algorithm considers.
+The Community Library completely replaces the vanilla pathfinding algorithm, both for general paths, and for trade routes.
 
-## The Solution
+The vanilla pathfinding solution uses breadth-first search for paths for everything excpet trade routes, and a heuristic-less A* pathfinding implementation for trade routes. Both pathfinding algorithms are entirely hard-coded, prevnenting any custom movment constraints or costs from being introduced by mods, or for mods to expempt certain agents from certain constraints.
+
+The Community Library makes use a similar heuristic-less A* pathfinding implementation for all pathfinding requirements. It uses hooks to gather delegates from dependant mods which can be used to define the pathfinding behaviour. It also offers a two-pass solution, allowing mods to define constraints that should be met if possible, but can be ignored if not.
+
+<details>
+<summary>Table of Contents</summary>
+
+[General Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#general-pathfinding)  
+[Trade Routes](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-routes)
+</details>
+
+## General Pathfinding
 The getPathTo functions:
 ```csharp
+// getPathTo Location
 Location[] getPathTo(Location locA, Location locB, Unit u = null, bool safeMove = false)
-Location[] getPathTo(Location locA, SocialGroup sg, Unit u = null, bool safeMove = false)
+
+// getPathTo SocialGroup
+Location[] getPathTo(Location loc, SocialGroup sg, Unit u, bool safeMove = false)
+Location[] getPathTo(Location loc, SocialGroup sg, Unit u, int targetMapLayer, bool safeMove = false)
+Location[] getPathTo(Location loc, SocialGroup sg, Unit u, List<int> targetMapLayers, bool safeMove = false)
+
+// getPathTo Delegate
+Location[] getPathTo(Location loc, Func<Location[], Location, Unit, List<int>, bool> destinationValidityDelegate, Unit u, List<int> targetMapLayers, bool safeMove)
 ```
+While the getPathTo Location override has an exact endpoint, the other overrides could have many valid destinations. To offer further control over these, one or more target map layers can be provided. If they are, the destination will have to be on one of those map layers to be considered valid.
 
 A dependent mod can call the Community Library's pathfinding function like so:
 ```csharp
-CommunityLib.ModCore.Get().pathfinding.getPathTo(/*...enter args here...*/)
+Location[] pathTo = Pathfinding.getPathTo(/*...enter args here...*/);
 ```
+**NOTE:** While the Community Library is enabled, all calls to `Map.getPathTo` are automatically intercepted and redirected to the Community Library's Pathfiding system. Thus this system will handle tasks for non-dependent mods, as well as vanilla.
 
-## Delegates
-In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates_` hooks [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#onpopulatingpathfindingdelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm.
+### Delegates
+In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates` hook [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#onpopulatingpathfindingdelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm, or remove delagates fom it.
 
-These delegates are functions with a very specfic format that they must follow. They receive the path up to this point as a Location array (Location[] currentPath), The location that is being tested to see if it is a valid next step in the path (Location location), the unit that the check is being conducted for (Unit u), if any, the location that the path is naviagting from (origin), and the location that the path is navigating to (destination). It returns, as a boolean, whether the location is a valid next step.
+These delegates are functions with a very specfic format that they must follow.
+
+### Path-Cost Delegates
+Their signitures must match the following return and parameter types and order perfectly:
+```csharp
+// DLC
+double delegate_YourDelegateName(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
+// Base-Game
+double delegate_YourDelegateName(Location[] currentPath, Location location, Unit u)
+```
+They receive the path up to this point as a Location array (Location[] currentPath), the location that is being tested to see if it is a valid next step in the path (Location location), the unit that the check is being conducted for (Unit u) which may be null, and, if you are developing for the DLC branch, the list of map layers that the destination may be on and the origin is on (List<int> targetMapLayers). It returns the cost of the path, as a double.
+
+If any delegate returns a path cost of, or the total cost of the path is ever 10,000 or greater, the location is considered inaccessable for that path.
 
 Here is an example delegate that mimics the behaviour of `MoveType.AQUAPHIBIOUS`:
 ```csharp
-public static bool delegate_AQUATIC(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static double delegate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
 {
-    return location.isOcean;
+    if (location.isOcean || location.isCoastal)
+    {
+        return 0.0;
+    }
+    return 10000.0;
 }
 ```
 Each delegate should be a simple, self contained unit that only concerns itself with one soecific constraint that you wish to add to the pathfidning system. That way, other mods can remove delegates without worrying about loosing multiple conststarints at a time.
 
-<b>NOTE:</b> If the path is going towards a Social Group the destination will be the capital of the target social group. The path need not reach the capital specifically, only any territory controlled by the social group.
-
 When using the `onPopulatingPathfindingDelegates` hook, all you need to do is add a reference to the delegate, to the pathfindingDelegates list that is passed into the hook, like so:
 ```csharp
-public virtual void onPopulatingPathfindingDelegates(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+// DLC
+public virtual void onPopulatingPathfindingDelegates(Location loc, Unit u, List<int> expectedMapLayers, List<Func<Location[], Location, Unit, List<int>, double>> pathfindingDelegates)
+{
+    if (u != null && u.moveType == Unit.MoveType.AQUAPHIBIOUS)
+    {
+        pathfindingDelegates.Add(CommunityLib.Pathfinding.delegate_AQUAPHIBIOUS);
+    ]
+}
+
+// Base-Game
+public virtual void onPopulatingPathfindingDelegates(Location loc, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates)
 {
     if (u != null && u.moveType == Unit.MoveType.AQUAPHIBIOUS)
     {
@@ -45,17 +90,32 @@ The Community Library comes with some delegates already made, both to fulfill th
 
 **NOTE 2:** Since this hook is called on each mod in the order that they are loaded, you will only be able to detect and remove delegates from mods that load before your mod. This may be changed at a later date, through the addition of a second hook, if there is demand.
 
-## Hooks
-The Community Library provides three hooks for both pathing to locations and pathing to social groups. (see [hooks, pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding).
+### Destination Validity Delegates
+The getPathTo Delegate override requires a destination validity delegate to be passed in as a parameter. This delegate is what the pathfinding algorithm uses to determine if the location it is checking is a valid destination.
 
-### interceptGetPathTo
-The first pair of hooks fires when a task makes a call to the base game's pathfinding system, with either a location target or a social group target respectively.
+Its signitures must match the following return and parameter types and order perfectly:
 ```csharp
-Location[] interceptGetPathTo(Location locA, Location locB, Unit u, bool safeMove)
-Location[] interceptGetPathTo(Location loc, SocialGroup sg, Unit u, bool safeMove)
+// DLC
+bool delegate_Valid_YourDelegateName(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
+// Base-Game
+bool delegate__Valid_YourDelegateName(Location[] currentPath, Location location, Unit u)
 ```
-If either of these hooks return null, then the base game's pathfinding process will take place. Otherwise, they must return a path as a location array, which the game will assume to be a valid path.  
-Any function can be used to create this array, but it is highly recommended to use the Community Library's pathfinding functions.
+They receive the path up to this point as a Location array (Location[] currentPath), the location that is being tested to see if it is a valid next step in the path (Location location), the unit that the check is being conducted for (Unit u) which may be null, and, if you are developing for the DLC branch, the list of map layers that the destination may be on and the origin is on (List<int> targetMapLayers). It returns if the location is a valid destination, as a bool.
+
+If any delegate returns false, the destination is considered invalid for that path.
+
+Here is the delegate that handles ensuring the destination is on the target map layers, if any were provided:
+```csharp
+public static bool delegate_VALID_LAYERBOUND(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
+{
+    return targetMapLayers == null || targetMapLayers.Count == 0 || targetMapLayers.Contains(location.hex.z);
+}
+```
+
+**NOTE:** If any target map layers were passed into the function, the Layerbound delegate is automatically added to the destination validity delegates for that path. Your delegate does not, therefore, need to handle map layers.
+
+## Hooks
+The Community Library provides two hooks for both pathing to locations and pathing to social groups. (see [hooks, pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding).
 
 ### onPopulatingPathfindingDelegates
 The second set of hooks is called when the Community Library's pathfinding function has been called.
