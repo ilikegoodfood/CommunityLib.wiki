@@ -15,12 +15,13 @@ The Community Library makes use a similar heuristic-less A* pathfinding implemen
 - - - [Destination Validity Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#desination-validity-delegates)  
 - - [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#hooks)  
 - - [Example Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#exampe-delegates)  
-- [Trade Routes](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-routes)
+- [Trade Route Pathing](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-route-pathing)
 </details>
 
 ## General Pathfinding
 The getPathTo functions:
 ```csharp
+// --- DLC --- //
 // getPathTo Location
 Location[] getPathTo(Location locA, Location locB, Unit u = null, bool safeMove = false)
 
@@ -31,6 +32,16 @@ Location[] getPathTo(Location loc, SocialGroup sg, Unit u, List<int> targetMapLa
 
 // getPathTo Delegate
 Location[] getPathTo(Location loc, Func<Location[], Location, Unit, List<int>, bool> destinationValidityDelegate, Unit u, List<int> targetMapLayers, bool safeMove)
+
+// --- Base Game --- //
+// getPathTo Location
+Location[] getPathTo(Location locA, Location locB, Unit u = null, bool safeMove = false)
+
+// getPathTo SocialGroup
+Location[] getPathTo(Location loc, SocialGroup sg, Unit u, bool safeMove = false)
+
+// getPathTo Delegate
+Location[] getPathTo(Location loc, Func<Location[], Location, Unit, bool> destinationValidityDelegate, Unit u, bool safeMove)
 ```
 While the getPathTo Location override has an exact endpoint, the other overrides could have many valid destinations. To offer further control over these, one or more target map layers can be provided. If they are, the destination will have to be on one of those map layers to be considered valid.
 
@@ -94,7 +105,7 @@ public virtual void onPopulatingPathfindingDelegates(Location loc, Unit u, List<
     if (u != null && u.moveType == Unit.MoveType.AQUAPHIBIOUS)
     {
         pathfindingDelegates.Add(CommunityLib.Pathfinding.delegate_AQUAPHIBIOUS);
-    ]
+    }
 }
 
 // Base-Game
@@ -103,7 +114,7 @@ public virtual void onPopulatingPathfindingDelegates(Location loc, Unit u, List<
     if (u != null && u.moveType == Unit.MoveType.AQUAPHIBIOUS)
     {
         pathfindingDelegates.Add(CommunityLib.Pathfinding.delegate_AQUAPHIBIOUS);
-    ]
+    }
 }
 ```
 The Community Library comes with some delegates already made, both to fulfill the move type and safe move requirements, and some just for fun. These are [detailed below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#example-delegates).
@@ -238,7 +249,7 @@ public static double delegate_AVOID_TRESSPASS(Location[] currentPath, Location l
     return 30.0;
 }
 ```
-This delegate is added to military units when safe move is false, and forces the units to avoid territory belonging to a social group with which they are hostile, but not already at war. The aim of this delegate is reduce the instances where armies get in fights by passing through the territory of a hostile third party, when on their way to or from a war.
+This delegate is added to military units when safe move is false, and forces the units to avoid territory belonging to a social group with which they are hostile, but not already at war. The aim of this delegate is to reduce the instances where armies get in fights by passing through the territory of a hostile third party, when on their way to or from a war.
 
 ### DLC Specific Delegates
 #### Layer Bound
@@ -317,3 +328,82 @@ public static bool delegate_SHADOWBOUND(Location[] currentPath, Location locatio
 }
 ```
 This delegate allows a unit to path through any number of locations with shadow at least 50%, and a number of locations with shadow less than 50% that is smaller than it's current HP. This would prevent the Shadow agent that you can create using She Who Will Feast's Split Shadow power, from killing itself while travelling between enshadowed areas, but will not prevent it from travelling to locations that have less than 50% shadow.
+
+## Trade Route Pathing
+The getTradeRoute functions:
+```csharp
+Location[] getTradeRouteTo(Location start, Location end)
+
+// DLC
+Location[] getTradeRouteFrom(Location start, List<Location> endpointsAll = null)
+Location[] getTradeRouteFrom(Location start, int endPointMapLayer, List<Location> endpointsAll = null)
+Location[] getTradeRouteFrom(Location start, List<int> endPointMapLayers, List<Location> endpointsAll = null)
+// Base-Game
+Location[] getTradeRouteFrom(Location start, List<Location> endpointsAll = null)
+```
+The getTradeRouteTo function allows you to create a trade route from a specific place, to a specific place, while the getTradeRouteFrom function allows you to get the cheapest, or one of the cheapest, trade routes from a location, to any other trade route endpoint.
+
+If you do not pass endpoints into getTradeRouteFrom, it will automatically gather the list of valid trade route endpoints, otherwise it will use the list provided.
+
+The range of Path Costs used for the pathfinding calculation are the same as those for general pathfinding, [listed above](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#path-costs).
+
+### Trade Route Delegates
+In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingTradeRoutePathfindingDelegates` hook [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#onpopulatingtraderoutepathfindingdelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called to create a new trade route, and can be used to assign pathfinding delegates and endpoint validity delegates, to the pathfinding algorithm, or remove delagates fom it.
+
+These delegates are functions with a very specfic format that they must follow.
+
+### Path-Cost Delegates
+Their signitures must match the following return and parameter types and order perfectly:
+```csharp
+// DLC
+double delegate_YourDelegateName(Location[] currentPath, Location location, List<int> targetMapLayers)
+// Base-Game
+double delegate_YourDelegateName(Location[] currentPath, Location location)
+```
+They receive the path up to this point as a Location array (Location[] currentPath), the location that is being tested to see if it is a valid next step in the path (Location location), and, if you are developing for the DLC branch, the list of map layers that the destination may be on and the origin is on (List<int> targetMapLayers). It returns the cost of the path, as a double.
+
+If any delegate returns a path cost of, or the total cost of the path is ever 10,000 or greater, the location is considered inaccessable for that path.
+
+Here is an example delegate that prevents trade routes from crossing between the surface and the underground while awareness of the underground is below 100%:
+```csharp
+public static double delegate_TRADE_UNDERGROUNDAWARENESS(Location[] currentPath, Location location, List<int> endPointMapLayers)
+{
+    Location start = currentPath[0];
+    if (start.map.awarenessOfUnderground < 1.0)
+    {
+        if ((start.hex.z == 0 && location.hex.z == 1) || (start.hex.z == 1 && location.hex.z == 0))
+        {
+            return 10000.0;
+        }
+    }
+
+    return 0.0;
+}
+```
+Each delegate should be a simple, self contained unit that only concerns itself with one soecific constraint that you wish to add to the pathfidning system. That way, other mods can remove delegates without worrying about loosing multiple conststarints at a time.
+
+When using the `onPopulatingTradeRoutePathfindingDelegates` hook, all you need to do is add a reference to the delegate, to the pathfindingDelegates list that is passed into the hook, like so:
+```csharp
+// DLC
+public virtual void onPopulatingTradeRoutePathfindingDelegates(Location start, List<int> endPointMapLayers, List<Func<Location[], Location, List<int>, double>> pathfindingDelegates, List<Func<Location[], Location, List<int>, bool>> destinationValidityDelegates)
+{
+    if (start.map.awarenessOfUnderground < 1.0f)
+    {
+        pathfindingDelegates.Add(CommunityLib.Pathfinding.delegate_TRADE_UNDERGROUNDAWARENESS);
+    }
+}
+
+// Base-Game
+public virtual void onPopulatingTradeRoutePathfindingDelegates(Location start, List<Func<Location[], Location, double>> pathfindingDelegates, List<Func<Location[], Location, bool>> destinationValidityDelegates)
+{
+    if (start.map.awarenessOfUnderground < 1.0f)
+    {
+        pathfindingDelegates.Add(CommunityLib.Pathfinding.delegate_TRADE_UNDERGROUNDAWARENESS);
+    }
+}
+```
+The Community Library comes with some delegates already made, both to fulfill the move type and safe move requirements, and some just for fun. These are [detailed below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#example-trade-route-delegates).
+
+**NOTE:** Before any mod's `onPopulatingTradeRoutePathfindingDelegates` hook is called, the pathfinding system will have already added any required path cost delegates for the vanilla path costs, to restrict trade routes to navigating only using the layers of the origin and destination, and to manager awareness of the underground. It will also have added destination validity delegates for the destination being on the target map layer, and to prevent duplicate trade routes.
+
+**NOTE 2:** Since this hook is called on each mod in the order that they are loaded, you will only be able to detect and remove delegates from mods that load before your mod. This may be changed at a later date, through the addition of a second hook, if there is demand.
