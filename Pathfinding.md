@@ -8,8 +8,14 @@ The Community Library makes use a similar heuristic-less A* pathfinding implemen
 <details>
 <summary>Table of Contents</summary>
 
-[General Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#general-pathfinding)  
-[Trade Routes](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-routes)
+- [General Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#general-pathfinding)  
+- - [Path Costs](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#path-costs)  
+- - [Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#delegates)  
+- - - [Path-Cost Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#path-cost-delegates)  
+- - - [Destination Validity Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#desination-validity-delegates)  
+- - [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#hooks)  
+- - [Example Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#exampe-delegates)  
+- [Trade Routes](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-routes)
 </details>
 
 ## General Pathfinding
@@ -33,6 +39,22 @@ A dependent mod can call the Community Library's pathfinding function like so:
 Location[] pathTo = Pathfinding.getPathTo(/*...enter args here...*/);
 ```
 **NOTE:** While the Community Library is enabled, all calls to `Map.getPathTo` are automatically intercepted and redirected to the Community Library's Pathfiding system. Thus this system will handle tasks for non-dependent mods, as well as vanilla.
+
+### Path Costs
+The A* Pathfinding algorithm is designed to find the path with the lowest total path cost to the destination, or destinations that it can reach. It will always find the cheapest path to the cheapest-to-reach destination.
+
+When writing Pathfinding Delegates, it is important for the values returned by the delegates to be preportionate to one another. The costs used by the Community Library are used below:
+
+**Invalid Path** - 10,000  
+**Base Cost** - 10 (all locations cost this by default before the delegates)  
+**Weak Avoidance** - 10  
+**Strong Avoidance** - 30  
+**10% chance of a free movement point** - -1  
+**100% chance of a free movement point** - -5 (if two different things give this effect at the same time, the step cost for that step will be 0, or less. This is not a problem)
+
+**NOTE:** Unlike the vanilla pathfinding system, which will never check a location after it has been found invalid, the Community Library's pathfnding algorithm will check an invalid location from all possible connected locations. This means that you can make a location impossible to access from certain directions or terrain types, and the pathfinding algortithm will still find it, as long as a single valid path exists.
+
+**NOTE 2:** These path costs also apply to the trade route pathfinding section below.
 
 ### Delegates
 In order to actually change how the pathfinding is conducted, you need to make use of the `onPopulatingPathfindingDelegates` hook [described below](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#onpopulatingpathfindingdelegates). The hook is called by the Community Library's pathfinding algorithm whenever it is called, and can be used to assign pathfinding delegates to the pathfinding algorithm, or remove delagates fom it.
@@ -115,79 +137,119 @@ public static bool delegate_VALID_LAYERBOUND(Location[] currentPath, Location lo
 **NOTE:** If any target map layers were passed into the function, the Layerbound delegate is automatically added to the destination validity delegates for that path. Your delegate does not, therefore, need to handle map layers.
 
 ## Hooks
-The Community Library provides two hooks for both pathing to locations and pathing to social groups. (see [hooks, pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding).
+The Community Library provides two hooks for general pathfinding. (see [hooks, pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding).
 
 ### onPopulatingPathfindingDelegates
 The second set of hooks is called when the Community Library's pathfinding function has been called.
 ```csharp
-void onPopulatingPathfindingDelegates_Location(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
-void onPopulatingPathfindingDelegates_SocialGroup(Location loc, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+// DLC
+void onPopulatingPathfindingDelegates(Location loc, Unit u, List<int> expectedMapLayers, List<Func<Location[], Location, Unit, List<int>, double>> pathfindingDelegates)
+// Base-Game
+void onPopulatingPathfindingDelegates(Location loc, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates)
 ```
-The override that accepts a Location as the target recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
-
-The override that accepts a Social Group as the target recieves the location the path is from (loc), the social group the path is aiming to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+It recieves the location the path is from (loc), the unit that is seeking the path (u) which may be null, the list of map layers that the destination should be on (List<int> expectedMapLayers) if you are developing for the DLC branch, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
 ### onPathfinding_AllowSecondPass
 The third set of hooks is called if the pathfinding algorithm failed to find a valid path on the first pass. This could be due to overly strict pathfinding constraints introduced by a mod, or due to layer contstraints in the DLC.
 ```csharp
-bool onPathfinding_AllowSecondPass(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
-bool onPathfinding_AllowSecondPass(Location loc, SocialGroup sg, Unit u, List<Func<Location[], Location, Unit, Location, Location, bool>> pathfindingDelegates)
+// DLC
+bool onPathfinding_AllowSecondPass(Location locA, Unit u, List<int> expectedMapLayers, List<Func<Location[], Location, Unit, List<int>, double>> pathfindingDelegates)
+// Base-Game
+bool onPathfinding_AllowSecondPass(Location locA, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates)
 ```
-The override that accepts a Location as the target recieves the location the path is from (locA), the location the path is aiming to reach (locB), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
-
-The override that accepts a Social Group as the target recieves the location the path is from (loc), the social group the path is aiming to reach (sg), the unit that is seeking the path (u), which is null if not applicable, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+It recieves the location the path is from (loc), the unit that is seeking the path (u) which may be null, the list of map layers that the destination should be on (List<int> expectedMapLayers) if you are developing for the DLC branch, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
 
 If your mod has introduced a strict pathfinding delegate that may prevent a valid path from being found, but that constraint is not mandatory, it should be removed in this hook by removing the reference to the delegate from the pathfiondingDelegates list, and the hook should return true.
 
 If any instance of these hooks returns true, a second pass will be made after all instances of the hook are called. This ensures that all required pathfinding delegates have been removed before attempting to find a new path.
 
-**NOTE:** The Community Library automatically handles the removal of the LAYERBOUND delegate if the DLC is enabled and the unit should be allowed to navigate via the underground and surface. This results in the pathfinding algorithm always prefering a path that only passes through the layers of the origin and destination, even if a shorter path is available through a different map layer. A path wll only be made through a different map layer if there is no valid path that does not.
+**NOTE:** The Community Library automatically handles the removal of the LAYERBOUND delegate if the DLC is enabled and the unit should be allowed to navigate via the underground and surface. This results in the pathfinding algorithm always prefering a path that only passes through the layers of the origin and destination, even if a shorter path is available through a different map layer. A path wll only be made through a different map layer if there is no valid path that does not. If your mod introduces a new map layer that shouldn't be accessible to agents from one or more specific other map layers, you will need to control access through your own delegate.
 
 ## Example Delegates
 The Community Library contains the following delegates, some of which match move types or safe move requirements, and others which serve as examples.
 
+**Note:** All of these delegates are listed in their DLC-compatible form. For the non-DLC versions, check the Pathfinding file in the 1.1-Stable branch. Functionally, they are identical excpet that they don't receive the `List<int> targetMapLayers` parameter.
+
 ### Move Types
 #### Aquaphibious
 ```csharp
-public static bool delegate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static double delegate_AQUAPHIBIOUS(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
 {
-    return location.isOcean || location.isCoastal;
+    if (location.isOcean || location.isCoastal)
+    {
+        return 0.0;
+    }
+    return 10000.0;
 }
 ```
 This delegate matches the aquabhibious move type, and is automatically added to any pathfinding request for a unit with that move type.
 
 #### Desert Only
 ```csharp
-public static bool delegate_DESERT_ONLY(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static double delegate_DESERT_ONLY(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
 {
-    return location.hex.terrain == Hex.terrainType.ARID || location.hex.terrain == Hex.terrainType.DESERT || location.hex.terrain == Hex.terrainType.DRY;
+    if (location.hex.terrain == Hex.terrainType.ARID || location.hex.terrain == Hex.terrainType.DESERT || location.hex.terrain == Hex.terrainType.DRY)
+    {
+        return 0.0;
+    }
+    return 10000.0;
 }
 ```
 This delegate matches the desert only move type, and is automatcially added to any pathfinding request for a unit with that move type. Currently, the only base-game unit that makes use of this move type is the First Daughter.
 
 #### Safe Move
 ```csharp
-public static bool delegate_SAFE_MOVE(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static double delegate_SAFE_MOVE(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
 {
-    return u == null || location.soc == null || !location.soc.hostileTo(u);
+    if (u == null || location.soc == null || !location.soc.hostileTo(u))
+    {
+        return 0.0;
+    }
+    return 10000.0;
 }
 ```
 This delegates matches the checks performed when a unit is ordered to use sfaeMove, and is automatically added to any pathfinding request that was made with safeMove equal to true.
 
+### Behavioural Modifications
+#### Favourable Winds
+```csharp
+public static double delegate_FAVOURABLE_WIND(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
+{
+    if (u != null && u.isCommandable() && location.isOcean)
+    {
+        return -1.0;
+    }
+    return 0.0;
+}
+```
+This delegate is applied to player controlled agents, and gives them a 10% bias in favour of travelling via the ocean. This matches the 10% frequency of the Favourable Winds event, which gives the agent an additional movemenet point.
+
+#### Avoid Tresspass
+```chsarp
+public static double delegate_AVOID_TRESSPASS(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
+{
+    if (u == null || location.soc == null || location.soc == u.society || u.society.getRel(location.soc).state != DipRel.dipState.hostile)
+    {
+        return 0.0;
+    }
+
+    return 30.0;
+}
+```
+This delegate is added to military units when safe move is false, and forces the units to avoid territory belonging to a social group with which they are hostile, but not already at war. The aim of this delegate is reduce the instances where armies get in fights by passing through the territory of a hostile third party, when on their way to or from a war.
+
 ### DLC Specific Delegates
 #### Layer Bound
 ```
-public static bool delegate_LayerBound(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static double delegate_LAYERBOUND(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
 {
-    HashSet<int> layers = new HashSet<int> { origin.hex.z };
-    if (destination.hex.z != origin.hex.z)
+    if (targetMapLayers == null || targetMapLayers.Count == 0 || targetMapLayers.Contains(location.hex.z))
     {
-        layers.Add(destination.hex.z);
+        return 0.0;
     }
-
-    return layers.Contains(location.hex.z);
+    return 10000.0;
 }
 ```
 This delegate prevents the agent from pathing through any layers that are not the origin's layer or destination's layer.
@@ -197,18 +259,26 @@ The pathfinding algorithm automatically includes this delegate when attempting t
 ### Examples
 #### Aquatic
 ```csharp
-public static bool delegate_AQUATIC(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static double delegate_AQUATIC(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
 {
-    return location.isOcean;
+    if (location.isOcean)
+    {
+        return 0.0;
+    }
+    return 10000.0;
 }
 ```
 This delegate only allows a unit to travel through ocean locations.
 
 #### Landlocked
 ```csharp
-public static bool delegate_LANDLOCKED(Location[] currentPath, Location location, Unit u, Location origin, Location destination)
+public static double delegate_LANDLOCKED(Location[] currentPath, Location location, Unit u, List<int> targetMapLayers)
 {
-    return !location.isOcean;
+    if (location.isOcean)
+    {
+        return 10000.0;
+    }
+    return 0.0;
 }
 ```
 This delegate prevents a unit from travelling over water.
