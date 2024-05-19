@@ -54,6 +54,8 @@ A dependent mod can call the Community Library's pathfinding function like so:
 ```csharp
 Location[] pathTo = Pathfinding.getPathTo(/*...enter args here...*/);
 ```
+The getPathTo Delegate override is ideal for sending a unit to nearest of something, such as sending a deep one to the nearest ocean, or cave spiders back to the wilderness after they chase prey into a civilised area. It performs both the search for the nearest possible destination, and gathers the path at the same time.
+
 **NOTE:** While the Community Library is enabled, all calls to `Map.getPathTo` are automatically intercepted and redirected to the Community Library's Pathfiding system. Thus this system will handle tasks for non-dependent mods, as well as vanilla.
 
 ### Path Costs
