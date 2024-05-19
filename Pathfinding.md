@@ -17,10 +17,10 @@ The Community Library makes use a similar heuristic-less A* pathfinding implemen
 - - [Example Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#exampe-delegates)  
 - [Trade Route Pathing](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-route-pathing)
 - - [Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-route-delegates)  
-- - - [Path-Cost Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#path-cost-delegates)  
-- - - [Destination Validity Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#desination-validity-delegates)  
-- - [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#hooks)  
-- - [Example Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#exampe-delegates)  
+- - - [Path-Cost Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-route-path-cost-delegates)  
+- - - [Destination Validity Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-route-destination-validity-delegates)  
+- - [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-route-hooks)  
+- - [Example Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#example-trade-route-delegates)  
 </details>
 
 ## General Pathfinding
