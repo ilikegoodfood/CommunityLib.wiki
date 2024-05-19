@@ -133,7 +133,7 @@ bool delegate_Valid_YourDelegateName(Location[] currentPath, Location location, 
 // Base-Game
 bool delegate__Valid_YourDelegateName(Location[] currentPath, Location location, Unit u)
 ```
-They receive the path up to this point as a Location array (Location[] currentPath), the location that is being tested to see if it is a valid next step in the path (Location location), the unit that the check is being conducted for (Unit u) which may be null, and, if you are developing for the DLC branch, the list of map layers that the destination may be on and the origin is on (List<int> targetMapLayers). It returns if the location is a valid destination, as a bool.
+They receive the path up to this point as a Location array (Location[] currentPath), the location that is being tested to see if it is a valid destination (Location location), the unit that the check is being conducted for (Unit u) which may be null, and, if you are developing for the DLC branch, the list of map layers that the destination may be on and the origin is on (List<int> targetMapLayers). It returns if the location is a valid destination, as a bool.
 
 If any delegate returns false, the destination is considered invalid for that path.
 
@@ -356,9 +356,9 @@ These delegates are functions with a very specfic format that they must follow.
 Their signitures must match the following return and parameter types and order perfectly:
 ```csharp
 // DLC
-double delegate_YourDelegateName(Location[] currentPath, Location location, List<int> targetMapLayers)
+double delegate_Trade_YourDelegateName(Location[] currentPath, Location location, List<int> targetMapLayers)
 // Base-Game
-double delegate_YourDelegateName(Location[] currentPath, Location location)
+double delegate_Trade_YourDelegateName(Location[] currentPath, Location location)
 ```
 They receive the path up to this point as a Location array (Location[] currentPath), the location that is being tested to see if it is a valid next step in the path (Location location), and, if you are developing for the DLC branch, the list of map layers that the destination may be on and the origin is on (List<int> targetMapLayers). It returns the cost of the path, as a double.
 
@@ -366,7 +366,7 @@ If any delegate returns a path cost of, or the total cost of the path is ever 10
 
 Here is an example delegate that prevents trade routes from crossing between the surface and the underground while awareness of the underground is below 100%:
 ```csharp
-public static double delegate_TRADE_UNDERGROUNDAWARENESS(Location[] currentPath, Location location, List<int> endPointMapLayers)
+public static double delegate_TRADE_UNDERGROUNDAWARENESS(Location[] currentPath, Location location, List<int> targetMapLayers)
 {
     Location start = currentPath[0];
     if (start.map.awarenessOfUnderground < 1.0)
@@ -385,7 +385,7 @@ Each delegate should be a simple, self contained unit that only concerns itself 
 When using the `onPopulatingTradeRoutePathfindingDelegates` hook, all you need to do is add a reference to the delegate, to the pathfindingDelegates list that is passed into the hook, like so:
 ```csharp
 // DLC
-public virtual void onPopulatingTradeRoutePathfindingDelegates(Location start, List<int> endPointMapLayers, List<Func<Location[], Location, List<int>, double>> pathfindingDelegates, List<Func<Location[], Location, List<int>, bool>> destinationValidityDelegates)
+public virtual void onPopulatingTradeRoutePathfindingDelegates(Location start, List<int> expectedMapLayer, List<Func<Location[], Location, List<int>, double>> pathfindingDelegates, List<Func<Location[], Location, List<int>, bool>> destinationValidityDelegates)
 {
     if (start.map.awarenessOfUnderground < 1.0f)
     {
@@ -407,3 +407,253 @@ The Community Library comes with some delegates already made, both to fulfill th
 **NOTE:** Before any mod's `onPopulatingTradeRoutePathfindingDelegates` hook is called, the pathfinding system will have already added any required path cost delegates for the vanilla path costs, to restrict trade routes to navigating only using the layers of the origin and destination, and to manager awareness of the underground. It will also have added destination validity delegates for the destination being on the target map layer, and to prevent duplicate trade routes.
 
 **NOTE 2:** Since this hook is called on each mod in the order that they are loaded, you will only be able to detect and remove delegates from mods that load before your mod. This may be changed at a later date, through the addition of a second hook, if there is demand.
+
+### Destination Validity Delegates
+This delegate is what the pathfinding algorithm uses to determine if the location it is checking is a valid trade route endpoint.
+
+Its signitures must match the following return and parameter types and order perfectly:
+```csharp
+// DLC
+bool delegate_TradeValid_YourDelegateName(Location[] currentPath, Location location, List<int> targetMapLayers)
+// Base-Game
+bool delegate__TradeValid_YourDelegateName(Location[] currentPath, Location location)
+```
+They receive the path up to this point as a Location array (Location[] currentPath), the location that is being tested to see if it is a valid destination, and, if you are developing for the DLC branch, the list of map layers that the destination may be on (List<int> targetMapLayers). It returns if the location is a valid destination, as a bool.
+
+If any delegate returns false, the destination is considered invalid for that path.
+
+Here is the delegate that handles ensuring the destination is on the target map layers, if any were provided:
+```csharp
+public static bool delegate_TRADEVALID_LAYERBOUND(Location[] currentPath, Location location, List<int> endPointMapLayers)
+{
+    return endPointMapLayers == null || endPointMapLayers.Count == 0 || endPointMapLayers.Contains(location.hex.z);
+}
+```
+
+**NOTE:** If any target map layers were passed into the function, the Layerbound delegate is automatically added to the destination validity delegates for that path. Your delegate does not, therefore, need to handle map layers in this situation.
+
+## Trade Route Hooks
+The Community Library provides four hooks for trade route pathfinding pathfinding. (see [hooks, pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding).
+
+### onGetTradeRouteEndpoints
+```csharp
+public virtual void onGetTradeRouteEndpoints(Map map, List<Location> endpoints)
+{
+    return;
+}
+```
+This hook fires when the game gathers all locations that should be connected to a tarde route. It recieves the map (map), and the list of locations that should be connected to a trade route (endpoints).
+
+To force a location that is not the capitol city of a society to be connected to the network of trade routes, add it to the list of endpoints.
+
+### onPopulatingTradeRoutePathfindingDelegates
+The second set of hooks is called when the Community Library's pathfinding function has been called.
+```csharp
+// DLC
+onPopulatingTradeRoutePathfindingDelegates(Location start, List<int> expectedMapLayer, List<Func<Location[], Location, List<int>, double>> pathfindingDelegates, List<Func<Location[], Location, List<int>, bool>> destinationValidityDelegates)
+// Base-Game
+onPopulatingTradeRoutePathfindingDelegates(Location start, List<Func<Location[], Location, double>> pathfindingDelegates, List<Func<Location[], Location, bool>> destinationValidityDelegates)
+```
+It recieves the location the trade route is from (start), the list of map layers that the destination should be on (List<int> expectedMapLayers) if you are developing for the DLC branch, the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), and the list of destination validity delegates that have already been assigned to the path (destinationValidityDelegates).
+
+In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable, and in order to change what endpoints are condidered valid, add one or more new destination validity delegates to the destinationValidityDelegates variable.
+
+### onPathfindingTradeRoute_AllowSecondPass
+The third hook is called if the pathfinding algorithm failed to find a valid path on the first pass. This could be due to overly strict pathfinding constraints introduced by a mod, or due to layer contstraints in the DLC.
+```csharp
+// DLC
+onPathfindingTadeRoute_AllowSecondPass(Location start, List<int> expectedMapLayer, List<Func<Location[], Location, List<int>, double>> pathfindingDelegates, List<Func<Location[], Location, List<int>, bool>> destinationValidityDelegates)
+// Base-Game
+onPathfindingTadeRoute_AllowSecondPass(Location start, List<Func<Location[], Location, double>> pathfindingDelegates, List<Func<Location[], Location, bool>> destinationValidityDelegates)
+```
+It recieves the location the trade route is from (start), the list of map layers that the destination should be on (List<int> expectedMapLayers) if you are developing for the DLC branch, the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), and the list of destination validity delegates that have already been assigned to the path (destinationValidityDelegates).
+
+If your mod has introduced a strict pathfinding or destination validity delegate that may prevent a valid path from being found, but that constraint is not mandatory, it should be removed in this hook by removing the reference to the delegate from the corresponding delegates list, and the hook should return true.
+
+If any instance of these hooks returns true, a second pass will be made after all instances of the hook are called. This ensures that all required pathfinding delegates have been removed before attempting to find a new path.
+
+**NOTE:** The Community Library automatically removes the LAYERBOUND delegate and allows a second pass, if the DLC is enabled and the `onPathfindingTadeRoute_AllowSecondPass` hook is called. This results in the pathfinding algorithm always prefering a path that only passes through the layers of the origin and destination, even if a shorter path is available through a different map layer. Awareness of the Underground is managed through a dedicated delegate for trade routes. A path wll only be made through a different map layer if there is no valid path that does not. If your mod introduces a new map layer that shouldn't be accessible to agents from one or more specific other map layers, you will need to control access through your own delegate.
+
+### onBuildTradeNetwork_EndOfProcess
+```csharp
+void onBuildTradeNetwork_EndOfProcess(Map map, ManagerTrade tradeManager, List<Location> endpoints)
+```
+This hook fires after the trade network has been rebuilt. It recievs the map (map), the trade manager (tradeManager), and the list of trade route endpoints (endpoints). It can be used to force a specific trade route to exist if it hasen't already been made.
+
+**NOTE:** When playing the DLC, the Community Library automatically detects if the current god is Mammon, and if it is, uses this hook to ensure that The Mountaijn has a trade route connecting it to both the surface and the underground map layers.
+
+## Example Trade Route Delegates
+The Community Library contains the following delegates for trade routes.
+
+**Note:** All of these delegates are listed in their DLC-compatible form. For the non-DLC versions, check the Pathfinding file in the 1.1-Stable branch. Functionally, they are identical excpet that they don't receive the `List<int> expectedMapLayer` parameter.
+
+### Base Path Costs
+#### Vanilla
+```csharp
+public static double delegate_TRADE_VANILLA(Location[] currentPath, Location location, List<int> targetMapLayers)
+{
+    double result = 0.0;
+    Location locLast = currentPath[currentPath.Length - 1];
+            
+    if (location.soc == null)
+    {
+        if (location.isOcean)
+        {
+            result += 7.5;
+        }
+        else
+        {
+            result += 15.0;
+        }
+    }
+    else if (location.soc is Society society)
+    {
+        if (location.settlement is Set_City || location.settlement is Set_DwarvenCity)
+        {
+            result += 10.0;
+        }
+        else
+        {
+            result += 7.5;
+        }
+    }
+    else
+    {
+        result += 30.0;
+    }
+
+    // Even when not layerbound, there is preference to sticking to the layer or layers that the end points are on.
+    if (endPointMapLayers != null && endPointMapLayers.Count > 0 && !endPointMapLayers.Contains(location.hex.z))
+    {
+        result += 5.0;
+    }
+
+    return result;
+}
+```
+This mimics the vanilla pathfinding algorithm, but also includes some minimal fine tuning relating to map layers.
+
+#### Realistic Trade Routes
+```csharp
+public static double delegate_TRADE_REALISTIC(Location[] currentPath, Location location, List<int> targetMapLayers)
+{
+    double result = 0.0;
+    Location locLast = currentPath[currentPath.Length - 1];
+    if (location.soc == null)
+    {
+        if (location.isOcean)
+        {
+            if ((locLast.settlement is Set_City || locLast.settlement is Set_DwarvenCity) && locLast.settlement.subs.Any(sub => sub is Sub_Docks))
+            {
+                result += 2.5;
+            }
+            else
+            {
+                result += 7.5;
+            }
+        }
+        else
+        {
+            result += 15.0;
+        }
+    }
+    else if (location.soc is Society society)
+    {
+        if (location.settlement is Set_City || location.settlement is Set_DwarvenCity)
+        {
+            if (locLast.isOcean && location.settlement.subs.Any(sub => sub is Sub_Docks))
+            {
+                result += 2.5;
+            }
+            else if (location.settlement.subs.Any(sub => sub is Sub_Market))
+            {
+                result += 2.5;
+            }
+            else
+            {
+                result += 5.0;
+            }
+        }
+        else
+        {
+            result += 7.5;
+        }
+    }
+    else
+    {
+        result += 30.0;
+    }
+
+    // Consideration for low habitability. Strong avoidance of uninhabitable lands. Weak avoidance of low habitability lands. Ignored on ocean.
+    if (!location.isOcean)
+    {
+        float habitability = location.hex.getHabilitability();
+        if (habitability < currentPath[0].map.param.mapGen_minHabitabilityForHumans)
+        {
+            result += 30.0;
+        }
+        else if (habitability < currentPath[0].map.param.mapGen_minHabitabilityForHumans * 2)
+        {
+            result += 10.0;
+        }
+    }
+
+    // Even when not layerbound, there is preference to sticking to the layer or layers that the end points are on.
+    if (endPointMapLayers != null && endPointMapLayers.Count > 0 && !endPointMapLayers.Contains(location.hex.z))
+    {
+        result += 5.0;
+    }
+
+    return result;
+}
+```
+This delegate is used instead of the vanilla delegate if the Realistic Trade Routes option is enabled.
+
+#### No Duplicates
+```csharp
+public static bool delegate_TRADEVALID_NODUPLICATES(Location[] currentPath, Location location, List<int> targetMapLayers)
+{
+    return !location.map.tradeManager.routes.Any(r => (r.start() == currentPath[0] && r.end() == location) || (r.start() == location && r.end() == currentPath[0]));
+}
+```
+This validity delegate prevents the formation of duplicate trade routes.
+
+### DLC Specific Delegates
+#### Layebound
+```csharp
+public static double delegate_TRADE_LAYERBOUND(Location[] currentPath, Location location, List<int> targetMapLayers)
+{
+    if (targetMapLayers == null || targetMapLayers.Count == 0 || targetMapLayers.Contains(location.hex.z))
+    {
+        return 0.0;
+    }
+    return 10000.0;
+}
+```
+This delegate prevents trade routes from passing through layers that the start point and endpoints are not on.
+
+```csharp
+public static bool delegate_TRADEVALID_LAYERBOUND(Location[] currentPath, Location location, List<int> targetMapLayers)
+{
+    return targetMapLayers == null || targetMapLayers.Count == 0 || targetMapLayers.Contains(location.hex.z);
+}
+```
+
+#### Underground Awareness
+```csharp
+public static double delegate_TRADE_UNDERGROUNDAWARENESS(Location[] currentPath, Location location, List<int> targetMapLayers)
+{
+    Location start = currentPath[0];
+    if (start.map.awarenessOfUnderground < 1.0)
+    {
+        if ((start.hex.z == 0 && location.hex.z == 1) || (start.hex.z == 1 && location.hex.z == 0))
+        {
+            //Console.WriteLine($"CommunityLib: Location {location.getName()} ({location.hex.z}) violates Underground Awareness rules for trade route originating from {currentPath[0].getName()} ({currentPath[0].hex.z})");
+            return 10000.0;
+        }
+    }
+
+    return 0.0;
+}
+```
+This delegate prevents trade routes from crossing between the surface and the underground if awareness of the underground is less than 100%.
