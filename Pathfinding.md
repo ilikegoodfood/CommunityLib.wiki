@@ -16,6 +16,11 @@ The Community Library makes use a similar heuristic-less A* pathfinding implemen
 - - [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#hooks)  
 - - [Example Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#exampe-delegates)  
 - [Trade Route Pathing](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-route-pathing)
+- - [Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#trade-route-delegates)  
+- - - [Path-Cost Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#path-cost-delegates)  
+- - - [Destination Validity Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#desination-validity-delegates)  
+- - [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#hooks)  
+- - [Example Delegates](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding#exampe-delegates)  
 </details>
 
 ## General Pathfinding
@@ -352,7 +357,7 @@ In order to actually change how the pathfinding is conducted, you need to make u
 
 These delegates are functions with a very specfic format that they must follow.
 
-### Path-Cost Delegates
+### Trade Route Path-Cost Delegates
 Their signitures must match the following return and parameter types and order perfectly:
 ```csharp
 // DLC
@@ -408,7 +413,7 @@ The Community Library comes with some delegates already made, both to fulfill th
 
 **NOTE 2:** Since this hook is called on each mod in the order that they are loaded, you will only be able to detect and remove delegates from mods that load before your mod. This may be changed at a later date, through the addition of a second hook, if there is demand.
 
-### Destination Validity Delegates
+### Trade Route Destination Validity Delegates
 This delegate is what the pathfinding algorithm uses to determine if the location it is checking is a valid trade route endpoint.
 
 Its signitures must match the following return and parameter types and order perfectly:
