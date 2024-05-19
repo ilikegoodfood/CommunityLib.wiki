@@ -1,7 +1,7 @@
 # Pathfinding
 The Community Library completely replaces the vanilla pathfinding algorithm, both for general paths, and for trade routes.
 
-The vanilla pathfinding solution uses breadth-first search for paths for everything excpet trade routes, and a heuristic-less A* pathfinding implementation for trade routes. Both pathfinding algorithms are entirely hard-coded, prevnenting any custom movment constraints or costs from being introduced by mods, or for mods to expempt certain agents from certain constraints.
+The vanilla pathfinding solution uses breadth-first search for paths for everything excpet trade routes, and a heuristic-less A* pathfinding implementation for trade routes. Both pathfinding algorithms are entirely hard-coded, prevennting any custom movment constraints or path costs from being introduced by mods, or for mods to exempt certain agents from such constraints.
 
 The Community Library makes use a similar heuristic-less A* pathfinding implementation for all pathfinding requirements. It uses hooks to gather delegates from dependant mods which can be used to define the pathfinding behaviour. It also offers a two-pass solution, allowing mods to define constraints that should be met if possible, but can be ignored if not.
 
