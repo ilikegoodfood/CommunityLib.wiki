@@ -67,7 +67,7 @@ When writing Pathfinding Delegates, it is important for the values returned by t
 **Base Cost** - 10 (all locations cost this by default before the delegates)  
 **Weak Avoidance** - 10  
 **Strong Avoidance** - 30  
-**10% chance of a free movement point** - -1  
+**10% chance of a free movement point** - -0.5  
 **100% chance of a free movement point** - -5 (if two different things give this effect at the same time, the step cost for that step will be 0, or less. This is not a problem)
 
 **NOTE:** Unlike the vanilla pathfinding system, which will never check a location after it has been found invalid, the Community Library's pathfnding algorithm will check an invalid location from all possible connected locations. This means that you can make a location impossible to access from certain directions or terrain types, and the pathfinding algortithm will still find it, as long as a single valid path exists.
