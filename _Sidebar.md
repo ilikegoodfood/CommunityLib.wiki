@@ -10,6 +10,7 @@
 ## [UAEN Override AI](https://github.com/ilikegoodfood/CommunityLib/wiki/UAEN-Override-AI)
 ## [Mod Culture Data](https://github.com/ilikegoodfood/CommunityLib/wiki/Mod-Culture-Data)
 ## [Shipwrecks](https://github.com/ilikegoodfood/CommunityLib/wiki/Shipwrecks)
+## [Event Modifications](https://github.com/ilikegoodfood/CommunityLib/wiki/Event-Modifications)
 ## [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
 [Console Commands](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes) | [Checker Functions](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#checker-functions)  
