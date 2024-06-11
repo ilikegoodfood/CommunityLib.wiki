@@ -7,7 +7,7 @@ The Community Library modifies the function of some event property and field key
 - `is_city_ruins` has been modified to exclude Shipwrecks.
 
 ### Properties
-- ``
+- `TELEPORT_TO_ELDER_TOMB` now makes use the of the Community Library's checkIsElderTomb function, to allow mods to identify novel tomb types.
 
 ## Missed Keys
 These keys were missed from the vanilla game.
@@ -107,3 +107,11 @@ is_agent_redeemer
 // The Whisperer
 is_agent_whisperer
 ```
+
+### Properties
+- `CREATE_SHIPWRECK` creates a new shipwreck, or adds to the existing shipwreck as if a new one had been made at that location. Only works on valid target locations.
+- `PLUNDER_SHIPWRECK` reduces the integrity of the shipwreck at the selected location, as if the wreck had been plundered.
+- `INCREASE_SHIPWRECK_ALLURE` increases the allure of the shipwreck.
+- `REINFORCE_SHIPRECK` halts natural decay of the shipwreck at the selected location, but also prevents the shipwrecks from being recovered.
+- `DESTROY_SHIPWRECK` destroys the shipwreck at the selected location.
+- `REVIVE_PERSON` is used by the Community Library's death-prevention pipeline, and should not be used outside of this context.
