@@ -50,6 +50,10 @@ These keys provide information about content from other mods.
 is_agent_adolia
 god_is_adolia
 
+// Bandits & Crime
+is_agent_brigand
+is_agent_lawbreaker
+
 // Chandalor
 god_is_chandalor
 
