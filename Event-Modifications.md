@@ -39,6 +39,12 @@ other_command_limit_currently_used
 other_kills
 ```
 
+The followingkey is only present in the DLC version of the Community Library:
+```
+// Missing Map Fields
+awareness_of_underground
+```
+
 ## Mod Keys
 ### Fields
 These keys provide information about content from other mods.
