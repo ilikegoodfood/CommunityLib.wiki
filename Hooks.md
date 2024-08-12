@@ -27,6 +27,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)  
 [Action Taking Monsters](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#action-taking-monsters)  
 [Regional Actions](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#regional-actions)  
+[Challenges](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#challenges)
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UILeftLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uileftlocation)  
@@ -430,6 +431,15 @@ This hook fires after a society social group with a sovereign starts a new natio
 void onActionTakingMonsterAIDecision(SG_ActionTakingMonster actionTakingMonster)
 ```
 This hook fires after an action taking monster social group starts a new monster action. It recieves the action taking monster social group (monster).
+
+## Challenges
+Challenges are the static actions that an agent can perform at a location. These include things like Infiltrating a location, buying an item, learning an arcane secret, and most other actions that an agent can take. The Community Library offers the following hooks to modify how Challenges are processed.
+
+### onGetChallengeProgressComplete
+```csharp
+double onGetChallengeProgressPerTurn(Challenge challenge, UA ua, List<ReasonMsg> reasons, double progress)
+```
+This hook fires after the `Challenge.getProgressPerTurn` function is called. It recieves the Challenge (challenge) for which it is being called, the agent that is or will be performing the challenge (ua), the list of reason messages that are displayed to the player (reasons), and the progress that will be made (progress). It returns the progress that will be mae after modification.
 
 ## Popup Holy Order
 The Popup Holy Order is the UI screen for holy orders. The Community Library implements modifications to the base game's handling of this screen in order to allow modification by mods.
