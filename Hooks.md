@@ -27,7 +27,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Agent Gains Items](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-gains-items)  
 [Action Taking Monsters](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#action-taking-monsters)  
 [Regional Actions](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#regional-actions)  
-[Challenges](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#challenges)
+[Challenges](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#challenges)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UILeftLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uileftlocation)  
