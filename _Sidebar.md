@@ -12,7 +12,6 @@
 ## [Shipwrecks](https://github.com/ilikegoodfood/CommunityLib/wiki/Shipwrecks)
 ## [Event Modifications](https://github.com/ilikegoodfood/CommunityLib/wiki/Event-Modifications)
 ## [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding)
-## [Vanilla Fixes](https://github.com/ilikegoodfood/CommunityLib/wiki#vanilla-fixes)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
 [Console Commands](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes) | [Checker Functions](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#checker-functions)  
 [randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore) | [Tasks](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#tasks)  
