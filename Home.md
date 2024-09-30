@@ -9,7 +9,7 @@ Players who are using the Community Library, and want an overview of the [Mod Op
 
 ## Mod Options
 ### Auto-Relaunch on Mod List Change
-*Not Yet Released. Default Value: false*  
+*Default Value: false*  
 If enabled, this mod will attempt to relaunch the game, using an external batch file (relauncher.bat) stored in its root folder. It will visually appear as the system console opening for several seconds, while it waits for the application to close.  
 If you are not comfortable with this feature, leave it disabled.
 
@@ -23,6 +23,10 @@ This option exists to allow you to use shipwrecks even when you do not use a mod
 *Default Value: true*  
 If enabled, when you select "GO TO" from a message, and the the target is a holy order, it will automatically open the holy order screen to that holy order, in addition to panning to their capitol.
 
+### Display "No Faith" on Faith Button
+*Default Vaue: true*
+If enabled, the Faith button for locations with no holy order present will read "No Faith" instead of being blank.
+
 ### Show Ophanim's Faith at Elder Tomb
 *Default Value: true*  
 If enabled, and playing as Ophanim, the Elder Tomb will display Ophanim's faith, and Ophanim's faith will be accessible using the location's view faith button.
@@ -31,14 +35,14 @@ If enabled, and playing as Ophanim, the Elder Tomb will display Ophanim's faith,
 *Default Value: true*  
 If enabled, trade route links are drawn slightly thicker than other links, and disrupted trade routes are dimmed.
 
+## Reaslistsic Trade Routes
+*Default Value: false*
+If enabled, trade routes will be created using a modified pathfinding algorithm that priorities built up areas with markets, and avoids areas of low habitability. This should create a more realistic and varied trade network.
+
 ### Allow Culture-Specific Minor Settlement Graphics
 *Default Value: true*  
 The Community Library provides mods with a means of adding minor settlement graphics to cultures. While this can enhance immersion, it can also result in the map being less readable.  
 If enabled, culture mods can display culture specific graphics for minor human settlements, such as farms and cathedrals.
-
-### Force Community Library Pathfinding
-*Default Value: true*  
-If enabled, all pathfinding calls will use the Community Library's pathfinding solution. This solution is more powerful, and supports modded pathfinding types, but may negatively impact performance.
 
 ### Use Precise Distance Divisor
 *Default Value: true*  
