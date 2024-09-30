@@ -70,6 +70,9 @@ is_agent_courtesan
 is_agent_fisherman
 is_agent_drownedprophet
 
+// Delver
+is_agent_delver
+
 // The Duelist
 is_agent_duelist
 
