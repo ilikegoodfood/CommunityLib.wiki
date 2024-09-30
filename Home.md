@@ -94,6 +94,7 @@ They are split between four categories: DLC Only (fixes that only effect the DLC
 - Prevent Diplomatic actions (war) between Orcs and another faction when one is on the surface and the other underground, and the orcs do not yet have access to the underground (have not ever had a mine).
 - Opportunistic Encroachment now cannot effect Dwarven cities, and considers if orcs have knowledge of the underground before operating across links connecting the surface and underground.
 - Fixed a typo in the Xerxes event chain that prevented the image from being loaded.
+- Prevented Cthonians attacking Dwarven settlements belonging to the Dark Empire, or one of Othanim's Theocracies, as a fix for Dark Empire Dwarves not defending themselves against Cthonians.
 
 ### Base-Game Only
 - Renames `Human Soul ` to `Soul` in properties map mode to match DLC.
@@ -105,6 +106,8 @@ They are split between four categories: DLC Only (fixes that only effect the DLC
 - Fixed Null reference exception when searching houses in the House map mode.
 - Fixed te behaviour of armies attempting to joing an ongoing battle.
 - - An army will now join an existing battle as long as they are of a dark aligned social group and they will only be fighting alongside other armies from dark-aligned social groups, or they are from a non-dark-aligned social group and they will only be fighting alongside other armies from non-dark-aligned social groups.
+- Changed the behaviour of the "See Heroes" button, such that it is only visible if a unit calls that location home. Furthermor, it's text now dynamically reflects whether an agent, and army, or both, call that location home.
+- Changed Desert-Only movement type to include Volcanic Terrain. This avoids a situation where The First Daughter army can become stuck ijn the area of a geomantic volcanic eruption, or the eruption caused by She Who WIll Feast breaking the last seal.
 
 ### Temporary Mod Fixes
 When those mods update, these fixes will render the mods incompatible with the Community Library until I remove them.
