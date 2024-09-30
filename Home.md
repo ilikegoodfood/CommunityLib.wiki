@@ -103,6 +103,8 @@ They are split between four categories: DLC Only (fixes that only effect the DLC
 - Fixed Orc Hordebanner "Attack Here" challenge being usable even when the hordebanner's associated orcs have been wiped out.
 - Fixed "Enshadowed Population outside of Dark Empire" victory score counting those inside the Dark Empire. This will make the game noticeably harder when aiming for Dark Empire wins.
 - Fixed Null reference exception when searching houses in the House map mode.
+- Fixed te behaviour of armies attempting to joing an ongoing battle.
+- - An army will now join an existing battle as long as they are of a dark aligned social group and they will only be fighting alongside other armies from dark-aligned social groups, or they are from a non-dark-aligned social group and they will only be fighting alongside other armies from non-dark-aligned social groups.
 
 ### Temporary Mod Fixes
 When those mods update, these fixes will render the mods incompatible with the Community Library until I remove them.
