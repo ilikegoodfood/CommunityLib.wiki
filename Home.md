@@ -49,6 +49,22 @@ If enabled, culture mods can display culture specific graphics for minor human s
 If enabled, the distance-related divisor for challenge utilities will find exact paths to the challenge instead of assuming that the shortest possible path is valid. This makes the AI smarter, but it will negatively impact performance.  
 If disabled, AI will not be able to account for modded features that change their movement speed, or pathfinding types that may prevent them from taking the shortest path. Vanilla examples of this is include Aquaphibious, used by Deep Ones, and DesertOnly, used by the First Daughter.
 
+### Enshadow in Dwarven Cities
+*Default Value: false*
+If enabled, dwarven cities will contain the "Enshadow" challenge.
+
+### Lay Low in Dwarven Cities
+*Default Value: false*
+If enabled, dwarven cities will contain the "Lay Low" challenge.
+
+### Dwarven Expansion mechanics
+*Default Value: false*
+If enabled, dwarves will be able to rebuild and expand their underground holdings, to a limited degree.
+
+### Dwarven Surface Fortresses
+*Default Value: false*
+If enabled, dwarves will rapidly expand onto surface locations that  neighbour their settlements, once awareness of the underground reaches 100%. These settlements will always be cities, contain fortresses, and will be connected to trade routes.
+
 ### Target Orc Horde Count
 *Default Value: 2*  
 The number of orc hordes that should exist on the map. To disable orc hordes, turn them off in the new game settings, and, for performance benefits, disable the Orcs Plus mod, if enabled (disabling Orcs Plus requires the game to be relaunched).
