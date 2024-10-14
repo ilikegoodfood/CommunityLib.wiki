@@ -91,7 +91,7 @@ The Community Library offers a variety of options for sorting the gods on the ne
 **God Sort: Bonus Gods Last** (true) - If enabled, all gods whose names start with "Bonus God: " will be sorted after all other gods in their respective blocks (vanilla and modded).  
 **God Sort: Minor Gods After Major Gods** (true) - If enabled, all gods whose names start with "Minor God: " will be sorted after all other gods in their respective blocks (vanilla and modded), but before all gods whose names start with "Bonus God: ".  
 **God Sort: Ignore God-Name Prefixes** - If enabled, the sorting algorithm will skip prefixes to a god's name, and sort by the god's actual name, when placing them within their block. This only support prefixes that end in ": ".
-**God Sort: Ignore \"The\" at Start of God Names** - If Enabled, the sorting algorithm will skip the word \"The \" if it is the first word in a god's name.
+**God Sort: Ignore \"The\" at Start of God Names** (false) - If Enabled, the sorting algorithm will skip the word \"The \" if it is the first word in a god's name.
 
 The default settings will provide gods in the following blocks:  
 ```
