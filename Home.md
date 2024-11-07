@@ -122,8 +122,9 @@ They are split between four categories: DLC Only (fixes that only effect the DLC
 - Fixed Orc Hordebanner "Attack Here" challenge being usable even when the hordebanner's associated orcs have been wiped out.
 - Fixed "Enshadowed Population outside of Dark Empire" victory score counting those inside the Dark Empire. This will make the game noticeably harder when aiming for Dark Empire wins.
 - Fixed Null reference exception when searching houses in the House map mode.
-- Fixed te behaviour of armies attempting to joing an ongoing battle.
+- Fixed the behaviour of armies attempting to joing an ongoing battle.
 - - An army will now join an existing battle as long as they are of a dark aligned social group and they will only be fighting alongside other armies from dark-aligned social groups, or they are from a non-dark-aligned social group and they will only be fighting alongside other armies from non-dark-aligned social groups.
+- Fixed the "Disrupt Conclave" challenge improperly calculating and displaying progress.
 - Changed the behaviour of the "See Heroes" button, such that it is only visible if a unit calls that location home. Furthermor, it's text now dynamically reflects whether an agent, and army, or both, call that location home.
 - Changed Desert-Only movement type to include Volcanic Terrain. This avoids a situation where The First Daughter army can become stuck ijn the area of a geomantic volcanic eruption, or the eruption caused by She Who WIll Feast breaking the last seal.
 - Fixed wording in the description for the "Opportunistic Encroachment" challenge.
