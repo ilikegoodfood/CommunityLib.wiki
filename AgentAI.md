@@ -112,6 +112,10 @@ public struct ControlParameters
     public bool includeDangerousFoe;
     public bool includeNotHolyTask;
 
+    public bool canAttack;
+    public bool canDisrupt;
+    public bool canGuard;
+
     public bool hideThoughts;
     public DebugProperties debugProperties;
 
@@ -178,6 +182,9 @@ The Control Parameters struct stores a number of booleans that are used to deter
 * `valueTimeCost` - If true, the time AgentAI will utilize the Time Divisor utility modifier used by good agents. This will also show up correctly in the utility UI popup, on the right hand side of thhe screen.
 * `includeDangerousFoe` - If true, the AgentAI will consider dangerous foes to be valid for attack interactions. The normal utility penalties for dangerous foes will apply.
 *  `includeNotHolyTask` - If true, the utility of tasks will be effected by the 'Not Holy Task' that Acolytes use to bias them towards doing only holy tasks.
+* `canAttack` - If ture, the agent AI will check attack utility for all visible units.
+* `canDisrupt` - If true, the agent AI will check disrupt utility for all visible units.
+* `canGuard` - If true, the agent AI will check bogyguard utility for all visible units.
 * `hideThoughts` - If true, the challenge list, for agents of this type, which the player can view will contaijn only a "Veiled Thoughts" dummy object, indicating that the thoughts are hidden.
 * `debugProperties` - If `debugProperties.debug`, and any of the other debug control booleans, are true, the appropriate debug messages will be printed to the games log file, irrespective of the Agent AI's overall debug status. This should only be enabled for testing developement of specific units in your mod which make use of the Universal Agent AI, and should be disabled for all release versions.
 
