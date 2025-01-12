@@ -165,15 +165,15 @@ If a mod that is loaded before yours has already altered the current count of re
 
 ### onGetAgentCaps
 ```csharp
-void onGetAgentCaps(int[] agentCapBySeal)
+void onGetAgentCaps(God god, int[] agentCapBySeal)
 ```
-This hook fires when the game requests the player's agent limits. It recieves the array agent limits, indexed by the number of seals broken, (agentCapBySeal). A mod may modifify the values inm the array.
+This hook fires when the game requests the player's agent limits. It recieves the current god (god) and the array agent limits, indexed by the number of seals broken, (agentCapBySeal). A mod may modifify the values inm the array.
 
 ### onGetMaxower
 ```csharp
-int onGetMaxPower(int maxPower)
+int onGetMaxPower(God god, int maxPower)
 ```
-This hook fires when the game requests the maximum amount of power that the player may have. It recieves the maximim power value (maxPower), and returns the new maximum power value.
+This hook fires when the game requests the maximum amount of power that the player may have. It recieves the current god (god) and the maximim power value (maxPower), and returns the new maximum power value.
 
 If a mod that is loaded before yours has already altered the maximim power value, the maxPower passed into this hook will already include that change.
 
