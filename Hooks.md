@@ -151,6 +151,31 @@ If a mod that is loaded before yours has already altered the travel time, the tr
 **NOTE:** It is impossible to properly account for an unit having multiple means of reducing their travel cost, such as the cursed boots from the Coven's Curses and Curios mod, and a hypothetical Camal minion that grants an extra movement step on arid and desert locations. This will lead to agents slightly under-estimating the time cost of paths that are effected in this way.  
 The Community Library caps the minimum time, for an intial distance greater than 0, to 1. This is to prevent negative values from edge-case interactions.
 
+## Overmind
+Overmind refurs to `Overmind` class, which manages data related to the player anbd the god that they are playing. The Community Library adds three new hooks that interact with the overmind's tracking of player resources.
+
+### onCalculateAgentsUsed
+```csharp
+int onCalculateAgentsUsed(List<Unit> playerControlledUnits, int recruitmentCapUsed)
+```
+This hook fires when the number of recruited agents is recalculated. It recieves the list of controllable units (playerControlledUnits), and the current count of recruited agents in that list (recruitmentCapUsed). It returns the modfied number of recruited agents.
+
+If a mod that is loaded before yours has already altered the current count of recruited agents, the recruitmentCapUsed passed into this hook will already include that change.
+
+### onGetAgentCaps
+```csharp
+void onGetAgentCaps(int[] agentCapBySeal)
+```
+This hook fires when the game requests the player's agent limits. It recieves the array agent limits, indexed by the number of seals broken, (agentCapBySeal). A mod may modifify the values inm the array.
+
+### onGetMaxower
+```csharp
+int onGetMaxPower(int maxPower)
+```
+This hook fires when the game requests the maximum amount of power that the player may have. It recieves the maximim power value (maxPower), and returns the new maximum power value.
+
+If a mod that is loaded before yours has already altered the maximim power value, the maxPower passed into this hook will already include that change.
+
 ## Unit Death
 The Commonunity Library adds two new hooks that interact with Unit Death. These hooks will fire before the base game's Person Death hooks, and will fire even if the target is a person. Make sure to either use only the Unit Death hooks for your on-death logic, or to ignore agents in your Unit Death hooks.
 
