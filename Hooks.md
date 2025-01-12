@@ -14,6 +14,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)  
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
+[Overmind](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#overmind)  
 [Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death)  
 [Raze Location](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#raze-location)  
 [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
