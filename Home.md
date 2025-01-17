@@ -31,6 +31,10 @@ If enabled, the Faith button for locations with no holy order present will read 
 *Default Value: true*  
 If enabled, and playing as Ophanim, the Elder Tomb will display Ophanim's faith, and Ophanim's faith will be accessible using the location's view faith button.
 
+### Chosen One Death Message
+*Default true*
+If enabled, a message will be generated whenever the Chosen One dies.
+
 ### Enhanced Trade Route Links
 *Default Value: true*  
 If enabled, trade route links are drawn slightly thicker than other links, and disrupted trade routes are dimmed.
