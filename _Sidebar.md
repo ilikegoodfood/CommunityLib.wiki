@@ -13,5 +13,5 @@
 ## [Event Modifications](https://github.com/ilikegoodfood/CommunityLib/wiki/Event-Modifications)
 ## [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Pathfinding)
 ## [Utilities](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities)
-[Console Commands](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#cheat-codes) | [Checker Functions](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#checker-functions)  
+[Console Commands](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#console-commands) | [Checker Functions](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#checker-functions)  
 [randStore](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#randstore) | [Tasks](https://github.com/ilikegoodfood/CommunityLib/wiki/Utilities#tasks)  
