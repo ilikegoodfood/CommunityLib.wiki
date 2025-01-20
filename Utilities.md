@@ -57,13 +57,13 @@ The `influenceHuman [number]` console comand can be used on any location with a 
 When used without supplying a number, it sets the human influence over that holy order to maximum.
 When used with a number, it increases, or decreases, the human influence over that holy order by the number specified. This change will not go below 0 or above the maximum.
 
-### item
+### testItem
 The `testItem [name]` console command is a limited command designed for testing and devlopement. The `[name]` can be replaced with one of two options:
 
-#### blank
+**blank**
 The `blank` name will give the selected unit's person, if the unit has one, or the selected settlement's ruler, if it has one, a "Blank Test Item", which does nothing. It's foreground sprite is the `standardBack` sprite. It can be used to optain a screenshot of the background sprite.
 
-#### noDeath
+**noDeath**
 The `noDeath` name will give the selected unit's person, if the unit has one, or the selected settlement's ruler, if it has one, a "Potion of Perfect Healing". If a person holding this item dies, they will be saved from death.
 
 ### shipwreck
