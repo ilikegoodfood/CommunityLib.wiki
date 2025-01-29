@@ -33,6 +33,15 @@ The base game has three different magic typoes, mastery of which is handled as a
 
 This function checks if the provided Person has any trait of any of the base game's three magic mastery types (`T_MasteryBlood`, `T_MasteryDeath`, and `T_MastergyGeomancy`), or of any registered magic type.
 
+```csharp
+bool checkKnownsMagic(Person person, out List<Trait> magicTraits)
+```
+This function gathers all traits that are of a base game magic type, or a registered modded magic type. It returns true if the person has any magic traits with level greater than 0. It also outputs all magic mastery traits that the Person has, allowing them to be processed in whatever way you wish.
+
+This can be used to determine is a Person has any magic above a specific level, or below a specific level.
+
+**Note:** Just after release it because obvious to me that this should just return the magic traits themselves. This wil be 
+
 ### checkIsUnitSubsumed
 ```csharp
 bool checkIsUnitSubsumed(Unit u)
