@@ -10,7 +10,7 @@ The base game assumes that the Elder Tomb is always a settlement of type `Set_To
 
 This function checks if the provided location is a `Set_TombOfGods`, and if not, calls the Community Library's `onEvent_IsLocationElderTomb` hook, allowing dependent mods to check for and report on the presence of their custom Elder Tombs.
 
-### checkIsnaturalWonder
+### checkIsNaturalWonder
 ```csharp
 bool checkIsNaturalWonder(Location location)
 ```
@@ -20,7 +20,7 @@ The Community Library offers the following intermediate classes for natural wond
 
 If a modded natural wonder inherits from either of these types, and is the case of `Sub_NaturalWonder` is in an instance of `Set_MinorOther`, the checkIsNaturalWonder function will automatically count it as a wonder.
 
-The Community Library also allows mods to register classes that inherit from `Settlement` or `Subsettlement` as Natural Wonder types. These registered types will also be detected by this function. See [Collections> Natural Wonder Types](https://github.com/ilikegoodfood/CommunityLib/wiki/Collections#natural-wonder-types) for details of egistering your own modded wonder types.
+The Community Library also allows mods to register classes that inherit from `Settlement` or `Subsettlement` as Natural Wonder types. These registered types will also be detected by this function. See [Collections > Natural Wonder Types](https://github.com/ilikegoodfood/CommunityLib/wiki/Collections#natural-wonder-types) for details of egistering your own modded wonder types.
 
 The base game's logic has been changed to make use of this function isntead of the original hard-coded list of three natural wonders, allowing the game to dynamically account for modded wonders.
 
