@@ -10,17 +10,31 @@ The base game assumes that the Elder Tomb is always a settlement of type `Set_To
 
 This function checks if the provided location is a `Set_TombOfGods`, and if not, calls the Community Library's `onEvent_IsLocationElderTomb` hook, allowing dependent mods to check for and report on the presence of their custom Elder Tombs.
 
+### checkIsWonder
+```csharp
+bool checkIsWonder(Location location)
+```
+The base game does not group natural wonders (The Entrance, The Isles, and Primal Font) into an intermediate class, meaning that base game features and mods must manually check if a location contains a pre-defined, hard coded list of natural wonders. Continuously updating the code to account for new modded wonders is not viable.
+
+The Community Library offers the following intermediate classes for natural wonders; `Set_Wonder` and `Sub_Wonder`.
+
+If a modded natural wonder inherits from either of these types, and is in the case of `Sub_Wonder` in an instance of `Set_MinorOther`, the checkIsNaturalWonder function will automatically count it as a wonder. The Natural Wonder intermediates already inherit from these types and will, by extention, be detected.
+
+The Community Library also allows mods to register classes that inherit from `Settlement` or `Subsettlement` as Wonder types. These registered types will also be detected by this function. See [Collections > Wonder Types](https://github.com/ilikegoodfood/CommunityLib/wiki/Collections#wonder-types) for details of registering your own modded wonder types.
+
+No default behaviour has been linked to this function, as there are other mechanisms for mods to control these elements. This serves more as a way more mods to make sure that it is okay to destroy a location, of to check for locations with wonders.
+
 ### checkIsNaturalWonder
 ```csharp
 bool checkIsNaturalWonder(Location location)
 ```
-The base game does not group natural wonders (The Entrance, The Isles, and Primal Font) into an intermediate class, meaning that base game features and mods must manually check if a location contains a pre-defined, hard coded list of wonders. Continuously updating the code to account for new modded wonders is not viable.
+The base game does not group natural wonders (The Entrance, The Isles, and Primal Font) into an intermediate class, meaning that base game features and mods must manually check if a location contains a pre-defined, hard coded list of natural wonders. Continuously updating the code to account for new modded wonders is not viable.
 
 The Community Library offers the following intermediate classes for natural wonders; `Set_NaturalWonder` and `Sub_NaturalWonder`.
 
-If a modded natural wonder inherits from either of these types, and is the case of `Sub_NaturalWonder` is in an instance of `Set_MinorOther`, the checkIsNaturalWonder function will automatically count it as a wonder.
+If a modded natural wonder inherits from either of these types, and is in the case of `Sub_NaturalWonder` in an instance of `Set_MinorOther`, the checkIsNaturalWonder function will automatically count it as a wonder.
 
-The Community Library also allows mods to register classes that inherit from `Settlement` or `Subsettlement` as Natural Wonder types. These registered types will also be detected by this function. See [Collections > Natural Wonder Types](https://github.com/ilikegoodfood/CommunityLib/wiki/Collections#natural-wonder-types) for details of egistering your own modded wonder types.
+The Community Library also allows mods to register classes that inherit from `Settlement` or `Subsettlement` as Natural Wonder types. These registered types will also be detected by this function. See [Collections > Natural Wonder Types](https://github.com/ilikegoodfood/CommunityLib/wiki/Collections#natural-wonder-types) for details of registering your own modded wonder types.
 
 The base game's logic has been changed to make use of this function isntead of the original hard-coded list of three natural wonders, allowing the game to dynamically account for modded wonders.
 
