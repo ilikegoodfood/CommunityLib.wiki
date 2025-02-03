@@ -30,7 +30,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Regional Actions](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#regional-actions)  
 [Challenges](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#challenges)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
-[Holy Orders](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#holy-orders)
+[Holy Orders](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#holy-orders)  
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UILeftLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uileftlocation)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
