@@ -1,6 +1,7 @@
 # Utilities
 The Community Library also includes a number of small utilities. These are detailed here.
 
+## Checker Functions
 ### checkIsElderTomb
 ```csharp
 bool checkIsElderTomb(Location location)
@@ -8,6 +9,20 @@ bool checkIsElderTomb(Location location)
 The base game assumes that the Elder Tomb is always a settlement of type `Set_TombOfGods`, but this may not be the case for all modded Gods.
 
 This function checks if the provided location is a `Set_TombOfGods`, and if not, calls the Community Library's `onEvent_IsLocationElderTomb` hook, allowing dependent mods to check for and report on the presence of their custom Elder Tombs.
+
+### checkIsnaturalWonder
+```csharp
+bool checkIsNaturalWonder(Location location)
+```
+The base game does not group natural wonders (The Entrance, The Isles, and Primal Font) into an intermediate class, meaning that base game features and mods must manually check if a location contains a pre-defined, hard coded list of wonders. Continuously updating the code to account for new modded wonders is not viable.
+
+The Community Library offers the following intermediate classes for natural wonders; `Set_NaturalWonder` and `Sub_NaturalWonder`.
+
+If a modded natural wonder inherits from either of these types, and is the case of `Sub_NaturalWonder` is in an instance of `Set_MinorOther`, the checkIsNaturalWonder function will automatically count it as a wonder.
+
+The Community Library also allows mods to register classes that inherit from `Settlement` or `Subsettlement` as Natural Wonder types. These registered types will also be detected by this function. See [Collections> Natural Wonder Types](https://github.com/ilikegoodfood/CommunityLib/wiki/Collections#natural-wonder-types) for details of egistering your own modded wonder types.
+
+The base game's logic has been changed to make use of this function isntead of the original hard-coded list of three natural wonders, allowing the game to dynamically account for modded wonders.
 
 ### checkIsVampire
 ```csharp
@@ -49,6 +64,16 @@ bool checkIsUnitSubsumed(Unit u)
 In the base game, a unit is marked as dead both if it is truly dead, and if it needs to not be processed. This can lead to issues such as a holy order believing that thir prophet has died because the agent was marked isDead to prvent processing, as a result of that agent being subsumed into another unit (a Warlord becoming a group of Orcish Raiders).
 
 This function checks if the agent is dead, but their person is alive and associated with a new living unit. If this is the case, it asks all dependant mods if this is a situation where the agent is actually alive but not processing because it has been absorbed into another unit. If any mod claims that this is the case, it return true.
+
+### checkIsProphetPlayerAligned
+```csharp
+bool checkIsProphetPlayerAligned(HolyOrder order)
+```
+In the base game, a prophet is only considered to be player aligned, and therefor only gives elder influence over the holy order, if the prophet is dirctly controlled by the player. This fails to account for prophets from the Dark Empire, Ophanim's Theocracies, or for other modded entities that are player aligned.
+
+The Community Library introduced a hook ([OnCheckIsProphetPlayerAligned](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#oncheckisprophetplayeraligned)) that allows mods to specify if a particular prophet should be considered player aligned. It also offers a mod option ([Dark Prophets](https://github.com/ilikegoodfood/CommunityLib/wiki#dark-prophets)) that tells the game to count prophets from The Dark Empire (if enshadowed) or one of Ophanim's Theocracies as player aligned.
+
+The base game's logic has been modified to make use of this function.
 
 ## Console Commands
 The Community Librray includes a small but growing number of custom console commands (cheat codes) to make testing your mods faster and easier.
