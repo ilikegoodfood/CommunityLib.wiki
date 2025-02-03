@@ -31,6 +31,10 @@ If enabled, the Faith button for locations with no holy order present will read 
 *Default Value: true*  
 If enabled, and playing as Ophanim, the Elder Tomb will display Ophanim's faith, and Ophanim's faith will be accessible using the location's view faith button.
 
+### Dark Prophets
+*Default Value: false*  
+If enabled, prophets belonging to the Dark Empire, Ophanim's Theocracies, or other player-aligned dark beings that are prophets, such as Deep Ones Plus' "Drowned Prophet", will count as a player-controlled prophet for the purposes of influence gain.
+
 ### Chosen One Death Message
 *Default true*
 If enabled, a message will be generated whenever the Chosen One dies.
