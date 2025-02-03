@@ -30,6 +30,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Regional Actions](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#regional-actions)  
 [Challenges](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#challenges)  
 [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#popup-holy-order)  
+[Holy Orders](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#holy-orders)
 [Tenets](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#tenets)  
 [UILeftLocation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uileftlocation)  
 [UIScroll_Unit](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#uiscroll_unit)  
@@ -522,8 +523,19 @@ void onPopupHolyOrder_DisplayStats(HolyOrder order, List<ReasonMsg> msgs)
 ```
 This hook fires when a relgiion is viewed in the religion screen. It recieves the holy order (order), and the list of reason messages (msgs) that is used to compile the stats displayed in the top left (acolytes, worshippers, etc.).
 
+## Holy Orders
+The Community Library offers the following hooks for modifying the behaviour of HolyOrders.
+
+### onCheckIsProphetPlayerAligned
+```cs
+bool onCheckIsProphetPlayerAligned(HolyOrder order, UA prophet)
+```
+This hook fires when the influence gain of a holy order is calculated, or when a mod calls the `checkIsProphetPlayerAligned` helper function in the Community Library's Mod Kernel. It recieves the order for which influence is being calculated (order), and the unit that is their prophet (prophet). It returns whether the prophet should be considered player controlled for the purposes of influence gain.
+
+No hook is called after the first isnatnce to return true.
+
 ## Tenets
-The Community Librray provides the following hook for the HolyTenet System.
+The Community Libraray provides the following hook for the HolyTenet System.
 
 ### onPlayerInfluenceTenet
 ```csharp
