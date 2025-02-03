@@ -156,15 +156,65 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 ```csharp
 // Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
     // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
-    MethodInfo MI_registerNaturalWonderType = kernel.GetType().GetMethod("registerMagicType", new Type[] { typeof(Type) });
+    MethodInfo MI_registerNaturalWonderType = kernel.GetType().GetMethod("registerNaturalWonderType", new Type[] { typeof(Type) });
 
     // The parameters object array contains the parameters that will be passed into the function.
-    object[] parameters = new object[] { typeof(Sub_owerOfBabal) };
+    object[] parameters = new object[] { typeof(Sub_TowerOfBabal) };
     // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
     MI_registerNaturalWonderType.Invoke(kernel, parameters);
     // Each locus type must be registered seperately.
     parameters = new object[] { typeof(Set_ThePit) };
     MI_registerNaturalWonderType.Invoke(kernel, parameters);
+```
+</details>
+
+The function will only fail if the Type you passed in is not a subtype of `Settlement` or of `Subsettlement`.
+
+### Wonder Types
+**NOTE:** If you wish the game to treat your wonders in the same way as the base-game wonders, use Natural Wonder Types instead. None of the base game's code has been modified to make use of this collection.
+
+The Wonder Types collection contains Settlement or Subsettlemnts that define a wonder.
+
+<details>
+<summary>Function Signiture</summary>
+
+```csharp
+void registerWonderType(Type type)
+```
+</details>
+
+A dependent mod can simply call the function, once for each natural wonder type.
+
+<details>
+<summary>Code Example (Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    CommunityLib.ModCore comLib = kernel as CommunityLib.ModCore;
+
+    comLib.registerWonderType(typeof(Sub_TowerOfBabal));
+    // Each magic mastery trait type must be registered separately
+    comLib.registerWonderType(typeof(Set_ThePit));
+```
+</details>
+
+A non-dependent mod must use reflection to dynamically aquire a reference to the function that is going to be called before it can call the function.
+
+<details>
+<summary>Code Example (Non-Dependent)</summary>
+
+```csharp
+// Inside if-statement or switch-case of "getModKernel" function for "CommunityLib" namespace
+    // This line dynamically gets a reference to the function that you are about to call (MethodInfo), based on it's name and parameters.
+    MethodInfo MI_registerWonderType = kernel.GetType().GetMethod("registerWonderType", new Type[] { typeof(Type) });
+
+    // The parameters object array contains the parameters that will be passed into the function.
+    object[] parameters = new object[] { typeof(Sub_TowerOfBabal) };
+    // This line calls the function by its MethodInfo, on the class instance kernel", with the parameters "parameters". 
+    MI_registerWonderType.Invoke(kernel, parameters);
+    // Each locus type must be registered seperately.
+    parameters = new object[] { typeof(Set_ThePit) };
+    MI_registerWonderType.Invoke(kernel, parameters);
 ```
 </details>
 
