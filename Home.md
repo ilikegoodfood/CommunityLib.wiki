@@ -89,6 +89,10 @@ The number of natural wonders that should exist on the map.
 *Default Value: false*  
 If enabled, reduces the Target Natural Wonder Count by 1 on small maps, and increases it by 1 on large maps.
 
+### Allow Duplicate Wonders
+*Default Value: false*  
+If enabled, a wonder can be generated multiple times on the same map.
+
 ### God Sorting Option
 The Community Library offers a variety of options for sorting the gods on the new game screen. These are:
 
