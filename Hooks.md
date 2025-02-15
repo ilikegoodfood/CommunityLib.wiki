@@ -43,15 +43,38 @@ The Community Library provides the following hooks that allow modification of th
 ### onMapGen_PlaceWonders
 There are two different overrides of the `onMapGen_PlaceWonders` hook. If you are using oneof these hooks, you will want to use the other.
 ```csharp
-List<Type> onMapGen_PlaceWonders()
+List<WonderData> onMapGen_PlaceWonders()
 ```
-This hook is called when the map generation system is preparing to generate the natural wonders. It should return null, or a list containg the Types of all natural wonders that you wish to add to the spawn pool.
+This hook is called when the map generation system is preparing to generate the natural wonders. It should return null, or a list containg a WonderData instance for each Type of wonder that you wish to add to the spawn pool.
 
 The map generation ssytem wil then pick a wonder at random from the wonder type pool, spawning them if they are from the base game, or calling the second version of the hook if they are not.
+
+The spawn pool supports three priority values:
+- 3 (Forced): These wonders will always spawn exactly once, even if the number of them exceeds the target wonder count.
+- 2 (High): If the target wonder count has not already been reached, wonders will be chosen at random from this priority, until the target wonder count is reached, or no valid wonders remain.
+- 1 (Standard): If the target wonder count has not already been reached, wonders will be chosen at random from this priority, until the target wonder count is reached, or no valid wonders remain.
+
 ```csharp
 void onMapGen_PlaceWonders(Type t)
 ```
 This second version of the hook will recieve the Type of natural wonder that the map generation system wants spawned (t). If that type matches one of the types provided by your mod, it should be spawned in this hook.
+
+#### WonderData
+Wonder Data is a simple data class that contains the data required to manage the spawning of a wonder. This data is:
+```
+Type WonderType;
+int Priority;
+bool Unique;
+```
+The WonderType is the identifier used to identify the wonder, and it is what is passed into the second version of the hook when the wonder is selected.
+
+The Priority allows a mod to offer some control of spawning behaviour to their users through mod options.  
+- 3 (Forced): These wonders will always spawn exactly once, even if the number of them exceeds the target wonder count.
+- 2 (High): If the target wonder count has not already been reached, wonders will be chosen at random from this priority, until the target wonder count is reached, or no valid wonders remain.
+- 1 (Standard): If the target wonder count has not already been reached, wonders will be chosen at random from this priority, until the target wonder count is reached, or no valid wonders remain.
+- 0 (Forbidden): These wonders will not be spawned.
+
+The Unique boolean allows a modder to specify that a wonder cannot or should not be spawned more than once.
 
 ## Graphical Updates
 The Community Library provides the following hooks as part of the graphical updates system.
