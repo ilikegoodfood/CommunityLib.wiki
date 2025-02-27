@@ -41,23 +41,28 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 The Community Library provides the following hooks that allow modification of the map generation system.
 
 ### onMapGen_PlaceWonders
-There are two different overrides of the `onMapGen_PlaceWonders` hook. If you are using oneof these hooks, you will want to use the other.
+There are two different overloads of the `onMapGen_PlaceWonders` hook. If you are using one of these hooks, you will need to use the other as well.
 ```csharp
 List<WonderData> onMapGen_PlaceWonders()
 ```
 This hook is called when the map generation system is preparing to generate the natural wonders. It should return null, or a list containg a WonderData instance for each Type of wonder that you wish to add to the spawn pool.
 
-The map generation ssytem wil then pick a wonder at random from the wonder type pool, spawning them if they are from the base game, or calling the second version of the hook if they are not.
+The map generation sytem will then pick a wonder at random from the wonder type pool calling the second overload of the hook if they are not.
 
-The spawn pool supports three priority values:
+The spawn pool supports four priority values:
 - 3 (Forced): These wonders will always spawn exactly once, even if the number of them exceeds the target wonder count.
 - 2 (High): If the target wonder count has not already been reached, wonders will be chosen at random from this priority, until the target wonder count is reached, or no valid wonders remain.
 - 1 (Standard): If the target wonder count has not already been reached, wonders will be chosen at random from this priority, until the target wonder count is reached, or no valid wonders remain.
+- 0 (None): Will not spawn. This is functionally the same as not adding it to the spawn pool at all. WHen the priority is 0, it is better to not add it to the spawn pool.
 
 ```csharp
-void onMapGen_PlaceWonders(Type t)
+void onMapGen_PlaceWonders(Type t, out bool failedToPlaceWonder)
 ```
-This second version of the hook will recieve the Type of natural wonder that the map generation system wants spawned (t). If that type matches one of the types provided by your mod, it should be spawned in this hook.
+This second version of the hook will recieve the Type of natural wonder that the map generation system wants spawned (t), and it will output a boolean indicating if it failed to place a wonder that it should have placed. If that type matches one of the types provided by your mod, it should be spawned in this hook.
+
+If you fail to find a valid location for your wonder, set the `failedToPlaceWonder` boolean to `true`. This will cause the system to remove that WonderData instance from the spawn pool, and try again with a different wonder.
+
+**NOTE:** Only output `failedToPlaceWonder = true` if your hook is responsible for that wonder type, and you failed to place it, otherwise always ouput false.
 
 #### WonderData
 Wonder Data is a simple data class that contains the data required to manage the spawning of a wonder. This data is:
