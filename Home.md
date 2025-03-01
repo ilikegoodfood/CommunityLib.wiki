@@ -101,6 +101,13 @@ If enabled, reduces the Target Natural Wonder Count by 1 on small maps, and incr
 *Default Value: false*  
 If enabled, a wonder can be generated multiple times on the same map.
 
+### Wonder Priority Options
+The Community Library offers a variety of options for controling the appearance of the base game's wonders. These are:
+
+**Wonder Priority: The Entrance (1)** - If set to 0, the wonder will not appear in your games. If set to 2, spawning this wonder will be prioritised over wonders for which this setting is 1.
+**Wonder Priority: Brother of Sleep (1)** - If set to 0, the wonder will not appear in your games. If set to 2, spawning this wonder will be prioritised over wonders for which this setting is 1.
+**Wonder Priority: Primordial Font (1)** - If set to 0, the wonder will not appear in your games. If set to 2, spawning this wonder will be prioritised over wonders for which this setting is 1.
+
 ### God Sorting Option
 The Community Library offers a variety of options for sorting the gods on the new game screen. These are:
 
