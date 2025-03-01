@@ -73,6 +73,14 @@ If enabled, dwarves will be able to rebuild and expand their underground holding
 *Default Value: false*
 If enabled, dwarves will rapidly expand onto surface locations that  neighbour their settlements, once awareness of the underground reaches 100%. These settlements will always be cities, contain fortresses, and will be connected to trade routes.
 
+### Target Dwarven Civilization Count
+*Default Value: 1*
+The approximate number of dwarven civilizations that should exist on the map (default 1). To disable dwarfs, turn them off in the new game settings. The actual count has a 10% chance to be 1 lower than selected, and a 25% chance to be 1 higher.
+
+### Dynamic Dwarven Civilization Count
+*Default Value: false*
+If enabled, reduces the Target Dwarven Civilization Count by 1 on small maps, and increases it by 1 on large maps.
+
 ### Target Orc Horde Count
 *Default Value: 2*  
 The number of orc hordes that should exist on the map. To disable orc hordes, turn them off in the new game settings, and, for performance benefits, disable the Orcs Plus mod, if enabled (disabling Orcs Plus requires the game to be relaunched).
