@@ -178,3 +178,20 @@ This task can be used to navigate to a location that is Wilderness (owned by no 
 
 If `goToLand` is `true`, it will navigate to the nearest land wilderness, ignoring oceans that may be closer.  
 If the DLC is enabled, the latter two constructors can be used to restrict the map layers that the task will navigate to.
+
+## Data Structures
+The Community Library implements some additional data structures that are not otherwise included in .Net 4.8. These are presented here:
+
+### OrderedDictionary
+```csharp
+class OrderedDictionary<TKey, TValue> : IDictionary<TKey, TValue>
+```
+An ordered dictionary is a hybrid list-dictionary data structure that allows item access through Index and through Key. It implemented IDictionary, and provides a wide variety of Dictionary-like, and List-like methods. It also enumerates in a consistent order (order of addition).
+
+### PriorityQueue
+```csharp
+class PriorityQueue<TValue, TPriority> : IEnumerable<TValue>, IEnumerable<ValuePriorityPair<TValue, TPriority>> where TPriority : IComparable<TPriority>
+```
+A priorityQueue is a data structure that contains a series of values ordered by their corresponding priority. The soritng is performed using the heapify algorthm, which is a fast and performant sorting method. Items are Dequeued from the PriorityQueu from lowest priority value to highest priority value (3.1 before 8.6).
+
+The inmplementation offers a variety of Queue-like functions for data management.
