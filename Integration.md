@@ -297,7 +297,7 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 ## Settlement.computeShadowGain
 **TLDR:** Whenever you make a settlement with a custom `turnTickInner` overrride, you ***must*** ensure that the shadow gain value is calculated with `msgs` being null, or the value may be incorrect.
 
-The Community Library offers a hook ([Hooks > Settlement SHadow Gain](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-shadow-gain)) which can be used to either add shadow gain effects to a settlement's computaions and/or to display external shadow gain effects in the shadow gain UI. Some examples of extrnal shadow gain effects include Ophanim's Faith and She Who Will Feast's Supplicant's shadow gain starting trait.
+The Community Library offers a hook ([Hooks > Settlement SHadow Gain](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-shadow-gain)) which can be used to either add shadow gain effects to a settlement's computaions and/or to display external shadow gain effects in the shadow gain UI. Some examples of extrnal shadow gain effects include Ophanim's Faith and She Who Will Feast's Supplicant's "The Dying Light" starting trait.
 
 The values and messages of external shadow gain effects are added by the hook only when `msgs` is not null.  
 This is because `msgs` is null for all instances where the shadow gain is being calculated to be applied to the settlments, and it is not null when the UI is requesting the calculation.  
