@@ -18,6 +18,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Unit Deaths](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#unit-death)  
 [Raze Location](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#raze-location)  
 [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
+[Settlement Shadow Gain](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-shadow-gain)  
 [Agent Battles](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-battles)  
 [Army Battles (Battle Cycle)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battles-battle-cycle)  
 [Army Battles (Retreat and Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
@@ -275,7 +276,7 @@ void onSettlementFallIntoRuin_EndOfProcess(Settlement set, string v, object kill
 ```
 This hook fires when a settlement is destroyed, after all other processing has concluded. It recieves the settlement (set), a string representation of the cause (v), and the object, if applicable, that casued its destruction (killer).
 
-## Settlement SHadow Gain
+## Settlement Shadow Gain
 ```csharp
 double onSettlementComputesShadowGain(Settlement set, List<ReasonMsg> msgs, double shadowGain)
 ```
