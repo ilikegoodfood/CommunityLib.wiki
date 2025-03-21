@@ -275,6 +275,17 @@ void onSettlementFallIntoRuin_EndOfProcess(Settlement set, string v, object kill
 ```
 This hook fires when a settlement is destroyed, after all other processing has concluded. It recieves the settlement (set), a string representation of the cause (v), and the object, if applicable, that casued its destruction (killer).
 
+## Settlement SHadow Gain
+```csharp
+double onSettlementComputesShadowGain(Settlement set, List<ReasonMsg> msgs, double shadowGain)
+```
+This hook fires when a settlement has computed its shadow gain. It recives the settlement (set), the list of reasonMsgs (msgs), and the current total shadow gain (shadoiwGain). It returns the new total shadow gain.
+
+If a mod earlier in the load order modifies a settlement's shadow gain, the msgs and shadowGain parameters will already include the modifications.
+
+**NOTE:** Not all shadow gain effects are calculated within the settlement's `computeSHadowGain` function. Some examples of this include Ophanim's Faitha and She Who Will Feast's Supplicant's shadow an starting trait. Their values and messages are added by this hook only when `msgs` is not null. This is because `msgs` is null for all instances where the shadow gain is being calculated to be applied to the settlments, and it is not null when the UI is requesting the calculation.  
+As such, whenever you make a settlement with a custom `turnTickInner`, you ***must*** ensure that the shadow gain value is calcul;ated with `msgs` being null, or the value may be incorrect.
+
 ## Agent Battles
 The Community Library provides the following additional hooks for interacting with AGent Battles:
 
