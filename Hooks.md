@@ -284,8 +284,9 @@ This hook fires when a settlement has computed its shadow gain. It recives the s
 
 If a mod earlier in the load order modifies a settlement's shadow gain, the msgs and shadowGain parameters will already include the modifications.
 
-**NOTE:** Not all shadow gain effects are calculated within the settlement's `computeSHadowGain` function. Some examples of this include Ophanim's Faitha and She Who Will Feast's Supplicant's shadow an starting trait. Their values and messages are added by this hook only when `msgs` is not null. This is because `msgs` is null for all instances where the shadow gain is being calculated to be applied to the settlments, and it is not null when the UI is requesting the calculation.  
-As such, whenever you make a settlement with a custom `turnTickInner`, you ***must*** ensure that the shadow gain value is calcul;ated with `msgs` being null, or the value may be incorrect.
+**NOTE:** Not all shadow gain effects are computed within the settlement's `computeShadowGain` function. Some examples of this include Ophanim's Faith and She Who Will Feast's Supplicant's shadow gain starting trait.  
+Their values and messages are added by this hook only when `msgs` is not null. This is because `msgs` is null for all instances where the shadow gain is being calculated to be applied to the settlments, and it is not null when the UI is requesting the calculation.  
+As such, whenever you make a settlement with a custom `turnTickInner` overrride, you ***must*** ensure that the shadow gain value is calculated with `msgs` being null, or the value may be incorrect.
 
 ## Agent Battles
 The Community Library provides the following additional hooks for interacting with AGent Battles:
