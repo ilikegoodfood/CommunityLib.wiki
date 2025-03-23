@@ -19,6 +19,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Raze Location](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#raze-location)  
 [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
 [Settlement Shadow Gain](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-shadow-gain)  
+[Broken Maker Sleep Cycle](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#broken-maker-sleep-cycle)
 [Agent Battles](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-battles)  
 [Army Battles (Battle Cycle)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battles-battle-cycle)  
 [Army Battles (Retreat and Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
@@ -287,6 +288,27 @@ If a mod earlier in the load order modifies a settlement's shadow gain, the msgs
 **NOTE:** Not all shadow gain effects are computed within the settlement's `computeShadowGain` function. Some examples of this include Ophanim's Faith and She Who Will Feast's Supplicant's "The Dying Light" starting trait.  
 Their values and messages are added by this hook only when `msgs` is not null. This is because `msgs` is null for all instances where the shadow gain is being calculated to be applied to the settlments, and it is not null when the UI is requesting the calculation.  
 As such, whenever you make a settlement with a custom `turnTickInner` overrride, you ***must*** ensure that the shadow gain value is calculated with `msgs` being null, or the value may be incorrect.
+
+## Broken Maker Sleep Cycle
+The Broken maker, god of eternity, enters a 50 turn sleep cycle every time the player wishes to reset the world. It is imperrative that mods which add new features to the world clear them during this sleep cycle, in accordance with the vanilla features, as the game has no idea what should or should not be removed otherwise. The following Hooks fire only during the broken maker's sleep cycle, to make handling this aspect easier.
+
+### void onBrokenMakerSleeps_StartOfProcess
+```csharp
+void onBrokenMakerSleeps_StartOfProcess(Map map)
+```
+This hook fires the first turn that the broken maker enters sleep. It recieves the map.
+
+### void onBrokenMakerSleeps_TurnTick
+```csharp
+void onBrokenMakerSleeps_TurnTick(Map map)
+```
+This hook fires each turn taht the broken maker sleeps, including the first ad last turns. It recieves the map.
+
+### void onBrokenMakerSleeps_EndOfProcess
+```csharp
+void onBrokenMakerSleeps_EndOfProcess(Map map)
+```
+This hook fires on the last turn of the brken maker's sleep cycle, immediately after the TurnTick hook. It recieves the map.
 
 ## Agent Battles
 The Community Library provides the following additional hooks for interacting with AGent Battles:
