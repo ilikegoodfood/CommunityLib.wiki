@@ -80,7 +80,7 @@ namespace ExampleMod
 		
 		public override void beforeMapGen(Map map)
 		{
-			getModkernels(map);
+			getModKernels(map);
 		}
 
 		public override void afterLoading(Map map)
@@ -147,7 +147,7 @@ namespace ExampleMod
 		
 		public override void beforeMapGen(Map map)
 		{
-			getModkernels(map);
+			getModKernels(map);
 		}
 
 		public override void afterLoading(Map map)
