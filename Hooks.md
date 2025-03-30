@@ -19,7 +19,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 [Raze Location](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#raze-location)  
 [Settlement Destruction](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-destruction)  
 [Settlement Shadow Gain](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#settlement-shadow-gain)  
-[Broken Maker Sleep Cycle](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#broken-maker-sleep-cycle)
+[Broken Maker Sleep Cycle](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#broken-maker-sleep-cycle)  
 [Agent Battles](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#agent-battles)  
 [Army Battles (Battle Cycle)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battles-battle-cycle)  
 [Army Battles (Retreat and Victory)](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#army-battle-retreat-and-victory)  
