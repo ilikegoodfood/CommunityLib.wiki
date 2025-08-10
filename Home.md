@@ -37,7 +37,11 @@ If enabled, prophets belonging to the Dark Empire, Ophanim's Theocracies, or oth
 
 ### Prophet Trait
 *Default Value: false*
-if enabled, prophets recieve a trait indicating that they are a prophet, and which holy order they are the prophet of.
+If enabled, prophets recieve a trait indicating that they are a prophet, and which holy order they are the prophet of.
+
+### Ophanim Perfection Even To Message
+*Default Value: false*
+If enabled, a settlement achieving perfection will fire a message instead of an event.
 
 ### Chosen One Death Message
 *Default true*
