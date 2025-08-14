@@ -19,6 +19,14 @@ Shipwrecks are a temporary form of ancient ruin that can appear when a unit dies
 If enabled, shipwrecks will appear in your game even if no mod requires them.  
 This option exists to allow you to use shipwrecks even when you do not use a mod that requires them. It does not disable shipwrecks if another mod requires them.
 
+### Defeatable Vinerva
+*Defaul Value: true*
+If enabled, Vinerva will lose the game if, after having placed one or more Hearts of the Forest, she has no Hearts of the Forest remaining.\nThis option does not change AI behaviour in any way.
+
+### Ruler Traits Effect Armies
+*Default Value: false*
+If enabled, the command stat of rulers will effect the maximum hit points of the armies that they raise.
+
 ### Pan To Holy Order Screen
 *Default Value: true*  
 If enabled, when you select "GO TO" from a message, and the the target is a holy order, it will automatically open the holy order screen to that holy order, in addition to panning to their capitol.
