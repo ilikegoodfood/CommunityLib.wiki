@@ -15,6 +15,9 @@ These keys were missed from the vanilla game.
 **NOTE:** The keys that are DLC-specific are also added to the Base Game, and always return false. This means that events needn't be modified for each version.
 
 ```
+// Missing Location Fields
+has_uninfiltrated_point_of_interest
+
 // Misising God Fields
 god_is_deathgame
 god_is_maker
