@@ -55,6 +55,19 @@ If enabled, a settlement achieving perfection will fire a message instead of an 
 *Default true*
 If enabled, a message will be generated whenever the Chosen One dies.
 
+### Disable Curbed Links
+*Default Value: false*
+If enabled, links between locations on the same map layer will no longer display as a curve, but as a strait line.
+
+This reverts the curved link rendering introduced to the DLC in the undocumented quality of life update that was released on 07/11/2025 (dd/mm/yyyy).
+
+### Disable Curved Links Across Map Layers
+*Default Value: false*
+If enabled, links between locations on different map layers will no longer display as a curve, but as a strait line.
+
+This reverts the curved link rendering introduced to the DLC in the undocumented quality of life update that was released on 07/11/2025 (dd/mm/yyyy).
+
+
 ### Enhanced Trade Route Links
 *Default Value: true*  
 If enabled, trade route links are drawn slightly thicker than other links, and disrupted trade routes are dimmed.
