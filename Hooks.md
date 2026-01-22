@@ -126,7 +126,7 @@ In order to minimize the cost of checking if a link is of a particular type, it 
 ## Map Masks
 The Community Library finishes implementing the systems required for mods to have non-conflicting map masks. To make a map mask, both existing but unused `ModKernel` hooks, and Community Library hooks are required, alongside the use of a registration method.
 
-For a full breakdown, [view the Map Masks page]().
+For a full breakdown, [see the Mod Map Masks page](https://github.com/ilikegoodfood/CommunityLib/wiki/Mod-Map-Masks).
 
 ### mapMask_PopulatingThreats
 ```csharp
