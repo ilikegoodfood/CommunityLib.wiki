@@ -4,6 +4,7 @@
 [Finding a Mod](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#finding-a-mod) | [Orc Settlement Registration](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#orc-settlement-registration)
 ## [Collections](https://github.com/ilikegoodfood/CommunityLib/wiki/Collections)
 ## [Hooks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks)
+## [Mod Map Masks](https://github.com/ilikegoodfood/CommunityLib/wiki/Mod-Map-Masks)
 ## [Popup Holy Order](https://github.com/ilikegoodfood/CommunityLib/wiki/Popup-Holy-Order)
 ## [Universal Agent AI](https://github.com/ilikegoodfood/CommunityLib/wiki/AgentAI)
 ## [AIChallenge](https://github.com/ilikegoodfood/CommunityLib/wiki/AIChallenge)  
