@@ -12,7 +12,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 
 [Map Generation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#map-generation)  
 [Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)  
-[Map Masks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#map-masks)
+[Map Masks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#map-masks)  
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
 [Overmind](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#overmind)  
