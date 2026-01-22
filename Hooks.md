@@ -12,6 +12,7 @@ To register your hooks class instance, call the `RegisterHooks` function in the 
 
 [Map Generation](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#map-generation)  
 [Graphical Updates](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#graphical-updates)  
+[Map Masks](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#map-masks)
 [Events](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#events)  
 [Pathfinding](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#pathfinding)  
 [Overmind](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#overmind)  
@@ -121,6 +122,29 @@ In order to minimize the cost of checking if a link is of a particular type, it 
         }
 }
 ```
+
+## Map Masks
+The Community Library finishes implementing the systems required for mods to have non-conflicting map masks. To make a map mask, both existing but unused `ModKernel` hooks, and Community Library hooks are required, alongside the use of a registration method.
+
+For a full breakdown, [view the Map Masks page]().
+
+### mapMask_PopulatingThreats
+```csharp
+void mapMask_PopulatingThreats(UIScrollThreats threats, ModKernel maskingMod, int maskID, string title, string buttonLabel, string description)
+```
+This hook fires when a modded map layer is active, and the threats panel is about to be populated with the UI elements for the items highlighted by the map mask. It should be used to create the threat UI elements for the highlighted by the map mask.
+
+For an example of how to do this, [see the implementation for the map masks added by the Community Library]().
+
+### mapMask_onThreatHovorOver
+```csharp
+void mapMask_onThreatHovorOver(UIScrollThreats threats, MonoBehaviour hoveredItem, ModKernel maskingMod, int maskID, string title, string buttonLabel, string description)
+```
+This hook fires when the mouse cursor hovers over a threats UI element in the `UIScrollThreats` panel. The hovered UI element is passed as abase `MonoBehaviour`, but should be of the same type that you populated the panel with in the `mapMask_PopulatingThreats` hook.
+
+This hook should be used to assign the target element that the threats panel is focussed on so that it can be highlighted visually.
+
+**Note:** The possible types are; `Assets.Code.UIE_ModifierViewer`, `Assets.Code.UIE_HeroViewer`, `UnityEngine.UI.Text`, and `Assets.Code.UIE_TradeRoute`.
 
 ## Events
 The Community Library provides the following hooks that allow dependent mods to modify the processing of events.
