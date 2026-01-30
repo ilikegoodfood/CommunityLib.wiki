@@ -21,5 +21,22 @@ The registration method:
 ```csharp
 public int tryRegisterMapMask(ModKernel maskingMod, string title, string buttonLabel, string description, bool needsSimplifiedTerrain)
 ```
+The registration method must receive the following elements:
+- The `ModKernel` instance that is registering the map mask. This is required to help identify the mask, and prevent conflicts.
+- The string title of the Map Mask. This is what will be displayed in the top-centre of the screen while the map mask is active.
+- The string label of the button for the map mask. This is what will be listed on the map mask button in the map masks list, which is expaned by clicking on the magnifying glass in the bottom right.
+- The string description of the map mask. This is the tgext that will appear at the top of the threats panel to explain what the map mask shows.
+- A boolean (true/false) indicating whether the terrian sprites should be replaced with a uniform grey while the map mask is active.
 
-For dependent mods
+The registration function returns the integer value that the Community Library has assigned that map mask to. It is neccessary to identify the map mask as active, and to gain access to the map masks' data. Store it in a class field in your ModKernel.
+
+Here is the registration of the Potential Vendetta map mask within the Community Library's ModKernel:
+```csharp
+// inside the ModKernel class:
+public int potentialVendettaMaskID = -1;
+
+// inside the map mask setup method that is called in both `beforeMapGen` and `afterLoading`:
+potentialVendettaMaskID = tryRegisterMapMask(Get(), "Potential Vendettas", "Potential Vendettas", "Shows mourners that can be exploited to create a blood feud between houses, grouped by source and target houses.", false);
+```
+
+## This Pagfe is a Work in Progress
