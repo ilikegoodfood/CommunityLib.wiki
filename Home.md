@@ -61,12 +61,15 @@ If enabled, links between locations on the same map layer will no longer display
 
 This reverts the curved link rendering introduced to the DLC in the undocumented quality of life update that was released on 07/11/2025 (dd/mm/yyyy).
 
-### Disable Curved Links Across Map Layers
+### Disable Curved Links Across Map Layers (DLC Only)
 *Default Value: false*
 If enabled, links between locations on different map layers will no longer display as a curve, but as a strait line.
 
 This reverts the curved link rendering introduced to the DLC in the undocumented quality of life update that was released on 07/11/2025 (dd/mm/yyyy).
 
+### Transparent Mask Backgrounds
+*Default Value: true*
+If enabled, all vanilla map masks will use the dark-transparent colour set and full terrain sprite for hexes that are not highlighted by the active map mask. Mods need to implement this behaviour individually.
 
 ### Enhanced Trade Route Links
 *Default Value: true*  
