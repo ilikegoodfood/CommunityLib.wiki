@@ -1,1 +1,27 @@
-Placeholder
+## Background
+*This is a bit of a technical explination of how and why things are setup the way that they are. If you don't care and just want to use the system, skip it.*
+
+<details>
+<summary>Expand/Collapse</summary>
+Map Masks in Shadows of Forbidden Gods are defined as an `Enum` in `MapMaskManager.maskType`.
+
+An enum is a compiled structure that maps a string name to a simpler underlying value. For example, the `MapMaskManager.maskType.NONE` has a string name "NONE" and an integer value "0". They are primarily used for fixed sets of options that a developer has to type out and compare repeatedly. Typing strings can lead to hidden errors when a typo is made, and comparing string is much more computationally expensive than comparing ints.
+
+Unfortunately for mods however, Enums are defined at compile time, and cannot be extended.  
+While not strictly correct, you can think of an Enum as a class with each item being a field, and the field having both a value and a name strored in it.
+
+Fortunately for mods, the runtime code doesn't actually pass around the Enum, but only the value.
+
+This means that all of the methods that expect a `MapMaskManager.maskType.[SOME_TYPE]` actually expect an int. This allows mods to use integer values for their own map masks, as long as they are not used by the base game or any other mod. This is how the Community Library is able to fascilitate modded map masks. Unfortunately, if two or more mods picked the same int value, then they would be fighting over the true outcome.
+
+To solve this, the Community Library requires the use of a registration function, so that it can internally track which values are in use, and what information is associated with it.</details>
+
+## Registration
+The first step of making a Modded Map Mask is registering it to the Community Library. This must be done for each hook in the `beforeMapGen` and `afterLoading` hooks, after the `getModKernels` method described in [Integration > Finding a Mod](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#finding-a-mod).
+
+The registration method:
+```csharp
+public int tryRegisterMapMask(ModKernel maskingMod, string title, string buttonLabel, string description, bool needsSimplifiedTerrain)
+```
+
+For dependent mods
