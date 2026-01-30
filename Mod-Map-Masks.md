@@ -1,8 +1,4 @@
 ## Background
-*This is a bit of a technical explination of how and why things are setup the way that they are. If you don't care and just want to use the system, skip it.*
-
-<details>
-<summary>Expand/Collapse</summary>
 Map Masks in Shadows of Forbidden Gods are defined as an `Enum` in `MapMaskManager.maskType`.
 
 An enum is a compiled structure that maps a string name to a simpler underlying value. For example, the `MapMaskManager.maskType.NONE` has a string name "NONE" and an integer value "0". They are primarily used for fixed sets of options that a developer has to type out and compare repeatedly. Typing strings can lead to hidden errors when a typo is made, and comparing string is much more computationally expensive than comparing ints.
@@ -14,7 +10,9 @@ Fortunately for mods, the runtime code doesn't actually pass around the Enum, bu
 
 This means that all of the methods that expect a `MapMaskManager.maskType.[SOME_TYPE]` actually expect an int. This allows mods to use integer values for their own map masks, as long as they are not used by the base game or any other mod. This is how the Community Library is able to fascilitate modded map masks. Unfortunately, if two or more mods picked the same int value, then they would be fighting over the true outcome.
 
-To solve this, the Community Library requires the use of a registration function, so that it can internally track which values are in use, and what information is associated with it.</details>
+To solve this, the Community Library requires the use of a registration function, so that it can internally track which values are in use, and what information is associated with it.
+
+The Community Library also hooks various UI elements directly into this data provided during map mask registration, to make up for required mod kernel hooks not having been implemented in the vanilla code. Modded Map Masks will not work without the Community Library, unless a modder implements their own soluton, and ensures that it does not conflict with the Community Library's solution.
 
 ## Registration
 The first step of making a Modded Map Mask is registering it to the Community Library. This must be done for each hook in the `beforeMapGen` and `afterLoading` hooks, after the `getModKernels` method described in [Integration > Finding a Mod](https://github.com/ilikegoodfood/CommunityLib/wiki/Integration#finding-a-mod).
