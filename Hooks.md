@@ -1,11 +1,73 @@
 # Hooks
 
-Using the Harmony Library, the Community Library inserts a number of new hooks for use by other mods. These hooks are listed and below below.
+Using the Harmony Library, the Community Library inserts a number of new hooks for use by other mods. These hooks are listed and described below.
+
+## Deligates
+The Community Library has moved from using a Hooks class, that recieves hook calls in much the same way that the ModKernel does, to a Delegtaes Registry. This offers precision and performance benefits, as only the delegates that you register get called, instead of all of them.
+
+To work with these delegates, you need to perform two steps for each delegate that you wish to register:  
+The first is to write a function for a delegate that you want to use. It's signiture (return type, and parameter types) must match those below exactly.  
+The second step is to, for each delegate, call the HookRegistry, in the Comunity Library's ModCore, and call the `RegisterHook_` method for that delegate. The only argument that it needs is your written fucntion. This registration must be performed in btoh the `beforeMapGen` and `afterLoading` ModKernel hooks.
+
+Here is an example of the process, where the delegtaes are all stored in a standalone class:
+<details>
+<summary> Dependent Mod</summary>
+The ComLibHooks Class serves as a container and a bulk registration method for all of the delegates that the ExampleMod wants to define.
+```csharp
+    internal class ComLibHooks
+    {
+        public ComLibHooks(ModCore comLibKernel)
+        {
+            comLibKernel.HookRegistry.RegisterHook_onUnitDeath_StartOfProcess(onUnitDeath_StartOfProcess);
+        }
+
+        private void onUnitDeath_StartOfProcess(Unit u, string v, Person killer)
+        {
+            // Do Something on Unit Death Start of Process.
+        }
+    }
+```
+
+And in the ModKernel, we get the CommunityLibrary kernel instance, and register our delegates:
+```csharp
+public override void beforeMapGen(Map map)
+{
+    GetModKernals(map);
+}
+
+public override void afterLoading(Map map)
+{
+    GetModKernals(map);
+}
+
+private void GetModKernals(Map map)
+{
+    // This method for finding mod kernels at runtime is explained in the Integrations page of this wiki.
+    foreach (ModKernel kernel in map.mods)
+    {
+        switch (kernel)
+        {
+            case ModCore comLib:
+                _comLibKernel = comLib;
+                new ComLibHooks(comLib);
+                return;
+            default:
+                break;
+        }
+    }
+}
+```
+</details>
+
+## Hooks Class (Depreciated)
+<details>
+<summary>Expand/Collapse</summary>
 
 All of these hooks are within the `CommunityLib.Hooks` class. In order to make use of these hooks, create a class in your own mod that inherits from `CommunityLib.Hooks`, and override the hooks that you wish to use.
 
 Once this is done, you will then need to register your new class instance with the Community Library. This must be done when a new game starts, in the `beforeMapGen` hook in the ModKernel, and when loading a game, in the `afterLoading` hook in the ModKernel.  
 To register your hooks class instance, call the `RegisterHooks` function in the CommunityLibrary's ModCore class, the Community Library's ModKernel.
+</details>
 
 <details>
 <Summary><b>Table of Contents</b></summary>
