@@ -39,4 +39,27 @@ public int potentialVendettaMaskID = -1;
 potentialVendettaMaskID = tryRegisterMapMask(Get(), "Potential Vendettas", "Potential Vendettas", "Shows mourners that can be exploited to create a blood feud between houses, grouped by source and target houses.", false);
 ```
 
-## This Pagfe is a Work in Progress
+## Registration
+In order to ensure that multiple mods don't calim the same integer ids for their map masks, the Community Library requires that all modded map masks are registered through the use of the `tryRegisterMapMask` function:
+```csharp
+public int tryRegisterMapMask(ModKernel maskingMod, string title, string buttonLabel, string description, bool needsSimplifiedTerrain)
+```
+
+This method also takes in some static data about the map mask so that the data can be supplied to the user interface:  
+The `ModKernel maskingMod` must be a reference to your mod kernel instance.  
+The `string Title` is the text that will be displayed at the top of the map mask view.  
+The `string buttonLabel` is what will be displayed on the botton in the map masks button list. This is automatic.  
+The `string description` is the text description that will appear at the top of the threats panel while your map mask is active. 
+The `bool needsSimplifiedTerrain` is true if you want the terrain replaced by a uniform light grey when the map mask is active. Some of the vanilla map masks make use of this feature, by default, but the Community Library disables it for the vanilla map masks if the "Transparent Mask Backgrounds" mod otpion is enabled. This is not done for modded map masks.
+
+The method reurns an `int`. This is the unique identifier of your map mask, and it may be different each time a new game is started, or a game is loaded. As such, map masks need re-registering in both the `beforeMapGen` and `afterLoasding` Modkernel hooks.  
+Store it somewhere that is easy for you to get to, such as a `public static int exampleMapMaskId` field in your mod kernel, so that you can check the current map mask ID against it when needed.
+
+## Hooks
+To properly function, a map mask required 6 hooks, 4 vanilla, 2 Community Library, to be fully implemented.
+
+### Vanilla Mod Kernel Hooks (WIP)
+
+### Community Library Hooks (WIP)
+
+## This Page is a Work in Progress
