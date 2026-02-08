@@ -5,6 +5,8 @@ Using the Harmony Library, the Community Library inserts a number of new hooks f
 ## Deligates
 The Community Library has moved from using a Hooks class, that recieves hook calls in much the same way that the ModKernel does, to a Delegtaes Registry. This offers precision and performance benefits, as only the delegates that you register get called, instead of all of them.
 
+This method also allows non-dependent mods to make use of these hooks if the Community Library is in the mod list.
+
 To work with these delegates, you need to perform two steps for each delegate that you wish to register:  
 The first is to write a function for a delegate that you want to use. It's signiture (return type, and parameter types) must match those below exactly.  
 The second step is to, for each delegate, call the HookRegistry, in the Comunity Library's ModCore, and call the `RegisterHook_` method for that delegate. The only argument that it needs is your written fucntion. This registration must be performed in btoh the `beforeMapGen` and `afterLoading` ModKernel hooks.
