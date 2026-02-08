@@ -12,6 +12,7 @@ The second step is to, for each delegate, call the HookRegistry, in the Comunity
 Here is an example of the process, where the delegtaes are all stored in a standalone class:
 <details>
 <summary> Dependent Mod</summary>
+
 The ComLibHooks Class serves as a container and a bulk registration method for all of the delegates that the ExampleMod wants to define.
 ```csharp
     internal class ComLibHooks
@@ -27,7 +28,6 @@ The ComLibHooks Class serves as a container and a bulk registration method for a
         }
     }
 ```
-
 And in the ModKernel, we get the CommunityLibrary kernel instance, and register our delegates:
 ```csharp
 public override void beforeMapGen(Map map)
