@@ -43,7 +43,7 @@ MapMaskSetup()
 ```
 
 ## Hooks
-To properly function, a map mask required 6 hooks, 4 vanilla, 2 Community Library, to be fully implemented.
+To properly function, a map mask requires 6 hooks to be fully implemented, 4 vanilla Modkernel hooks, 2 Community Library hooks.
 
 ### Vanilla Mod Kernel Hooks (WIP)
 
