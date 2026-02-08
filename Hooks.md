@@ -42,7 +42,7 @@ public override void afterLoading(Map map)
 
 private void GetModKernals(Map map)
 {
-    // This method for finding mod kernels at runtime is explained in the Integrations page of this wiki.
+    // This method for finding mod kernels at runtime is explained in the Integration > Finding a Mod page of this wiki.
     foreach (ModKernel kernel in map.mods)
     {
         switch (kernel)
