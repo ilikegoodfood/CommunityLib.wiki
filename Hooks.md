@@ -2,7 +2,7 @@
 
 Using the Harmony Library, the Community Library inserts a number of new hooks for use by other mods. These hooks are listed and described below.
 
-## Deligates
+## Delegates
 The Community Library has moved from using a Hooks class, that recieves hook calls in much the same way that the ModKernel does, to a Delegtaes Registry. This offers precision and performance benefits, as only the delegates that you register get called, instead of all of them.
 
 **Note:** This method also allows non-dependent mods to make use of these hooks if the Community Library is in the mod list. The Community Library must be loaded before the using mod.
