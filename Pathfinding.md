@@ -185,9 +185,9 @@ In order to modify how the path is calculated, add one or more new pathfinding d
 The third set of hooks is called if the pathfinding algorithm failed to find a valid path on the first pass. This could be due to overly strict pathfinding constraints introduced by a mod, or due to layer contstraints in the DLC.
 ```csharp
 // DLC
-bool onPathfinding_AllowSecondPass(Location locA, Unit u, List<int> expectedMapLayers, List<Func<Location[], Location, Unit, List<int>, double>> pathfindingDelegates)
+bool onPathfinding_AllowSecondPass(Location locA Location locB,, Unit u, List<int> expectedMapLayers, List<Func<Location[], Location, Unit, List<int>, double>> pathfindingDelegates, List<Func<Location[], Location, Unit, List<int>, List<Location>>> getNeighbourDelegates)
 // Base-Game
-bool onPathfinding_AllowSecondPass(Location locA, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates, List<Location>>> getNeighbourDelegates, List<Func<Location[], Location, Unit, List<Location>>> getNeighbourDelegates)
+bool onPathfinding_AllowSecondPass(Location locA, Location locB, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates, List<Location>>> getNeighbourDelegates, List<Func<Location[], Location, Unit, List<Location>>> getNeighbourDelegates)
 ```
 It recieves the follwoing elements in order:
 * The location the path is from (locA),
