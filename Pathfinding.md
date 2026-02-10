@@ -161,11 +161,17 @@ The Community Library provides two hooks for general pathfinding. (see [hooks, p
 The second set of hooks is called when the Community Library's pathfinding function has been called.
 ```csharp
 // DLC
-void onPopulatingPathfindingDelegates(Location loc, Unit u, List<int> expectedMapLayers, List<Func<Location[], Location, Unit, List<int>, double>> pathfindingDelegates)
+void onPopulatingPathfindingDelegates(Location loc, Unit u, List<int> expectedMapLayers, List<Func<Location[], Location, Unit, List<int>, double>> pathfindingDelegates, List<Func<Location[], Location, Unit, List<int>, List<Location>>> getNeighbourDelegates)
 // Base-Game
-void onPopulatingPathfindingDelegates(Location loc, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates)
+void onPopulatingPathfindingDelegates(Location loc, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates, List<Func<Location[], Location, Unit, List<Location>>> getNeighbourDelegates)
 ```
-It recieves the location the path is from (loc), the unit that is seeking the path (u) which may be null, the list of map layers that the destination should be on (List<int> expectedMapLayers) if you are developing for the DLC branch, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+It recieves the follwoing elements in order:
+* The location the path is from (locA),
+* The location the path is going to (locB), which is null if the destination is fouund using destination validity delegates.
+* The unit that is seeking the path (u), which may be null.
+* (DLC-Only) The list of map layers that the destination should be on (List<int> expectedMapLayers).
+* The list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+* The list of get neighbour delegates that have already been assigned to the path (getNeighbourDelegates), including the delegate that handles the vanilla `Location.getNeighbour()` call.
 
 In order to modify how the path is calculated, add one or more new pathfinding delegates to the pathfindingDelegates variable.
 
@@ -175,15 +181,21 @@ The third set of hooks is called if the pathfinding algorithm failed to find a v
 // DLC
 bool onPathfinding_AllowSecondPass(Location locA, Unit u, List<int> expectedMapLayers, List<Func<Location[], Location, Unit, List<int>, double>> pathfindingDelegates)
 // Base-Game
-bool onPathfinding_AllowSecondPass(Location locA, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates)
+bool onPathfinding_AllowSecondPass(Location locA, Unit u, List<Func<Location[], Location, Unit, double>> pathfindingDelegates, List<Location>>> getNeighbourDelegates, List<Func<Location[], Location, Unit, List<Location>>> getNeighbourDelegates)
 ```
-It recieves the location the path is from (loc), the unit that is seeking the path (u) which may be null, the list of map layers that the destination should be on (List<int> expectedMapLayers) if you are developing for the DLC branch, and the list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+It recieves the follwoing elements in order:
+* The location the path is from (locA),
+* The location the path is going to (locB), which is null if the destination is fouund using destination validity delegates.
+* The unit that is seeking the path (u), which may be null.
+* (DLC-Only) The list of map layers that the destination should be on (List<int> expectedMapLayers).
+* The list of pathfinding delegates that have already been assigned to the path (pathfindingDelegates), including the unit's movement type and safemove requirements.
+* The list of get neighbour delegates that have already been assigned to the path (getNeighbourDelegates), including the delegate that handles the vanilla `Location.getNeighbour()` call.
 
 If your mod has introduced a strict pathfinding delegate that may prevent a valid path from being found, but that constraint is not mandatory, it should be removed in this hook by removing the reference to the delegate from the pathfiondingDelegates list, and the hook should return true.
 
 If any instance of these hooks returns true, a second pass will be made after all instances of the hook are called. This ensures that all required pathfinding delegates have been removed before attempting to find a new path.
 
-**NOTE:** The Community Library automatically handles the removal of the LAYERBOUND delegate if the DLC is enabled and the unit should be allowed to navigate via the underground and surface. This results in the pathfinding algorithm always prefering a path that only passes through the layers of the origin and destination, even if a shorter path is available through a different map layer. A path wll only be made through a different map layer if there is no valid path that does not. If your mod introduces a new map layer that shouldn't be accessible to agents from one or more specific other map layers, you will need to control access through your own delegate.
+**NOTE:** The Community Library automatically handles the removal of the LAYERBOUND delegate if the DLC is enabled and the unit should be allowed to navigate via the underground and surface. This results in the pathfinding algorithm always prefering a path that only passes through the layers of the origin and destination, even if a shorter path is available through a different map layer. A path will only be made through a different map layer if there is no valid path that does not. If your mod introduces a new map layer that shouldn't be accessible to agents from one or more specific other map layers, you will need to control access through your own delegate.
 
 ## Example Delegates
 The Community Library contains the following delegates, some of which match move types or safe move requirements, and others which serve as examples.
