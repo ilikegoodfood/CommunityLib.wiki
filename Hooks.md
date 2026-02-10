@@ -63,7 +63,7 @@ private void GetModKernals(Map map)
 
 ### Converting Hooks to Delegates
 <details>
-<summary>Expand/Collapse[/summary]
+<summary>Expand/Collapse</summary>
 
 The process of converting a Hooks instance to a series of high-performamnce deleagtes is remarkably simple. Following these simple steps should get you from one to the other without a hicth.
 
