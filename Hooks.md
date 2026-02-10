@@ -247,7 +247,7 @@ The Community Library also replaces the pathfinding system used to generate trad
 
 This section also includes a hook for detecting when a unit has moved.
 
-**NOTE:** If you plan on implementing an item, minion, trait or any other effect that changes a unit's max movements, or blocks or refunds movements in any way, it is imperrative that you use the `onUnitAI_GetsDistanceToLocation` hook [included below](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onunitai_getsdistancetolocation). It will allow units to account for the changed tarvel time to a location in it's utility scores, and in the duration of distance-dependant tasks.
+**NOTE:** If you plan on implementing an item, minion, trait or any other effect that changes a unit's max movements, or blocks or refunds movements in any way, it is imperrative that you use the `onUnitAI_GetsDistanceToLocation` hook [included below](https://github.com/ilikegoodfood/CommunityLib/wiki/Hooks#onunitai_getsdistancetolocation). It will allow units to account for the changed travel time to a location in its utility scores, and in the duration of distance-dependant tasks.
 
 ### onMoveTaken
 ```csharp
@@ -257,7 +257,7 @@ This hook fires when a unit is taking a step to a new location. All base-game mo
 
 **NOTE:** The unit's `int movesTaken` value will not yet have been incremented, as that is done by the function that called for the movement to take place, not by the movment function itself. To refund a move taken, descrement the unit's `movesTaken` value by 1, even if that results in a temporariliy negative value.
 
-**NOTE 2:** It is currently impossible to fully account for multiple mods refunding moves taken on the same move action. The Community Librray does perform some basic safety checks though, as it will not allow the final `movesTaken` value, after all mods have adjusted it, to be less than -1, which would indicate multiple mods refunding movement steps, or greater than the agent's max moves.
+**NOTE 2:** It is currently impossible to fully account for multiple mods refunding moves taken on the same move action. The Community Library does perform some basic safety checks though, as it will not allow the final `movesTaken` value, after all mods have adjusted it, to be less than -1, which would indicate multiple mods refunding movement steps, or greater than the agent's max moves.
 
 ### onUnitAI_GetsDistanceToLocation
 ```csharp
@@ -289,7 +289,7 @@ void onGetAgentCaps(God god, int[] agentCapBySeal)
 ```
 This hook fires when the game requests the player's agent limits. It recieves the current god (god) and the array agent limits, indexed by the number of seals broken, (agentCapBySeal). A mod may modifify the values inm the array.
 
-### onGetMaxower
+### onGetMaxPower
 ```csharp
 int onGetMaxPower(God god, int maxPower)
 ```
