@@ -61,6 +61,21 @@ private void GetModKernals(Map map)
 ```
 </details>
 
+### Converting Hooks to Delegates
+<details>
+<summary>Expand/Collapse[/summary]
+
+The process of converting a Hooks instance to a series of high-performamnce deleagtes is remarkably simple. Following these simple steps should get you from one to the other without a hicth.
+
+1. Go to your class that inherits from `CommunityLib.Hooks`. If you followed the integration guide, this will be called something like `public class ComLibHooks : Hooks` or `public class ComLibHooks : CommunityLib.Hooks`.  
+2. Remove the `: Hooks` or `: CommunityLib.Hooks` from the class definition. This will cause all of your implemented hooks to show an error saying that there is no valid method to override. You will also see an error in your mod kernel where you registered the class instance to the Community Library. This is expected.  
+3. Remove the `override` keyword from the definition of each of your implemented hooks. This should get rid of the errors in this class, leaving only the error in your mod kernel where you registered the class instance to the Community Library.  
+4. Create a public constructor for this class that takes a reference to the Community Library's mod kernel as a parameter. It should look like this: ``public ComLibHooks(CommunityLib.ModCore comLibKernel) { /*Currently emptry*/ }`.  
+5. In the Community Library's mod kernel, the `ModCore` class, there is a public field called `HooksRegistry`. Within that, there is a `RegisterHook_[HokName]` method for every hook that the Community Library offers. In your new public constructor, register each hook that you are using. The registartion should look something like: `comLibKernel.HooksRegistry.RegisterHook_SomeHookName(SomeHookName);`. The registration methodtakes the exact name of your hook function (method). It should not be wrapped in speach marks `""`, or in `nameof()`. Just the name, with nothing else.  
+6. In your mod kernel, where you currently have the error where you register the old Hooks class to the Community Library, simply remove that line, and replace it with a call to the new constructor in you modified hooks class, passing in the reference the Community Library's mod kernel.  
+7. Test it! If you have no errors, and every hook has been registered, then it should just work. If not, then you've missed something in this process.
+</details>
+
 ## Hooks Class (Depreciated)
 <details>
 <summary>Expand/Collapse</summary>
