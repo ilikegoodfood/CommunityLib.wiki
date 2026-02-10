@@ -1,9 +1,9 @@
 # Pathfinding
 The Community Library completely replaces the vanilla pathfinding algorithm, both for general paths, and for trade routes.
 
-The vanilla pathfinding solution uses breadth-first search for paths for everything excpet trade routes, and a heuristic-less A* pathfinding implementation for trade routes. Both pathfinding algorithms are entirely hard-coded, prevennting any custom movment constraints or path costs from being introduced by mods, or for mods to exempt certain agents from such constraints.
+The vanilla pathfinding solution uses breadth-first search for paths for everything excpet trade routes, and a Dijkstra's pathfinding implementation for trade routes. Both pathfinding algorithms are entirely hard-coded, preventing any custom movment constraints or path costs from being introduced by mods, or for mods to exempt certain agents from such constraints.
 
-The Community Library makes use a similar heuristic-less A* pathfinding implementation for all pathfinding requirements. It uses hooks to gather delegates from dependant mods which can be used to define the pathfinding behaviour. It also offers a two-pass solution, allowing mods to define constraints that should be met if possible, but can be ignored if not.
+The Community Library makes use a similar Dijkstra's pathfinding implementation for all pathfinding requirements. It uses hooks to gather delegates from dependant or non-dependant mods which can be used to define the pathfinding behaviour. It also offers a two-pass solution, allowing mods to define constraints that should be met if possible, but can be ignored if not.
 
 <details>
 <summary>Table of Contents</summary>
@@ -65,7 +65,7 @@ The getPathTo Delegate override is ideal for sending a unit to nearest of someth
 **NOTE:** While the Community Library is enabled, all calls to `Map.getPathTo` are automatically intercepted and redirected to the Community Library's Pathfiding system. Thus this system will handle tasks for non-dependent mods, as well as vanilla.
 
 ### Path Costs
-The A* Pathfinding algorithm is designed to find the path with the lowest total path cost to the destination, or destinations that it can reach. It will always find the cheapest path to the cheapest-to-reach destination.
+The Dijkstra's algorithm is designed to find the path with the lowest total path cost to the destination, or destinations that it can reach. It will always find the cheapest path to the cheapest-to-reach destination.
 
 When writing Pathfinding Delegates, it is important for the values returned by the delegates to be preportionate to one another. The costs used by the Community Library are used below:
 
