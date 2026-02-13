@@ -167,6 +167,16 @@ The Unique boolean allows a modder to specify that a wonder cannot or should not
 ## Graphical Updates
 The Community Library provides the following hooks as part of the graphical updates system.
 
+### appliesGraphicalHexUpdate (Hooks Deligate Registry Only)
+```csharp
+bool appliesGraphicalHexUpdate(Map map)
+```
+This hook fires when the graphical update for one or more GraphicalHex is about to be performed. It receives the map (map) and it returns if it will perform any graphical hex updates at this time.
+
+If it returns false, the `onGraphicalHexUpdated` ModKernel hook for this mod is not fired for this batch of graphical hex updates.
+
+**Note:** Reegistering this hook requires passing not only the hook, but also a reference to your mod kernel into the `RegisterHook_appliesGraphicalHexUpdate` fucntion. This hook should only be registered if the mod applies graphical hex updates, and it should be used to pre-validate whether any updates need to be performed. For example, The Living Void only needs to perform graphical hex updates while the current god is The Living Void, and the god has awakened.
+
 ### onGraphicalUnitUpdated
 ```csharp
 void onGraphicalUnitUpdated(GraphicalUnit graphicalUnit)
