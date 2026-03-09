@@ -13,6 +13,14 @@ Players who are using the Community Library, and want an overview of the [Mod Op
 If enabled, this mod will attempt to relaunch the game, using an external batch file (relauncher.bat) stored in its root folder. It will visually appear as the system console opening for several seconds, while it waits for the application to close.  
 If you are not comfortable with this feature, leave it disabled.
 
+### Threats Panel Scroll Speed
+*Default Value: 100*  
+This setting is the percentage speed of scrolling in the threats panel. 100 is 100% of the base speed, 200 is 200%, and so on.
+
+### Create Agent Panel Scroll Speed
+*Default Value: 100*  
+This setting is the percentage speed of scrolling in the create agent panel. 100 is 100% of the base speed, 200 is 200%, and so on.
+
 ### Spawn Shipwrecks
 *Default value: false*  
 Shipwrecks are a temporary form of ancient ruin that can appear when a unit dies at sea, or a city's docks are destroyed.  
