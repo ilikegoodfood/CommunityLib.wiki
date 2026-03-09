@@ -576,6 +576,22 @@ If you do not wish to change the recruitability of a given agent, simply return 
 It is recommended that any agent type you create be given the same `isCommandable()` function as UAG.  
 The Community Library replaces the `isCommandable()` function for all base game agent types of UAEN (Cordyceps' `UAEN_Drone`, `UAEN_DeepOne`, `UAEN_Ghast`, `UAEN_OrcUpstart`, and `UAEN_Vampire`), allowing them to be recruited through the use of this hook.
 
+### populatingRecruitableAgents
+```csharp
+void populatingRecruitableAgents(OrderedDictionary<string, List<UAE_Abstraction>> recruitableAgents, HashSet<UAE_Abstraction> agentsInDictionary)
+```
+This hook fires after the Recruit Agent menu has collected all agents that can be recruited under the standard divider sections. These divider section labels are the keys for the key value pairs in the dictionary, in the order of "Unique Agents", "Generic Agents", and "Corruptible Heroes".  
+Modded divider sections may have been inserted in between the vanilla ones by mods that were loaded before this one.
+
+Before adding any agent, check that it is not already present in the agentsInDictionary hash set. When adding any agent to any divider section, make sure to also add it to the agentsInDictionary hash set.
+
+To add new agents to any of the existing divider sections, use `recruitableAgents.TryGetValue` with the appropriate divider section label as the key, and add to the list that is retrieved.
+
+To add a new divider section to group new recruitable agents under, add or insert a new string divider label with a new List&lt;UAE_Abstraction&gt; value. Avoid unnecessarily adding empty divider sections.
+
+When removing an agent from any of the divider sections, you can block it from being re-added by another mod by not removing it from the agentsInDictionary hash set, or you can allow it to be re-added by removing it from the hash set.  
+It is recommended that you allow re-addition of the agent, but which method you use will depend on the reasons for the removal.
+
 ## Agent Level Up
 The Community Library provides the following hooks that allow you to manipulate how an agent levels up.
 
