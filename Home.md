@@ -129,6 +129,10 @@ The number of orc hordes that should exist on the map. To disable orc hordes, tu
 *Default Value; false*  
 If enabled, reduces the Target Orc Horde Count by 1 on small maps, and increases it by 1 on large maps.
 
+### Orc Horde Respawn Limit
+*Default Value: -1*  
+The number of replacement orc hordes that may be spawned in to replace those that have been wiped out. If set to -1, replacement orc hordes can be spawned in an unlimited number of times.
+
 ### Target Natural Wonder Count
 *Default Value: 1*  
 The number of natural wonders that should exist on the map.
