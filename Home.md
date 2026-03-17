@@ -133,6 +133,8 @@ If enabled, reduces the Target Orc Horde Count by 1 on small maps, and increases
 *Default Value: -1*  
 The number of replacement orc hordes that may be spawned in to replace those that have been wiped out. If set to -1, replacement orc hordes can be spawned in an unlimited number of times.
 
+**NOTE:** To effect and ongoing game, the configuration option must always be changed from a number other than -1, to -1, and then to a different number if desired. Simply changing it from 1 to 0, or 0 to 40, or whatever, will have no effect.
+
 ### Target Natural Wonder Count
 *Default Value: 1*  
 The number of natural wonders that should exist on the map.
