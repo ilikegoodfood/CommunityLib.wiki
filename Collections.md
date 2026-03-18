@@ -221,7 +221,7 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 The function will only fail if the Type you passed in is not a subtype of `Settlement` or of `Subsettlement`.
 
 ### Vampire Types
-The Vampire Types collection contains Units that are Vampires. The only base game example is the Vampire (`UAEN_Vampire`), and mods have introduced, at time of writting, Vampire Noble (Living Characters).
+The Vampire Types collection contains Unit and Trait types that are Vampires. The only vanilla example nit is the Vampire (`UAEN_Vampire`), and mods have introduced, at time of writting, Vampire Noble (Living Characters). The only vanilla traits are The Hunger (`T_TheHunger`) and Vampiric Curse (T_VampiricCurse).
 
 <details>
 <summary>Function Signiture</summary>
@@ -231,7 +231,7 @@ void registerVampireType(Type type)
 ```
 </details>
 
-A dependent mod can simply call the function, once for each locus type.
+A dependent mod can simply call the function, once for each vampire unit and trait type.
 
 <details>
 <summary>Code Example (Dependent)</summary>
@@ -241,7 +241,7 @@ A dependent mod can simply call the function, once for each locus type.
     CommunityLib.ModCore comLib = kernel as CommunityLib.ModCore;
 
     comLib.registerVampireType(typeof(UAE_DeathMonarch));
-    // Each locus type must be registered separately
+    // Each vampire type must be registered separately
     comLib.registerVampireType(typeof(UAEN_VampireThrall));
 ```
 </details>
@@ -266,4 +266,4 @@ A non-dependent mod must use reflection to dynamically aquire a reference to the
 ```
 </details>
 
-The function will only fail if the Type you passed in is not a subtype of `Unit`.
+The function will only fail if the Type you passed in is not a subtype of `Unit` or `Trait`.
